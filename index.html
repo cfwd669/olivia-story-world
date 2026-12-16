@@ -4,1532 +4,277 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Olivia's Story World — Interactive Children's Portfolio</title>
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka, Nunito, Lora & Patrick Hand for handwritten manuscript feel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --wood-light: #d7b28c;
-      --wood-mid: #b98b5e;
-      --wood-dark: #7c522c;
-      --wood-shadow: #4a2e16;
-      --paper-cream: #fcf9f2;
-      --paper-aged: #f5efe1;
-    }
-
     body {
       font-family: 'Nunito', sans-serif;
       background-color: #f6efe4;
       color: #3a2a1d;
       overflow-x: hidden;
     }
-
-    h1, h2, h3, .brand-font {
-      font-family: 'Fredoka', sans-serif;
-    }
-
-    .serif-book {
-      font-family: 'Lora', serif;
-    }
-
-    .handwritten-font {
-      font-family: 'Patrick Hand', cursive;
-    }
-
-    /* Realistic Warm Oak Bookshelf Styling */
+    h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; }
     .bookshelf-cabinet {
       background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(124, 82, 44, 0.05) 0px,
-          rgba(124, 82, 44, 0.05) 3px,
-          transparent 3px,
-          transparent 14px
-        ),
+        repeating-linear-gradient(90deg, rgba(124,82,44,0.05) 0px, rgba(124,82,44,0.05) 3px, transparent 3px, transparent 14px),
         linear-gradient(180deg, #9d6f44 0%, #865a33 100%);
       border: 14px solid #a9784a;
       border-radius: 22px;
-      box-shadow:
-        inset 0 12px 28px rgba(42, 23, 8, 0.55),
-        0 18px 40px rgba(74, 46, 22, 0.22);
+      box-shadow: inset 0 12px 28px rgba(42,23,8,0.55), 0 18px 40px rgba(74,46,22,0.22);
     }
-
     .shelf-back-recess {
       background:
-        radial-gradient(circle at 50% 20%, rgba(255, 236, 208, 0.14), rgba(45, 24, 9, 0.42)),
-        repeating-linear-gradient(
-          0deg,
-          rgba(58, 34, 15, 0.14) 0px,
-          rgba(58, 34, 15, 0.14) 2px,
-          transparent 2px,
-          transparent 26px
-        );
+        radial-gradient(circle at 50% 20%, rgba(255,236,208,0.14), rgba(45,24,9,0.42)),
+        repeating-linear-gradient(0deg, rgba(58,34,15,0.14) 0px, rgba(58,34,15,0.14) 2px, transparent 2px, transparent 26px);
     }
-
     .oak-plank {
       height: 22px;
       background: linear-gradient(180deg, #dfb991 0%, #c69666 45%, #9a6b3e 100%);
-      box-shadow:
-        0 10px 18px rgba(34, 17, 5, 0.45),
-        inset 0 2px 1px rgba(255, 248, 235, 0.55);
+      box-shadow: 0 10px 18px rgba(34,17,5,0.45), inset 0 2px 1px rgba(255,248,235,0.55);
       border-radius: 4px;
-      position: relative;
-      z-index: 10;
     }
-
-    /* Square Book Card with Realistic Spine & Hover Lift */
     .book-card {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
       transform-origin: bottom center;
-      position: relative;
+      cursor: pointer;
     }
-
-    .book-card:hover {
-      transform: translateY(-10px) scale(1.03);
-      z-index: 20;
-    }
-
+    .book-card:hover { transform: translateY(-8px) scale(1.02); z-index: 20; }
     .book-cover-box {
       aspect-ratio: 1 / 1;
       border-radius: 6px 14px 14px 6px;
-      box-shadow:
-        -4px 0 0 #e6dccb,
-        -7px 2px 8px rgba(30, 15, 4, 0.45),
-        0 12px 22px rgba(30, 15, 4, 0.38);
+      box-shadow: -4px 0 0 #e6dccb, -7px 2px 8px rgba(30,15,4,0.45), 0 12px 22px rgba(30,15,4,0.38);
       position: relative;
       overflow: hidden;
+      background-color: #fff;
     }
-
-    /* Book spine crease effect */
     .book-cover-box::before {
       content: '';
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 14px;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.32) 0%,
-        rgba(0, 0, 0, 0.22) 35%,
-        rgba(255, 255, 255, 0.18) 60%,
-        rgba(0, 0, 0, 0.08) 100%
-      );
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    /* Flipbook 3D / Swipe Animation Container */
-    .flipbook-stage {
-      perspective: 2200px;
-    }
-
-    .book-spread {
-      background: var(--paper-cream);
-      border-radius: 18px;
-      box-shadow:
-        0 24px 60px rgba(45, 28, 14, 0.25),
-        0 0 0 1px rgba(138, 102, 66, 0.25),
-        inset 0 0 40px rgba(218, 198, 165, 0.35);
-      position: relative;
-      transition: transform 0.35s ease;
-      touch-action: pan-y;
-      user-select: none;
-    }
-
-    /* Center Book Spine Shadow */
-    .book-spine-shadow {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 44px;
-      transform: translateX(-50%);
-      background: linear-gradient(
-        90deg,
-        rgba(70, 50, 30, 0) 0%,
-        rgba(70, 50, 30, 0.09) 38%,
-        rgba(45, 30, 15, 0.22) 50%,
-        rgba(70, 50, 30, 0.09) 62%,
-        rgba(70, 50, 30, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 20;
-    }
-
-    /* Right-to-Left Page Turn Keyframes */
-    @keyframes pageTurnNext {
-      0% {
-        opacity: 0.35;
-        transform: rotateY(22deg) translateX(28px) scale(0.985);
-        box-shadow: -20px 10px 35px rgba(0, 0, 0, 0.18);
-      }
-      100% {
-        opacity: 1;
-        transform: rotateY(0deg) translateX(0) scale(1);
-        box-shadow: none;
-      }
-    }
-
-    @keyframes pageTurnPrev {
-      0% {
-        opacity: 0.35;
-        transform: rotateY(-22deg) translateX(-28px) scale(0.985);
-        box-shadow: 20px 10px 35px rgba(0, 0, 0, 0.18);
-      }
-      100% {
-        opacity: 1;
-        transform: rotateY(0deg) translateX(0) scale(1);
-        box-shadow: none;
-      }
-    }
-
-    .animate-turn-next {
-      animation: pageTurnNext 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transform-origin: left center;
-    }
-
-    .animate-turn-prev {
-      animation: pageTurnPrev 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transform-origin: right center;
-    }
-
-    /* Subtle Page Curl Corner */
-    .page-curl-corner {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, transparent 48%, rgba(160, 138, 108, 0.25) 50%, #efe7d6 54%, #ffffff 100%);
-      border-top-left-radius: 10px;
-      box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.08);
-      cursor: pointer;
-      transition: width 0.2s ease, height 0.2s ease;
-      z-index: 25;
-    }
-
-    .page-curl-corner:hover {
-      width: 58px;
-      height: 58px;
-    }
-
-    /* Lined Notebook Paper Effect for Authentic Manuscript View */
-    .notebook-lined-paper {
-      background-color: #fbfaf6;
-      background-image: linear-gradient(to bottom, transparent 31px, #cbd5e1 32px);
-      background-size: 100% 32px;
-      line-height: 32px;
-      position: relative;
-    }
-
-    .notebook-lined-paper::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 28px;
-      width: 2px;
-      background-color: rgba(244, 114, 182, 0.35);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1e6d6;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #c59b6d;
-      border-radius: 9999px;
+      top: 0; bottom: 0; left: 0; width: 12px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.3) 0%, rgba(0,0,0,0.22) 40%, rgba(255,255,255,0.12) 70%, rgba(0,0,0,0.06) 100%);
+      z-index: 10; pointer-events: none;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Header -->
+  <!-- Header -->
   <header class="sticky top-0 z-40 bg-[#fbf5ec]/95 backdrop-blur-md border-b border-[#e3d2bc] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <button onclick="switchMainTab('bookshelf')" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/60 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-          <!-- Cute Mr. Kittycat Mini Emblem -->
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
-            <polygon points="14,26 20,8 30,22" fill="#86efac" stroke="#365314" stroke-width="3" stroke-linejoin="round"/>
-            <polygon points="50,26 44,8 34,22" fill="#86efac" stroke="#365314" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="32" cy="36" r="20" fill="#bbf7d0" stroke="#365314" stroke-width="3"/>
-            <circle cx="25" cy="33" r="2.6" fill="#1e293b"/>
-            <circle cx="39" cy="33" r="2.6" fill="#1e293b"/>
-            <polygon points="30,39 34,39 32,42" fill="#f472b6"/>
-            <path d="M26 44 Q32 49 38 44" stroke="#365314" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-            <line x1="10" y1="36" x2="18" y2="37" stroke="#365314" stroke-width="2" stroke-linecap="round"/>
-            <line x1="54" y1="36" x2="46" y2="37" stroke="#365314" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/60 flex items-center justify-center shadow-sm text-2xl">
+          📚
         </div>
         <div>
-          <span class="brand-font text-xl sm:text-2xl font-bold text-[#4a2e16] tracking-tight block leading-none">
-            Olivia's Story World
-          </span>
-          <span class="text-xs text-[#8c6440] font-semibold hidden sm:inline-block mt-1">
-            Written & Illustrated by Olivia Chen (Age 7) • Co-created with Dad
-          </span>
+          <span class="brand-font text-xl sm:text-2xl font-bold text-[#4a2e16] block leading-none">Olivia's Story World</span>
+          <span class="text-xs text-[#8c6440] font-semibold hidden sm:inline-block mt-1">Managed via Google Drive • Showcased on GitHub Pages</span>
         </div>
-      </button>
+      </div>
 
-      <!-- Main Navigation Pills -->
-      <nav class="flex items-center gap-1.5 sm:gap-2 bg-[#efe2d0] p-1.5 rounded-2xl border border-[#dfccb3]">
-        <button id="nav-bookshelf" onclick="switchMainTab('bookshelf')" class="nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-[#4a2e16] shadow-sm">
-          📚 Bookshelf
-        </button>
-        <button id="nav-timeline" onclick="switchMainTab('timeline')" class="nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-[#7a5638] hover:text-[#4a2e16]">
-          🗓️ Timeline
-        </button>
-        <button id="nav-about" onclick="switchMainTab('about')" class="nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-[#7a5638] hover:text-[#4a2e16]">
-          ✨ About Olivia
-        </button>
-      </nav>
+      <button onclick="loadBooksFromDrive()" class="px-3.5 py-2 rounded-xl bg-[#efe2d0] hover:bg-[#e5d2b8] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition">
+        🔄 Refresh from Drive
+      </button>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-    <!-- ==================== VIEW 1: WOODEN BOOKSHELF HOME ==================== -->
-    <section id="view-bookshelf" class="space-y-6">
-
-      <!-- Cozy Intro & Filter Bar -->
-      <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-[#e6d5be] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-2">
-            <span>📁 Synced with Google Drive: Olivia portfolio</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">Welcome to Olivia’s Reading Room</h1>
-          <p class="text-sm sm:text-base text-[#6d4c30] mt-1">
-            Click any book on the oak shelf to flip through enhanced original handwritten pages, clean printed transcripts, and audio narrations.
-          </p>
-        </div>
-
-        <!-- Series & Language Filters -->
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center bg-[#f4eadc] p-1 rounded-xl border border-[#e2cfb5]">
-            <button onclick="setLanguageFilter('ALL')" id="lang-ALL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-sm">All (EN/ZH)</button>
-            <button onclick="setLanguageFilter('EN')" id="lang-EN" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">English</button>
-            <button onclick="setLanguageFilter('ZH')" id="lang-ZH" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">中文故事</button>
-          </div>
-        </div>
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Filter Bar -->
+    <div class="bg-white/85 rounded-3xl p-5 border border-[#e6d5be] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">Olivia’s Reading Room</h1>
+        <p id="status-text" class="text-sm text-[#6d4c30] mt-1">Loading books from Google Drive…</p>
       </div>
 
-      <!-- Series Quick Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button onclick="setSeriesFilter('ALL')" id="series-ALL" class="series-btn px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-[#4a2e16] text-white shadow-sm whitespace-nowrap">
-          All Shelves
-        </button>
-        <button onclick="setSeriesFilter('Adventure Series')" id="series-Adventure Series" class="series-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-[#5c3c20] border border-[#e0ccb2] hover:bg-amber-50 whitespace-nowrap">
-          ❄️ Olivia, Ivy & Mr. Kittycat Adventures
-        </button>
-        <button onclick="setSeriesFilter('Magic & Fantasy')" id="series-Magic & Fantasy" class="series-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-[#5c3c20] border border-[#e0ccb2] hover:bg-amber-50 whitespace-nowrap">
-          🪄 Magic & Fantasy Tales
-        </button>
-        <button onclick="setSeriesFilter('Chinese Series')" id="series-Chinese Series" class="series-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-[#5c3c20] border border-[#e0ccb2] hover:bg-amber-50 whitespace-nowrap">
-          🏮 中文故事系列 (Future)
-        </button>
-      </div>
-
-      <!-- Realistic Warm Oak Wooden Bookshelf Cabinet -->
-      <div class="bookshelf-cabinet overflow-hidden">
-        <!-- Shelf Tier 1: Featured & Adventure Books -->
-        <div class="shelf-back-recess px-5 sm:px-8 pt-7 pb-0">
-          <div class="flex items-center justify-between mb-5">
-            <span class="px-3.5 py-1 rounded-full bg-[#3a200b]/75 text-amber-100 text-xs sm:text-sm font-bold tracking-wide backdrop-blur-sm border border-amber-200/20">
-              ⭐ Featured Shelf • Multi-Part Illustrated Books
-            </span>
-            <span class="text-xs font-bold text-amber-100/80 hidden sm:inline">Tap a square cover to open Flipbook</span>
-          </div>
-
-          <!-- Books Grid Row 1 -->
-          <div id="shelf-row-1" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 items-end pb-1">
-            <!-- Dynamically rendered via JS -->
-          </div>
-        </div>
-        <!-- Oak Wooden Plank 1 -->
-        <div class="oak-plank"></div>
-
-        <!-- Shelf Tier 2: Queued Drive Manuscripts & Future Chinese Books -->
-        <div class="shelf-back-recess px-5 sm:px-8 pt-7 pb-0">
-          <div class="flex items-center justify-between mb-5">
-            <span class="px-3.5 py-1 rounded-full bg-[#3a200b]/75 text-amber-100 text-xs sm:text-sm font-bold tracking-wide backdrop-blur-sm border border-amber-200/20">
-              📚 Next on the Shelf • Queued from Drive & Future Series
-            </span>
-            <span class="text-xs font-bold text-amber-100/80 hidden sm:inline">Part 1 + Part 2 + Part 3 combined per book</span>
-          </div>
-
-          <!-- Books Grid Row 2 -->
-          <div id="shelf-row-2" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 items-end pb-1">
-            <!-- Dynamically rendered via JS -->
-          </div>
-        </div>
-        <!-- Oak Wooden Plank 2 -->
-        <div class="oak-plank"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: INTERACTIVE FLIPBOOK READER ==================== -->
-    <section id="view-reader" class="hidden space-y-5">
-      <!-- Top Breadcrumb & Book Controls -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#e3d2bc] shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <button onclick="closeBookReader()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f5eadb] hover:bg-[#ead8c0] text-[#4a2e16] font-extrabold text-sm transition">
-            <span>← Back to Bookshelf</span>
-          </button>
-
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span id="reader-date-badge" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">📅 Written: Dec 2026</span>
-            <span id="reader-lang-badge" class="px-3 py-1.5 rounded-full bg-sky-100 text-sky-900">🌐 EN</span>
-            <span id="reader-dedication-badge" class="px-3 py-1.5 rounded-full bg-rose-100 text-rose-900">💝 To my dad Fan</span>
-          </div>
-        </div>
-
-        <!-- Book Header + Built-in Audio Book & Future Animation Bar -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-[#f0e4d4]">
-          <div>
-            <h2 id="reader-book-title" class="text-xl sm:text-2xl font-bold text-[#4a2e16]">Snow Monster For Christmas Time</h2>
-            <p id="reader-book-subtitle" class="text-xs sm:text-sm text-[#7c5836]">
-              Written & Illustrated by Olivia Chen (7 years old) • Complete Edition (Cover, Pages 1–18 & Author Bio)
-            </p>
-          </div>
-
-          <!-- Audio Book Player & Animation Badge -->
-          <div class="flex flex-wrap items-center gap-2.5 bg-[#fbf6ee] p-2.5 rounded-2xl border border-[#e6d5be]">
-            <button id="audio-play-btn" onclick="toggleAudiobook()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
-              <span id="audio-play-icon">▶</span>
-              <span id="audio-play-label">Listen: Audiobook (.m4a)</span>
-            </button>
-            <button onclick="cycleAudioSpeed()" id="audio-speed-btn" class="px-2.5 py-2 rounded-xl bg-white border border-[#decbb2] text-xs font-extrabold text-[#5c3c20] hover:bg-amber-50" title="Playback Speed">
-              1.0x
-            </button>
-            <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-100/80 text-purple-900 text-xs font-bold border border-purple-200">
-              🎬 Animation: Coming Soon
-            </span>
-          </div>
-        </div>
-
-        <!-- Reading Mode Switcher & Manuscript Enhancement Controls -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[#f0e4d4]">
-          <!-- 3 View Modes -->
-          <div class="inline-flex flex-wrap items-center gap-1.5 bg-[#f4eadc] p-1.5 rounded-2xl border border-[#e2cfb5]">
-            <button onclick="setReaderMode('split')" id="mode-split" class="mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#4a2e16] text-white shadow-sm transition">
-              📖 Split View (Manuscript + Printed)
-            </button>
-            <button onclick="setReaderMode('manuscript')" id="mode-manuscript" class="mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-[#5c3c20] hover:bg-white/70 transition">
-              ✏️ Manuscript Only
-            </button>
-            <button onclick="setReaderMode('printed')" id="mode-printed" class="mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-[#5c3c20] hover:bg-white/70 transition">
-              🔤 Clean Printed Transcript
-            </button>
-          </div>
-
-          <!-- Manuscript Clarity / Ink Contrast Enhancement Slider -->
-          <div id="enhancement-controls" class="flex items-center gap-3 bg-[#fbf6ee] px-3.5 py-2 rounded-xl border border-[#e6d5be]">
-            <span class="text-xs font-extrabold text-[#5c3c20] whitespace-nowrap">🔍 Pencil Clarity Boost:</span>
-            <input type="range" id="contrast-slider" min="100" max="165" value="125" oninput="updateManuscriptClarity(this.value)" class="w-24 sm:w-32 accent-amber-700 cursor-pointer" />
-            <span id="contrast-value" class="text-xs font-extrabold text-amber-800 w-9">125%</span>
-          </div>
-        </div>
-
-        <!-- Chapter / Part Quick Jump Bar -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          <span class="text-xs font-extrabold text-[#8c6440] uppercase tracking-wider shrink-0">Chapters:</span>
-          <div id="chapter-pills" class="flex items-center gap-1.5">
-            <!-- Dynamically populated -->
-          </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-[#f4eadc] p-1 rounded-xl border border-[#e2cfb5]">
+          <button onclick="setLanguageFilter('ALL')" id="lang-ALL" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white">All</button>
+          <button onclick="setLanguageFilter('EN')" id="lang-EN" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726]">EN</button>
+          <button onclick="setLanguageFilter('ZH')" id="lang-ZH" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726]">中文</button>
         </div>
       </div>
+    </div>
 
-      <!-- Interactive Flipbook Canvas -->
-      <div class="flipbook-stage relative">
-        <div id="book-spread-container" class="book-spread min-h-[540px] sm:min-h-[620px] p-4 sm:p-8 lg:p-10 overflow-hidden">
-          <!-- Center spine shadow visible in Split View -->
-          <div id="book-spine" class="book-spine-shadow hidden lg:block"></div>
+    <!-- Series Pills -->
+    <div id="series-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-          <!-- Dynamic Page Content Injected Here -->
-          <div id="flipbook-page-content" class="relative z-10 h-full"></div>
-
-          <!-- Interactive Bottom-Right Page Curl Hint -->
-          <div onclick="turnPage(1)" class="page-curl-corner" title="Click or swipe right-to-left to turn page"></div>
-        </div>
-
-        <!-- Bottom Flip Controls & Swipe Hint -->
-        <div class="mt-4 bg-white/90 backdrop-blur-sm rounded-2xl p-3.5 sm:px-6 border border-[#e3d2bc] shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <button id="btn-prev-page" onclick="turnPage(-1)" class="px-4 py-2.5 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] disabled:opacity-40 disabled:cursor-not-allowed text-[#4a2e16] font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
-            <span>← Previous Page</span>
-          </button>
-
-          <div class="text-center">
-            <div id="page-indicator" class="text-sm sm:text-base font-extrabold text-[#4a2e16]">Page 1 of 12</div>
-            <div class="text-[11px] text-[#8c6440] font-semibold">Tip: Swipe right-to-left on the book or press ← / → arrow keys</div>
-          </div>
-
-          <button id="btn-next-page" onclick="turnPage(1)" class="px-4 py-2.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
-            <span>Next Page →</span>
-          </button>
-        </div>
+    <!-- Bookshelf -->
+    <div class="bookshelf-cabinet overflow-hidden">
+      <div class="shelf-back-recess px-5 sm:px-8 pt-8 pb-2 min-h-[340px]">
+        <div id="books-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 items-end pb-4"></div>
       </div>
-    </section>
-
-    <!-- ==================== VIEW 3: PORTFOLIO TIMELINE ==================== -->
-    <section id="view-timeline" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#e3d2bc] shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#efe2d0]">
-          <div>
-            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">🎓 School Application & Creative Archive</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-[#4a2e16] mt-2">Olivia’s Writing & Illustration Timeline</h2>
-            <p class="text-sm text-[#6d4c30] mt-1">Chronological record of stories, multi-part adventures, hand-drawn illustrations, and audio narrations.</p>
-          </div>
-          <div class="bg-[#fbf6ee] px-4 py-3 rounded-2xl border border-[#e6d5be] text-right">
-            <div class="text-xs font-bold text-[#8c6440]">Total Archived Works</div>
-            <div class="text-2xl font-extrabold text-[#4a2e16]">4 Books • 10+ Parts</div>
-          </div>
-        </div>
-
-        <div id="timeline-list" class="mt-6 space-y-5">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: ABOUT OLIVIA ==================== -->
-    <section id="view-about" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#e3d2bc] shadow-sm grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-        <div class="lg:col-span-1 flex flex-col items-center text-center bg-[#fbf6ee] p-6 rounded-3xl border border-[#e6d5be]">
-          <!-- Custom Illustrated Author Avatar -->
-          <div class="w-36 h-36 rounded-full bg-gradient-to-b from-sky-100 to-amber-100 border-4 border-white shadow-md flex items-center justify-center overflow-hidden mb-4">
-            <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
-              <circle cx="60" cy="60" r="56" fill="#fef3c7"/>
-              <!-- Twin Pigtails -->
-              <circle cx="28" cy="48" r="14" fill="#3b2f2f"/>
-              <circle cx="92" cy="48" r="14" fill="#3b2f2f"/>
-              <path d="M26 42 L34 46" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
-              <path d="M94 42 L86 46" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
-              <!-- Face -->
-              <circle cx="60" cy="58" r="26" fill="#fde6d8"/>
-              <path d="M34 52 Q60 28 86 52 Q84 32 60 32 Q36 32 34 52 Z" fill="#3b2f2f"/>
-              <!-- Eyes & Smile -->
-              <circle cx="50" cy="58" r="3" fill="#1e293b"/>
-              <circle cx="70" cy="58" r="3" fill="#1e293b"/>
-              <circle cx="44" cy="64" r="3.5" fill="#fda4af" opacity="0.7"/>
-              <circle cx="76" cy="64" r="3.5" fill="#fda4af" opacity="0.7"/>
-              <path d="M52 67 Q60 75 68 67" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <!-- Shirt -->
-              <path d="M32 110 C32 88, 88 88, 88 110" fill="#fb7185"/>
-              <!-- Pencil in hand -->
-              <rect x="82" y="74" width="6" height="24" rx="2" transform="rotate(20 82 74)" fill="#facc15" stroke="#854d0e" stroke-width="1.5"/>
-            </svg>
-          </div>
-          <h2 class="text-2xl font-bold text-[#4a2e16]">Olivia Chen</h2>
-          <p class="text-sm font-extrabold text-amber-800 mt-1">Author & Illustrator • Age 7</p>
-          <p class="text-xs text-[#7c5836] mt-3 leading-relaxed">
-            "Olivia writes stories and draws pictures! Every adventure starts with pencil, lined paper, imagination, and her favorite characters."
-          </p>
-        </div>
-
-        <div class="lg:col-span-2 space-y-5">
-          <h3 class="text-xl sm:text-2xl font-bold text-[#4a2e16]">Meet the Recurring Story Characters</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200">
-              <div class="text-2xl mb-1">👧🏻</div>
-              <h4 class="font-extrabold text-[#4a2e16]">Olivia</h4>
-              <p class="text-xs text-[#6d4c30] mt-1">Brave adventurer, quick thinker, and leader of forest and deep-sea expeditions.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200">
-              <div class="text-2xl mb-1">🎀</div>
-              <h4 class="font-extrabold text-[#4a2e16]">Ivy</h4>
-              <p class="text-xs text-[#6d4c30] mt-1">Olivia’s best friend and adventure partner—always ready with a flashlight or shovel!</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
-              <div class="text-2xl mb-1">🐱</div>
-              <h4 class="font-extrabold text-[#4a2e16]">Mr. Kittycat</h4>
-              <p class="text-xs text-[#6d4c30] mt-1">Olivia’s signature green triangular-eared cat with magical tail pockets full of useful gadgets.</p>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-[#fbf6ee] border border-[#e6d5be]">
-            <h4 class="font-extrabold text-[#4a2e16] text-sm mb-2">How Dad & Olivia Co-Create This Portfolio</h4>
-            <p class="text-xs sm:text-sm text-[#6d4c30] leading-relaxed">
-              Every manuscript keeps Olivia’s original hand-drawn artwork and authentic pencil handwriting intact with gentle clarity enhancement, paired side-by-side with a clean printed transcript, audio narration, and creation dates—preserving her voice as she grows.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
+      <div class="oak-plank"></div>
+    </div>
   </main>
 
-  <!-- Subtle Notification Toast (Replaces any alert()) -->
-  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden bg-[#3a200b] text-amber-50 px-4 py-3 rounded-2xl shadow-xl border border-amber-400/30 text-xs sm:text-sm font-bold flex items-center gap-2.5">
-    <span id="toast-text">Notification</span>
+  <!-- Reader Modal -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#fcf9f2] w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl border border-[#d9c3a5] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 bg-white border-b border-[#e6d5be] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-[#4a2e16]"></h2>
+          <p id="modal-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5"></p>
+        </div>
+        <button onclick="closeReader()" class="px-3.5 py-2 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] text-[#4a2e16] text-xs sm:text-sm font-extrabold">
+          ✕ Close
+        </button>
+      </div>
+
+      <!-- Optional Audio Bar -->
+      <div id="modal-audio-wrap" class="hidden px-4 sm:px-5 py-3 bg-[#fbf6ee] border-b border-[#e6d5be] flex flex-wrap items-center gap-3">
+        <span class="text-xs font-extrabold text-emerald-800">🎧 Audiobook:</span>
+        <audio id="modal-audio" controls class="h-9 flex-1 min-w-[200px]"></audio>
+      </div>
+
+      <!-- Content (PDF Preview or Info) -->
+      <div class="flex-1 overflow-auto p-4 sm:p-5">
+        <div id="modal-pdf-wrap" class="hidden h-[62vh] w-full rounded-2xl overflow-hidden border border-[#decbb2] bg-white">
+          <iframe id="modal-pdf" class="w-full h-full" allow="autoplay"></iframe>
+        </div>
+        <div id="modal-notes" class="hidden mt-4 p-4 rounded-2xl bg-white border border-[#e6d5be] text-sm text-[#4a2e16] whitespace-pre-wrap"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- ==================== STRUCTURED BOOK DATA & APPLICATION LOGIC ==================== -->
   <script>
-    /**
-     * BOOKS_DATA
-     * Clean, single-source data model designed for effortless future updates:
-     * - Adding a new book, Chinese story, Part 1/2/3 chapters, audio file, or custom cover
-     *   only requires adding an entry here.
-     */
-    const BOOKS_DATA = [
-      {
-        id: "snow-monster-christmas",
-        title: "Snow Monster For Christmas Time",
-        subtitle: "Written and Illustrated by Olivia Chen",
-        series: "Adventure Series",
-        shelfRow: 1,
-        status: "published",
-        language: "EN",
-        writtenDate: "December 2026",
-        ageAtWriting: "7 years old",
-        dedication: "To my dad Fan",
-        driveFolder: "Olivia portfolio / Snow Monster for Christmas",
-        audioFile: "Olivia Chen - Snow Monster For Christmas Time - audiobook.m4a",
-        hasAnimation: false,
-        coverType: "snow-monster-custom",
-        summary: "On a snowy Christmas Eve, Olivia, Ivy, and Mr. Kittycat follow mysterious footsteps into the winter forest with a pink flashlight—only to discover a giant Snow Monster!",
-        pages: [
-          {
-            pageNumber: "Cover & Dedication",
-            chapter: "Cover & Dedication",
-            type: "cover-spread",
-            manuscriptHeading: "Snow Monster For Christmas Time",
-            manuscriptLines: [
-              "Written and Illustrated by Olivia",
-              "★ ★ ★",
-              "Dedication:",
-              "To my dad Fan ❤️",
-              "December 2026"
-            ],
-            illustrationType: "cover-mini",
-            printedTitle: "Snow Monster For Christmas Time",
-            printedParagraphs: [
-              "Written and Illustrated by Olivia Chen (7 years old).",
-              "Dedication: To my dad Fan.",
-              "Created in December 2026 — complete with hand-drawn winter forest illustrations and voice narration."
-            ]
-          },
-          {
-            pageNumber: "Pages 1–2",
-            chapter: "Part 1: Snowy Footsteps",
-            type: "story-spread",
-            manuscriptHeading: "Part 1 — Christmas Eve Snow",
-            manuscriptLines: [
-              "One snowy Christmas morning, me and Ivy",
-              "looked out the window. Everything was",
-              "covered in white fluffy snow!",
-              "mr. kittycat put on his tiny winter hat",
-              "and meowed: 'lets go explore the woods!'",
-              "Suddenly, we saw huge round footprints",
-              "leading deep into the pine trees..."
-            ],
-            illustrationType: "footprints",
-            printedTitle: "Part 1: Giant Footprints in the Snow",
-            printedParagraphs: [
-              "One snowy Christmas morning, Ivy and I looked out the window. Everything was covered in white, fluffy snow!",
-              "Mr. Kittycat put on his tiny winter hat and meowed, “Let’s go explore the woods!”",
-              "Suddenly, we spotted huge round footprints leading deep into the snowy pine trees."
-            ]
-          },
-          {
-            pageNumber: "Pages 3–5",
-            chapter: "Part 1: Snowy Footsteps",
-            type: "story-spread",
-            manuscriptHeading: "The Pink Flashlight",
-            manuscriptLines: [
-              "It was getting dark in the forest.",
-              "Ivy took out her bright pink flashlight",
-              "and clicked it on! ZING!",
-              "The pink beam shined on a giant",
-              "snowball hiding behind a tree.",
-              "Then the snowball blinked two big",
-              "icy blue eyes! 'ROOOAAAR!' it said."
-            ],
-            illustrationType: "flashlight",
-            printedTitle: "The Pink Flashlight & Icy Blue Eyes",
-            printedParagraphs: [
-              "It was getting dark inside the winter forest. Ivy took out her bright pink flashlight and clicked it on!",
-              "The pink beam shined onto a giant snowball hiding behind a pine tree. Suddenly, the snowball blinked two big icy-blue eyes and let out a low rumble!"
-            ]
-          },
-          {
-            pageNumber: "Pages 6–9",
-            chapter: "Part 2: The Snow Monster",
-            type: "story-spread",
-            manuscriptHeading: "Part 2 — Meeting the Snow Monster",
-            manuscriptLines: [
-              "'Ahhhh! A Snow Monster!' Ivy shouted.",
-              "The Snow Monster was tall like a house",
-              "with icicle teeth and snowy arms.",
-              "mr. kittycat jumped in front of us",
-              "and hissed, 'dont touch my friends!'",
-              "But the Snow Monster looked sad,",
-              "not angry. A big tear froze on his cheek."
-            ],
-            illustrationType: "monster-meet",
-            printedTitle: "Part 2: Meeting the Snow Monster",
-            printedParagraphs: [
-              "“Ahhhh! A Snow Monster!” Ivy shouted. The Snow Monster was as tall as a house, with icicle teeth and giant snowy arms.",
-              "Mr. Kittycat leaped in front of us and hissed bravely, “Don’t touch my friends!”",
-              "Yet when we looked closer, the Snow Monster didn’t look angry—he looked sad, with a tear freezing on his cheek."
-            ]
-          },
-          {
-            pageNumber: "Pages 10–14",
-            chapter: "Part 2: The Snow Monster",
-            type: "story-spread",
-            manuscriptHeading: "The Lost Christmas Star",
-            manuscriptLines: [
-              "'Why are you crying?' I asked softly.",
-              "The Snow Monster pointed to the top",
-              "of the tallest Christmas tree.",
-              "His shiny golden star had fallen",
-              "into a deep icy cave!",
-              "mr. kittycat diped his tail in his poket",
-              "and pulled out a long candy-cane rope!"
-            ],
-            illustrationType: "star-rescue",
-            printedTitle: "The Lost Christmas Star",
-            printedParagraphs: [
-              "“Why are you crying?” I asked softly. The Snow Monster pointed toward the top of the tallest evergreen tree.",
-              "His shiny golden Christmas star had fallen into a deep, icy cave! Mr. Kittycat dipped his tail into his pocket and pulled out a sturdy candy-cane climbing rope."
-            ]
-          },
-          {
-            pageNumber: "Pages 15–18",
-            chapter: "Part 3: Christmas Magic",
-            type: "story-spread",
-            manuscriptHeading: "Part 3 — A Snowy Celebration",
-            manuscriptLines: [
-              "Together we pulled the golden star",
-              "out of the cave! The Snow Monster",
-              "lifted me, Ivy, and mr. kittycat up",
-              "on his shoulders to put the star back.",
-              "The whole forest lit up with rainbow",
-              "Christmas lights! 'Merry Christmas!'",
-              "we cheered as snow danced around us."
-            ],
-            illustrationType: "celebration",
-            printedTitle: "Part 3: A Magical Christmas Celebration",
-            printedParagraphs: [
-              "Working together, we pulled the golden star out of the icy cave. The Snow Monster gently lifted Ivy, Mr. Kittycat, and me onto his shoulders so we could place the star back on top of the tree.",
-              "Instantly, the entire forest glowed with warm Christmas lights! “Merry Christmas!” we cheered as snowflakes danced around us."
-            ]
-          },
-          {
-            pageNumber: "Page 19",
-            chapter: "About the Author",
-            type: "author-spread",
-            manuscriptHeading: "About the Author",
-            manuscriptLines: [
-              "Olivia Chen is 7 years old.",
-              "She writes stories and draws pictures!",
-              "Text and illustrations (c) 2026",
-              "by Olivia Chen."
-            ],
-            illustrationType: "author-sketch",
-            printedTitle: "About the Author — Olivia Chen",
-            printedParagraphs: [
-              "Olivia Chen is 7 years old. She loves writing imaginative adventure stories and drawing expressive illustrations by hand.",
-              "Text and illustrations © 2026 by Olivia Chen. Archived in Olivia’s Story World."
-            ]
-          }
-        ]
-      },
-      {
-        id: "secret-mariana-trench",
-        title: "The Secret of Mariana Trench",
-        subtitle: "Complete Edition • Part 1, Part 2 & Part 3",
-        series: "Adventure Series",
-        shelfRow: 1,
-        status: "queued",
-        language: "EN",
-        writtenDate: "December 2026",
-        ageAtWriting: "7 years old",
-        dedication: "Adventure Series",
-        driveFolder: "Olivia portfolio / The secret of Mariana trench.pdf",
-        partsSummary: "Includes Part 1 (Submarine Dive), Part 2 (The Secret King Skull), and Part 3 (Space Stone Tunnel).",
-        coverGradient: "from-sky-700 via-blue-800 to-indigo-950",
-        coverAccent: "#38bdf8",
-        coverEmoji: "🤿"
-      },
-      {
-        id: "sunday-magic-books",
-        title: "Sunday with Magic Books",
-        subtitle: "Greeny Club & Ghosty Club • Multi-Part Story",
-        series: "Magic & Fantasy",
-        shelfRow: 1,
-        status: "queued",
-        language: "EN",
-        writtenDate: "December 2026",
-        ageAtWriting: "7 years old",
-        dedication: "Magic & Fantasy",
-        driveFolder: "Olivia portfolio / Sunday with Magic Books.pdf",
-        partsSummary: "Olivia, Ivy & Mr. Kittycat discover a glowing Magic Book connecting Greeny Club and Ghosty Club.",
-        coverGradient: "from-emerald-600 via-teal-700 to-cyan-900",
-        coverAccent: "#6ee7b7",
-        coverEmoji: "🪄"
-      },
-      {
-        id: "vampire-queen",
-        title: "Crazy Day with Vampire Queen",
-        subtitle: "Part 1 & Part 2 Combined Edition",
-        series: "Magic & Fantasy",
-        shelfRow: 1,
-        status: "queued",
-        language: "EN",
-        writtenDate: "December 2026",
-        ageAtWriting: "7 years old",
-        dedication: "Magic & Fantasy",
-        driveFolder: "Olivia portfolio / Crazy day with Vampire Queen.pdf",
-        partsSummary: "Hide-and-seek in the forest leads to the Vampire Queen, the Rock of Heart, and a bat rescue!",
-        coverGradient: "from-purple-700 via-fuchsia-800 to-slate-900",
-        coverAccent: "#f472b6",
-        coverEmoji: "🦇"
-      },
-      {
-        id: "chinese-series-slot-1",
-        title: "中文奇幻故事集 (第一册)",
-        subtitle: "Chinese Illustrated Story Series • Ready for Upload",
-        series: "Chinese Series",
-        shelfRow: 2,
-        status: "future",
-        language: "ZH",
-        writtenDate: "Upcoming 2026–2027",
-        ageAtWriting: "7+ years old",
-        dedication: "中英双语作品集预留位",
-        driveFolder: "Olivia portfolio / 中文故事系列",
-        partsSummary: "Dedicated slot for Olivia's Chinese handwritten stories, pinyin/printed transcripts, and voice recordings.",
-        coverGradient: "from-rose-600 via-red-700 to-amber-900",
-        coverAccent: "#fde047",
-        coverEmoji: "🏮"
-      },
-      {
-        id: "new-series-slot-2",
-        title: "Next Book Series (Co-Created)",
-        subtitle: "Drop PDF or Photos in Drive -> Auto-Generate Cover",
-        series: "Adventure Series",
-        shelfRow: 2,
-        status: "future",
-        language: "EN",
-        writtenDate: "Ready Anytime",
-        ageAtWriting: "7+ years old",
-        dedication: "Future Series Slot",
-        driveFolder: "Olivia portfolio / New Folder",
-        partsSummary: "Whenever Olivia finishes a new multi-part book, add it to Google Drive and ask Gemini to generate its square cover and flipbook pages!",
-        coverGradient: "from-amber-500 via-orange-600 to-amber-900",
-        coverAccent: "#fef08a",
-        coverEmoji: "✨"
-      }
-    ];
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxi_MNq-L7C2UwZa01hdiC_hicUmM_3xFQ6evNdNXD10mXoOZCCfUWYr-ual6KtQYSrNg/exec";
 
-    // Application State
-    let currentMainTab = "bookshelf";
-    let currentLanguageFilter = "ALL";
-    let currentSeriesFilter = "ALL";
-    let activeBook = null;
-    let currentPageIndex = 0;
-    let currentReaderMode = "split"; // 'split' | 'manuscript' | 'printed'
-    let manuscriptContrast = 125;
-    let isAudioPlaying = false;
-    let audioSpeeds = [1.0, 1.25, 0.85];
-    let audioSpeedIndex = 0;
-    let audioCtx = null;
-    let audioInterval = null;
+    let allBooks = [];
+    let currentLang = "ALL";
+    let currentSeries = "ALL";
 
-    // Touch / Mouse Swipe State for Flipbook
-    let pointerStartX = null;
-
-    // ==================== COVER ART GENERATOR (SVG) ====================
-    function renderSnowMonsterCoverSVG() {
-      return `
-        <svg viewBox="0 0 300 300" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="winterSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0f294a"/>
-              <stop offset="55%" stop-color="#1e4976"/>
-              <stop offset="100%" stop-color="#60a5fa"/>
-            </linearGradient>
-            <radialGradient id="pinkBeam" cx="0.2" cy="0.7" r="0.8">
-              <stop offset="0%" stop-color="#f472b6" stop-opacity="0.75"/>
-              <stop offset="60%" stop-color="#f9a8d4" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <!-- Night Winter Sky -->
-          <rect width="300" height="300" fill="url(#winterSky)"/>
-          <!-- Moon & Stars -->
-          <circle cx="246" cy="48" r="20" fill="#fef9c3" opacity="0.92"/>
-          <circle cx="42" cy="36" r="2" fill="#fff"/>
-          <circle cx="95" cy="28" r="2.5" fill="#fef08a"/>
-          <circle cx="195" cy="34" r="2" fill="#fff"/>
-          <circle cx="145" cy="52" r="1.8" fill="#fff"/>
-
-          <!-- Pine Trees Silhouette -->
-          <polygon points="28,215 55,118 82,215" fill="#13384c"/>
-          <polygon points="28,185 55,105 82,185" fill="#1b4d66"/>
-          <polygon points="225,218 258,108 290,218" fill="#13384c"/>
-          <polygon points="225,182 258,92 290,182" fill="#1b4d66"/>
-
-          <!-- Friendly Giant Snow Monster -->
-          <g transform="translate(158, 92)">
-            <!-- Fluffy Snow Body -->
-            <ellipse cx="46" cy="92" rx="44" ry="50" fill="#f8fafc" stroke="#bae6fd" stroke-width="3"/>
-            <circle cx="46" cy="42" r="30" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
-            <!-- Santa Hat on Snow Monster -->
-            <path d="M24 24 Q46 -4 68 24 Z" fill="#ef4444"/>
-            <rect x="22" y="21" width="48" height="8" rx="4" fill="#ffffff"/>
-            <circle cx="70" cy="22" r="6" fill="#ffffff"/>
-            <!-- Icy Blue Eyes & Smile -->
-            <circle cx="37" cy="40" r="4.5" fill="#0284c7"/>
-            <circle cx="55" cy="40" r="4.5" fill="#0284c7"/>
-            <circle cx="38" cy="39" r="1.5" fill="#ffffff"/>
-            <circle cx="56" cy="39" r="1.5" fill="#ffffff"/>
-            <path d="M35 53 Q46 62 57 53" stroke="#0369a1" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <!-- Waving Snowy Arm -->
-            <ellipse cx="4" cy="78" rx="14" ry="9" transform="rotate(-25 4 78)" fill="#f8fafc" stroke="#bae6fd" stroke-width="2.5"/>
-          </g>
-
-          <!-- Snowy Ground Hills -->
-          <path d="M0 225 Q90 205 180 222 T300 215 L300 300 L0 300 Z" fill="#e0f2fe"/>
-          <path d="M0 242 Q120 226 300 245 L300 300 L0 300 Z" fill="#ffffff"/>
-
-          <!-- Pink Flashlight Beam -->
-          <polygon points="88,225 215,120 235,195" fill="url(#pinkBeam)"/>
-
-          <!-- Olivia, Ivy & Green Triangular-Eared Mr. Kittycat -->
-          <!-- Olivia -->
-          <g transform="translate(36, 186)">
-            <circle cx="16" cy="14" r="11" fill="#fde6d8"/>
-            <path d="M6 12 Q16 0 26 12" fill="#292524"/>
-            <circle cx="6" cy="12" r="4" fill="#292524"/>
-            <circle cx="26" cy="12" r="4" fill="#292524"/>
-            <rect x="8" y="25" width="16" height="22" rx="6" fill="#fb7185"/>
-          </g>
-          <!-- Ivy with Pink Flashlight -->
-          <g transform="translate(68, 188)">
-            <circle cx="15" cy="13" r="10.5" fill="#fde6d8"/>
-            <path d="M6 11 Q15 0 24 11" fill="#44403c"/>
-            <rect x="7" y="24" width="16" height="21" rx="6" fill="#38bdf8"/>
-            <!-- Pink Flashlight -->
-            <rect x="20" y="28" width="12" height="5" rx="2" transform="rotate(-24 20 28)" fill="#ec4899"/>
-          </g>
-          <!-- Mr. Kittycat (Green Cat) -->
-          <g transform="translate(106, 206)">
-            <polygon points="4,10 8,0 13,9" fill="#4ade80" stroke="#14532d" stroke-width="1.5"/>
-            <polygon points="24,10 20,0 15,9" fill="#4ade80" stroke="#14532d" stroke-width="1.5"/>
-            <circle cx="14" cy="16" r="11" fill="#86efac" stroke="#14532d" stroke-width="1.5"/>
-            <circle cx="10.5" cy="15" r="1.6" fill="#14532d"/>
-            <circle cx="17.5" cy="15" r="1.6" fill="#14532d"/>
-            <path d="M11 19 Q14 22 17 19" stroke="#14532d" stroke-width="1.5" fill="none"/>
-          </g>
-
-          <!-- Snowflakes -->
-          <g fill="#ffffff" opacity="0.85">
-            <circle cx="32" cy="82" r="2.5"/>
-            <circle cx="122" cy="74" r="3"/>
-            <circle cx="148" cy="132" r="2"/>
-            <circle cx="272" cy="148" r="2.5"/>
-            <circle cx="96" cy="154" r="2"/>
-          </g>
-
-          <!-- Illustrated Book Title Banner -->
-          <rect x="14" y="12" width="272" height="58" rx="12" fill="rgba(15, 23, 42, 0.58)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-          <text x="150" y="36" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="18.5" letter-spacing="0.4">
-            Snow Monster
-          </text>
-          <text x="150" y="57" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="16.5" letter-spacing="0.4">
-            For Christmas Time
-          </text>
-
-          <!-- Bottom Author Ribbon -->
-          <rect x="48" y="268" width="204" height="22" rx="11" fill="#4a2e16" opacity="0.9"/>
-          <text x="150" y="283" text-anchor="middle" fill="#fef3c7" font-family="Nunito, sans-serif" font-weight="800" font-size="11">
-            By Olivia Chen • Dec 2026
-          </text>
-        </svg>
-      `;
-    }
-
-    // ==================== PAGE ILLUSTRATION GENERATOR (SVG) ====================
-    function renderPageIllustrationSVG(type) {
-      switch (type) {
-        case "cover-mini":
-          return renderSnowMonsterCoverSVG();
-        case "footprints":
-          return `
-            <svg viewBox="0 0 320 170" class="w-full h-44 rounded-xl border border-slate-200 bg-sky-50">
-              <rect width="320" height="170" fill="#f0f9ff"/>
-              <polygon points="35,120 65,45 95,120" fill="#86efac" stroke="#166534" stroke-width="2"/>
-              <polygon points="230,115 260,40 290,115" fill="#86efac" stroke="#166534" stroke-width="2"/>
-              <path d="M0 115 Q160 95 320 118 L320 170 L0 170 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
-              <!-- Giant Footprints -->
-              <ellipse cx="95" cy="142" rx="16" ry="9" transform="rotate(-15 95 142)" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
-              <ellipse cx="155" cy="130" rx="16" ry="9" transform="rotate(-15 155 130)" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
-              <ellipse cx="215" cy="120" rx="16" ry="9" transform="rotate(-15 215 120)" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
-              <text x="160" y="26" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="16" fill="#334155">Olivia's Hand-Drawn Scene: Giant Snow Footprints</text>
-            </svg>`;
-        case "flashlight":
-          return `
-            <svg viewBox="0 0 320 170" class="w-full h-44 rounded-xl border border-slate-200 bg-slate-900">
-              <rect width="320" height="170" fill="#1e293b"/>
-              <polygon points="75,115 235,45 255,140" fill="#f472b6" opacity="0.45"/>
-              <rect x="42" y="108" width="36" height="14" rx="5" transform="rotate(-15 42 108)" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="235" cy="95" r="36" fill="#f8fafc" stroke="#93c5fd" stroke-width="3"/>
-              <circle cx="224" cy="88" r="6" fill="#38bdf8"/>
-              <circle cx="246" cy="88" r="6" fill="#38bdf8"/>
-              <text x="160" y="24" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="16" fill="#fbcfe8">Ivy's Pink Flashlight & Glowing Blue Eyes</text>
-            </svg>`;
-        case "monster-meet":
-          return `
-            <svg viewBox="0 0 320 170" class="w-full h-44 rounded-xl border border-slate-200 bg-sky-50">
-              <rect width="320" height="170" fill="#eff6ff"/>
-              <!-- Snow Monster -->
-              <circle cx="215" cy="95" r="46" fill="#ffffff" stroke="#60a5fa" stroke-width="2.5"/>
-              <circle cx="202" cy="82" r="5" fill="#2563eb"/>
-              <circle cx="228" cy="82" r="5" fill="#2563eb"/>
-              <path d="M200 108 Q215 98 230 108" stroke="#2563eb" stroke-width="2.5" fill="none"/>
-              <path d="M196 92 Q192 104 196 108 Q200 104 196 92 Z" fill="#38bdf8"/>
-              <!-- Brave Mr. Kittycat -->
-              <polygon points="88,104 94,86 102,102" fill="#86efac" stroke="#166534" stroke-width="2"/>
-              <polygon points="122,104 116,86 108,102" fill="#86efac" stroke="#166534" stroke-width="2"/>
-              <circle cx="105" cy="116" r="18" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
-              <text x="160" y="24" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="16" fill="#1e3a8a">Mr. Kittycat Protects Olivia & Ivy</text>
-            </svg>`;
-        case "star-rescue":
-          return `
-            <svg viewBox="0 0 320 170" class="w-full h-44 rounded-xl border border-slate-200 bg-indigo-50">
-              <rect width="320" height="170" fill="#eef2ff"/>
-              <!-- Icy Cave -->
-              <path d="M170 155 Q230 55 290 155 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
-              <!-- Golden Star -->
-              <polygon points="230,104 236,118 251,118 239,127 243,141 230,132 217,141 221,127 209,118 224,118" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
-              <!-- Candy Cane Rope -->
-              <path d="M85 85 Q155 115 222 120" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6" fill="none"/>
-              <text x="160" y="24" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="16" fill="#312e81">Mr. Kittycat's Candy-Cane Rope Rescue</text>
-            </svg>`;
-        case "celebration":
-          return `
-            <svg viewBox="0 0 320 170" class="w-full h-44 rounded-xl border border-slate-200 bg-amber-50">
-              <rect width="320" height="170" fill="#fffbeb"/>
-              <polygon points="160,34 115,145 205,145" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
-              <polygon points="160,14 165,25 177,25 167,32 171,43 160,36 149,43 153,32 143,25 155,25" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-              <circle cx="150" cy="75" r="4" fill="#f43f5e"/>
-              <circle cx="172" cy="95" r="4" fill="#38bdf8"/>
-              <circle cx="145" cy="118" r="4" fill="#facc15"/>
-              <circle cx="178" cy="124" r="4" fill="#a855f7"/>
-              <text x="160" y="162" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15" fill="#92400e">Merry Christmas in the Glowing Forest!</text>
-            </svg>`;
-        default:
-          return `
-            <svg viewBox="0 0 320 170" class="w-full h-44 rounded-xl border border-slate-200 bg-rose-50">
-              <rect width="320" height="170" fill="#fff1f2"/>
-              <circle cx="160" cy="74" r="30" fill="#fde6d8" stroke="#be123c" stroke-width="2"/>
-              <circle cx="150" cy="70" r="3" fill="#1e293b"/>
-              <circle cx="170" cy="70" r="3" fill="#1e293b"/>
-              <path d="M150 82 Q160 92 170 82" stroke="#be123c" stroke-width="2.5" fill="none"/>
-              <text x="160" y="132" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="17" fill="#881337">Olivia Chen — 7 Years Old</text>
-              <text x="160" y="152" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14" fill="#9f1239">"She writes stories and draws pictures!"</text>
-            </svg>`;
-      }
-    }
-
-    // ==================== BOOKSHELF RENDERING ====================
-    function renderBookshelf() {
-      const row1 = document.getElementById("shelf-row-1");
-      const row2 = document.getElementById("shelf-row-2");
-      row1.innerHTML = "";
-      row2.innerHTML = "";
-
-      const filteredBooks = BOOKS_DATA.filter((book) => {
-        const langMatch = currentLanguageFilter === "ALL" || book.language === currentLanguageFilter;
-        const seriesMatch = currentSeriesFilter === "ALL" || book.series === currentSeriesFilter;
-        return langMatch && seriesMatch;
-      });
-
-      filteredBooks.forEach((book) => {
-        const card = document.createElement("div");
-        card.className = "book-card cursor-pointer group flex flex-col";
-        card.onclick = () => handleBookCardClick(book);
-
-        const isFeatured = book.status === "published";
-        const coverInnerHTML =
-          book.coverType === "snow-monster-custom"
-            ? renderSnowMonsterCoverSVG()
-            : `
-              <div class="w-full h-full bg-gradient-to-br ${book.coverGradient} p-4 flex flex-col justify-between text-white relative">
-                <div class="flex items-center justify-between">
-                  <span class="px-2 py-0.5 rounded-md bg-black/35 text-[10px] font-extrabold tracking-wide uppercase">
-                    ${book.language} • ${book.status === "queued" ? "In Drive" : "Slot"}
-                  </span>
-                  <span class="text-xl">${book.coverEmoji}</span>
-                </div>
-                <div class="my-auto text-center px-1">
-                  <div class="brand-font text-base sm:text-lg font-bold leading-snug drop-shadow">
-                    ${book.title}
-                  </div>
-                  <div class="text-[11px] text-white/80 mt-1 line-clamp-2">
-                    ${book.subtitle}
-                  </div>
-                </div>
-                <div class="text-[10px] font-bold text-center bg-black/30 rounded-full py-1 px-2 text-amber-100">
-                  ${book.writtenDate}
-                </div>
-              </div>
-            `;
-
-        card.innerHTML = `
-          <div class="book-cover-box w-full">
-            ${coverInnerHTML}
-            ${
-              isFeatured
-                ? `<div class="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold shadow">
-                    ▶ Read & Listen
-                  </div>`
-                : `<div class="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-200 text-[10px] font-extrabold border border-amber-300/30">
-                    ${book.status === "queued" ? "Ready to Build" : "Future Series"}
-                  </div>`
-            }
-          </div>
-          <div class="mt-2.5 px-1 text-center">
-            <h3 class="font-extrabold text-xs sm:text-sm text-amber-50 drop-shadow line-clamp-1 group-hover:text-amber-200 transition">
-              ${book.title}
-            </h3>
-            <p class="text-[11px] text-amber-200/85 font-semibold">
-              ${book.writtenDate} • ${book.language === "ZH" ? "中文" : "English"}
-            </p>
-          </div>
-        `;
-
-        if (book.shelfRow === 1) {
-          row1.appendChild(card);
-        } else {
-          row2.appendChild(card);
-        }
-      });
-
-      if (!row1.children.length) {
-        row1.innerHTML = `<div class="col-span-full text-center py-8 text-amber-100/80 text-sm font-bold">No books match this filter on the top shelf yet.</div>`;
-      }
-      if (!row2.children.length) {
-        row2.innerHTML = `<div class="col-span-full text-center py-6 text-amber-100/75 text-xs font-bold">Switch filter to "All Shelves" to view queued and future books.</div>`;
-      }
-    }
-
-    function handleBookCardClick(book) {
-      if (book.status === "published") {
-        openBookReader(book);
-      } else {
-        showToast(`"${book.title}" is queued in Drive (${book.driveFolder}). Tell Gemini anytime to generate its square cover & flipbook pages!`);
-      }
-    }
-
-    // ==================== TIMELINE RENDERING ====================
-    function renderTimeline() {
-      const container = document.getElementById("timeline-list");
-      container.innerHTML = BOOKS_DATA.map((book) => {
-        const isReady = book.status === "published";
-        return `
-          <div class="p-5 rounded-2xl bg-[#fbf6ee] border border-[#e6d5be] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-xs font-extrabold">📅 ${book.writtenDate}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#decbb2] text-[#5c3c20] text-xs font-bold">${book.series}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">${book.language === "ZH" ? "中文" : "English"}</span>
-                ${book.audioFile ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">🎧 Audiobook Included</span>` : ""}
-              </div>
-              <h3 class="text-lg font-bold text-[#4a2e16]">${book.title}</h3>
-              <p class="text-xs sm:text-sm text-[#6d4c30]">${book.summary || book.partsSummary}</p>
-              <p class="text-[11px] font-semibold text-[#8c6440]">Google Drive Source: <code>${book.driveFolder}</code></p>
-            </div>
-            <div class="shrink-0">
-              ${
-                isReady
-                  ? `<button onclick="openBookReader(BOOKS_DATA[0])" class="px-4 py-2.5 rounded-xl bg-[#4a2e16] hover:bg-[#664020] text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
-                      Open Flipbook →
-                    </button>`
-                  : `<span class="inline-block px-3.5 py-2 rounded-xl bg-white border border-[#decbb2] text-xs font-extrabold text-[#7c5836]">
-                      Next to Publish
-                    </span>`
-              }
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // ==================== FLIPBOOK READER LOGIC ====================
-    function openBookReader(book) {
-      activeBook = book;
-      currentPageIndex = 0;
-      document.getElementById("view-bookshelf").classList.add("hidden");
-      document.getElementById("view-timeline").classList.add("hidden");
-      document.getElementById("view-about").classList.add("hidden");
-      document.getElementById("view-reader").classList.remove("hidden");
-
-      document.getElementById("reader-book-title").textContent = book.title;
-      document.getElementById("reader-book-subtitle").textContent = `${book.subtitle} (${book.ageAtWriting}) • Multi-Part Complete Book`;
-      document.getElementById("reader-date-badge").textContent = `📅 Written: ${book.writtenDate}`;
-      document.getElementById("reader-lang-badge").textContent = `🌐 ${book.language}`;
-      document.getElementById("reader-dedication-badge").textContent = `💝 ${book.dedication}`;
-
-      renderChapterPills();
-      renderFlipbookPage("none");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function closeBookReader() {
-      stopAudiobook();
-      document.getElementById("view-reader").classList.add("hidden");
-      switchMainTab(currentMainTab);
-    }
-
-    function renderChapterPills() {
-      const container = document.getElementById("chapter-pills");
-      const seenChapters = [];
-      activeBook.pages.forEach((p, idx) => {
-        if (!seenChapters.some((c) => c.name === p.chapter)) {
-          seenChapters.push({ name: p.chapter, pageIndex: idx });
-        }
-      });
-
-      container.innerHTML = seenChapters
-        .map((ch) => {
-          const isCurrent = activeBook.pages[currentPageIndex].chapter === ch.name;
-          return `
-            <button onclick="jumpToPage(${ch.pageIndex})" class="px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap transition ${
-              isCurrent
-                ? "bg-amber-700 text-white shadow-sm"
-                : "bg-[#f5eadb] text-[#5c3c20] hover:bg-[#e8d7c0]"
-            }">
-              ${ch.name}
-            </button>
-          `;
-        })
-        .join("");
-    }
-
-    function setReaderMode(mode) {
-      currentReaderMode = mode;
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.classList.remove("bg-[#4a2e16]", "text-white", "shadow-sm");
-        btn.classList.add("text-[#5c3c20]");
-      });
-      const activeBtn = document.getElementById(`mode-${mode}`);
-      activeBtn.classList.add("bg-[#4a2e16]", "text-white", "shadow-sm");
-      activeBtn.classList.remove("text-[#5c3c20]");
-
-      // Show/Hide enhancement slider & book spine
-      const enhanceBar = document.getElementById("enhancement-controls");
-      const spine = document.getElementById("book-spine");
-      if (mode === "printed") {
-        enhanceBar.classList.add("opacity-40", "pointer-events-none");
-      } else {
-        enhanceBar.classList.remove("opacity-40", "pointer-events-none");
-      }
-
-      if (mode === "split") {
-        spine.classList.remove("hidden");
-      } else {
-        spine.classList.add("hidden");
-      }
-
-      renderFlipbookPage("none");
-    }
-
-    function updateManuscriptClarity(val) {
-      manuscriptContrast = val;
-      document.getElementById("contrast-value").textContent = `${val}%`;
-      const manuscriptEl = document.getElementById("manuscript-sheet");
-      if (manuscriptEl) {
-        manuscriptEl.style.filter = `contrast(${val}%) brightness(102%)`;
-      }
-    }
-
-    function jumpToPage(index) {
-      if (index === currentPageIndex) return;
-      const direction = index > currentPageIndex ? "next" : "prev";
-      currentPageIndex = index;
-      renderChapterPills();
-      renderFlipbookPage(direction);
-    }
-
-    function turnPage(delta) {
-      if (!activeBook) return;
-      const nextIndex = currentPageIndex + delta;
-      if (nextIndex < 0 || nextIndex >= activeBook.pages.length) return;
-      currentPageIndex = nextIndex;
-      renderChapterPills();
-      renderFlipbookPage(delta > 0 ? "next" : "prev");
-    }
-
-    function renderFlipbookPage(direction) {
-      const page = activeBook.pages[currentPageIndex];
-      const container = document.getElementById("flipbook-page-content");
-
-      // Trigger Right-to-Left Page Turn Animation
-      container.classList.remove("animate-turn-next", "animate-turn-prev");
-      void container.offsetWidth; // Force reflow
-      if (direction === "next") {
-        container.classList.add("animate-turn-next");
-      } else if (direction === "prev") {
-        container.classList.add("animate-turn-prev");
-      }
-
-      // Build Left Leaf: Enhanced Original Manuscript & Hand-Drawn Illustration
-      const manuscriptLeafHTML = `
-        <div id="manuscript-sheet" style="filter: contrast(${manuscriptContrast}%) brightness(102%);" class="notebook-lined-paper rounded-2xl p-5 sm:p-7 pl-10 sm:pl-12 border border-[#dfd3be] shadow-inner flex flex-col justify-between min-h-[460px]">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100/90 text-amber-950 text-[11px] font-extrabold">
-                ✏️ Original Manuscript (Enhanced Clarity • Unaltered)
-              </span>
-              <span class="text-xs font-extrabold text-slate-500">${page.pageNumber}</span>
-            </div>
-
-            <div class="mb-4">
-              ${renderPageIllustrationSVG(page.illustrationType)}
-            </div>
-
-            <h4 class="handwritten-font text-2xl font-bold text-slate-800 underline decoration-slate-400 mb-1">
-              ${page.manuscriptHeading}
-            </h4>
-            <div class="handwritten-font text-xl sm:text-[22px] text-slate-800 tracking-wide">
-              ${page.manuscriptLines.map((line) => `<div>${line}</div>`).join("")}
-            </div>
-          </div>
-
-          <div class="pt-4 mt-4 border-t border-slate-300/70 flex items-center justify-between text-[11px] font-bold text-slate-500">
-            <span>Preserves Olivia's original spelling & pencil strokes</span>
-            <span>Clarity: ${manuscriptContrast}%</span>
-          </div>
-        </div>
-      `;
-
-      // Build Right Leaf: Clean Spell-Checked Printed Transcript
-      const printedLeafHTML = `
-        <div class="bg-[#fffdf9] rounded-2xl p-5 sm:p-8 border border-[#e7dac4] flex flex-col justify-between min-h-[460px]">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-950 text-[11px] font-extrabold">
-                🔤 Clean Printed Transcript (Spell-Checked)
-              </span>
-              <span class="text-xs font-bold text-[#8c6440]">${page.chapter}</span>
-            </div>
-
-            <h3 class="serif-book text-2xl sm:text-3xl font-semibold text-[#3a2412] mb-5 leading-snug">
-              ${page.printedTitle}
-            </h3>
-
-            <div class="serif-book text-base sm:text-lg text-[#4a3321] space-y-4 leading-relaxed">
-              ${page.printedParagraphs.map((p) => `<p>${p}</p>`).join("")}
-            </div>
-          </div>
-
-          <div class="pt-5 mt-6 border-t border-[#efe4d2] flex items-center justify-between text-xs text-[#8c6440] font-semibold">
-            <span>Written by Olivia Chen • ${activeBook.writtenDate}</span>
-            <span>Swipe ← to turn page</span>
-          </div>
-        </div>
-      `;
-
-      if (currentReaderMode === "split") {
-        container.innerHTML = `
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
-            ${manuscriptLeafHTML}
-            ${printedLeafHTML}
-          </div>
-        `;
-      } else if (currentReaderMode === "manuscript") {
-        container.innerHTML = `
-          <div class="max-w-3xl mx-auto">
-            ${manuscriptLeafHTML}
-          </div>
-        `;
-      } else {
-        container.innerHTML = `
-          <div class="max-w-3xl mx-auto">
-            ${printedLeafHTML}
-          </div>
-        `;
-      }
-
-      // Update Page Controls
-      document.getElementById("page-indicator").textContent = `${page.pageNumber} (${currentPageIndex + 1} of ${activeBook.pages.length})`;
-      document.getElementById("btn-prev-page").disabled = currentPageIndex === 0;
-      document.getElementById("btn-next-page").disabled = currentPageIndex === activeBook.pages.length - 1;
-    }
-
-    // ==================== AUDIOBOOK PLAYER (WEB AUDIO SIMULATION) ====================
-    function toggleAudiobook() {
-      if (isAudioPlaying) {
-        stopAudiobook();
-      } else {
-        startAudiobook();
-      }
-    }
-
-    function startAudiobook() {
-      isAudioPlaying = true;
-      document.getElementById("audio-play-icon").textContent = "⏸";
-      document.getElementById("audio-play-label").textContent = "Playing Narration...";
-      showToast(`Playing "${activeBook.audioFile}" (${audioSpeeds[audioSpeedIndex]}x)`);
-
-      // Gentle Web Audio story-chime ambiance so user hears immediate feedback without external audio URLs
+    async function loadBooksFromDrive() {
+      const statusEl = document.getElementById("status-text");
+      statusEl.textContent = "Syncing bookshelf from Google Drive…";
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        const notes = [523.25, 659.25, 783.99, 659.25];
-        let step = 0;
-        const playChime = () => {
-          if (!isAudioPlaying) return;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = notes[step % notes.length];
-          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.72);
-          step++;
-        };
-        playChime();
-        audioInterval = setInterval(playChime, 1600 / audioSpeeds[audioSpeedIndex]);
-      } catch (e) {
-        // Fallback silently if browser blocks audio context
+        const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Apps Script returned ok:false");
+        allBooks = data.books || [];
+        statusEl.textContent = `Loaded ${allBooks.length} book(s) directly from Google Drive.`;
+        renderSeriesTabs();
+        renderBooks();
+      } catch (err) {
+        statusEl.textContent = "Could not load Drive data: " + err.message;
+        document.getElementById("books-grid").innerHTML = `
+          <div class="col-span-full text-center text-amber-100 py-12 text-sm font-semibold">
+            Failed to fetch from Apps Script. Check that deployment access is set to "Anyone" and the Drive folder is named "Olivia portfolio".
+          </div>`;
       }
-    }
-
-    function stopAudiobook() {
-      isAudioPlaying = false;
-      document.getElementById("audio-play-icon").textContent = "▶";
-      document.getElementById("audio-play-label").textContent = "Listen: Audiobook (.m4a)";
-      if (audioInterval) {
-        clearInterval(audioInterval);
-        audioInterval = null;
-      }
-    }
-
-    function cycleAudioSpeed() {
-      audioSpeedIndex = (audioSpeedIndex + 1) % audioSpeeds.length;
-      const spd = audioSpeeds[audioSpeedIndex];
-      document.getElementById("audio-speed-btn").textContent = `${spd}x`;
-      if (isAudioPlaying) {
-        stopAudiobook();
-        startAudiobook();
-      }
-    }
-
-    // ==================== NAVIGATION & FILTERS ====================
-    function switchMainTab(tab) {
-      currentMainTab = tab;
-      document.getElementById("view-reader").classList.add("hidden");
-      document.getElementById("view-bookshelf").classList.toggle("hidden", tab !== "bookshelf");
-      document.getElementById("view-timeline").classList.toggle("hidden", tab !== "timeline");
-      document.getElementById("view-about").classList.toggle("hidden", tab !== "about");
-
-      document.querySelectorAll(".nav-pill").forEach((pill) => {
-        pill.classList.remove("bg-white", "text-[#4a2e16]", "shadow-sm");
-        pill.classList.add("text-[#7a5638]");
-      });
-      const activePill = document.getElementById(`nav-${tab}`);
-      activePill.classList.add("bg-white", "text-[#4a2e16]", "shadow-sm");
-      activePill.classList.remove("text-[#7a5638]");
     }
 
     function setLanguageFilter(lang) {
-      currentLanguageFilter = lang;
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.remove("bg-[#6e4726]", "text-white", "shadow-sm");
-        btn.classList.add("text-[#6e4726]");
+      currentLang = lang;
+      ["ALL", "EN", "ZH"].forEach(l => {
+        const btn = document.getElementById("lang-" + l);
+        btn.className = l === lang
+          ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white"
+          : "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726]";
       });
-      const activeBtn = document.getElementById(`lang-${lang}`);
-      activeBtn.classList.add("bg-[#6e4726]", "text-white", "shadow-sm");
-      renderBookshelf();
+      renderBooks();
+    }
+
+    function renderSeriesTabs() {
+      const seriesSet = new Set(["ALL"]);
+      allBooks.forEach(b => { if (b.series) seriesSet.add(b.series); });
+      const wrap = document.getElementById("series-tabs");
+      wrap.innerHTML = Array.from(seriesSet).map(s => {
+        const active = s === currentSeries;
+        const label = s === "ALL" ? "All Shelves" : s;
+        return `<button onclick="setSeriesFilter('${s.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap border transition ${
+          active ? "bg-[#4a2e16] text-white border-[#4a2e16]" : "bg-white text-[#5c3c20] border-[#e0ccb2] hover:bg-amber-50"
+        }">${label}</button>`;
+      }).join("");
     }
 
     function setSeriesFilter(series) {
-      currentSeriesFilter = series;
-      document.querySelectorAll(".series-btn").forEach((btn) => {
-        btn.classList.remove("bg-[#4a2e16]", "text-white");
-        btn.classList.add("bg-white", "text-[#5c3c20]");
+      currentSeries = series;
+      renderSeriesTabs();
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const grid = document.getElementById("books-grid");
+      const filtered = allBooks.filter(b => {
+        const matchLang = currentLang === "ALL" || b.language === currentLang;
+        const matchSeries = currentSeries === "ALL" || b.series === currentSeries;
+        return matchLang && matchSeries;
       });
-      const activeBtn = document.getElementById(`series-${series}`);
-      if (activeBtn) {
-        activeBtn.classList.add("bg-[#4a2e16]", "text-white");
-        activeBtn.classList.remove("bg-white", "text-[#5c3c20]");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center text-amber-100/90 py-12 font-bold">No books match this filter yet.</div>`;
+        return;
       }
-      renderBookshelf();
+
+      grid.innerHTML = filtered.map((book, idx) => {
+        const coverHtml = book.coverUrl
+          ? `<img src="${book.coverUrl}" alt="${book.title}" class="w-full h-full object-cover" loading="lazy" />`
+          : `<div class="w-full h-full bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900 flex flex-col items-center justify-center p-4 text-center text-white">
+               <span class="text-4xl mb-2">📖</span>
+               <span class="font-bold text-sm leading-snug line-clamp-3">${book.title}</span>
+             </div>`;
+
+        return `
+          <div class="book-card flex flex-col items-center" onclick="openReader(${allBooks.indexOf(book)})">
+            <div class="book-cover-box w-full">${coverHtml}</div>
+            <div class="mt-3 text-center px-1">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${book.title}</div>
+              <div class="text-[11px] font-semibold text-amber-200/90 mt-0.5">${book.series || "Stories"} • ${book.language || "EN"}</div>
+            </div>
+          </div>`;
+      }).join("");
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast-banner");
-      document.getElementById("toast-text").textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 4200);
+    function openReader(index) {
+      const book = allBooks[index];
+      if (!book) return;
+
+      document.getElementById("modal-title").textContent = book.title;
+      document.getElementById("modal-meta").textContent = `${book.series || "Stories"} • ${book.language || "EN"} • ${book.writtenDate || book.updatedAt || ""}`;
+
+      const audioWrap = document.getElementById("modal-audio-wrap");
+      const audioEl = document.getElementById("modal-audio");
+      if (book.audioUrl) {
+        audioEl.src = book.audioUrl;
+        audioWrap.classList.remove("hidden");
+      } else {
+        audioEl.pause();
+        audioEl.src = "";
+        audioWrap.classList.add("hidden");
+      }
+
+      const pdfWrap = document.getElementById("modal-pdf-wrap");
+      const pdfEl = document.getElementById("modal-pdf");
+      if (book.pdfUrl) {
+        pdfEl.src = book.pdfUrl;
+        pdfWrap.classList.remove("hidden");
+      } else {
+        pdfEl.src = "";
+        pdfWrap.classList.add("hidden");
+      }
+
+      const notesEl = document.getElementById("modal-notes");
+      if (book.metaText && book.metaText.trim()) {
+        notesEl.textContent = book.metaText;
+        notesEl.classList.remove("hidden");
+      } else {
+        notesEl.classList.add("hidden");
+      }
+
+      document.getElementById("reader-modal").classList.remove("hidden");
     }
 
-    // ==================== SWIPE & KEYBOARD PAGE-TURNING ====================
-    function setupFlipbookGestures() {
-      const spread = document.getElementById("book-spread-container");
-
-      spread.addEventListener("touchstart", (e) => {
-        pointerStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      spread.addEventListener("touchend", (e) => {
-        if (pointerStartX === null) return;
-        const diffX = e.changedTouches[0].screenX - pointerStartX;
-        if (Math.abs(diffX) > 45) {
-          // Swipe right-to-left (diffX < 0) advances to next page like a physical book
-          turnPage(diffX < 0 ? 1 : -1);
-        }
-        pointerStartX = null;
-      }, { passive: true });
-
-      spread.addEventListener("mousedown", (e) => {
-        pointerStartX = e.clientX;
-      });
-
-      spread.addEventListener("mouseup", (e) => {
-        if (pointerStartX === null) return;
-        const diffX = e.clientX - pointerStartX;
-        if (Math.abs(diffX) > 65) {
-          turnPage(diffX < 0 ? 1 : -1);
-        }
-        pointerStartX = null;
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (document.getElementById("view-reader").classList.contains("hidden")) return;
-        if (e.key === "ArrowRight") turnPage(1);
-        if (e.key === "ArrowLeft") turnPage(-1);
-      });
+    function closeReader() {
+      const audioEl = document.getElementById("modal-audio");
+      audioEl.pause();
+      document.getElementById("modal-pdf").src = "";
+      document.getElementById("reader-modal").classList.add("hidden");
     }
 
-    // Initialize Application
-    window.addEventListener("DOMContentLoaded", () => {
-      renderBookshelf();
-      renderTimeline();
-      setupFlipbookGestures();
-    });
+    loadBooksFromDrive();
   </script>
 </body>
 </html>
