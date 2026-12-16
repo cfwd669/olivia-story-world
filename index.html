@@ -79,4 +79,393 @@
       box-shadow:
         -4px 0 0 #e6dccb,
         -7px 2px 8px rgba(30, 15, 4, 0.45),
-        0 12px 22px rgba(30, 
+        0 12px 22px rgba(30, 15, 4, 0.38);
+      position: relative;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .book-cover-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 12px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(0, 0, 0, 0.22) 38%,
+        rgba(255, 255, 255, 0.14) 68%,
+        rgba(0, 0, 0, 0.06) 100%
+      );
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .paper-sheet {
+      background: var(--paper-cream);
+      border-radius: 16px;
+      box-shadow:
+        0 20px 50px rgba(45, 28, 14, 0.22),
+        0 0 0 1px rgba(138, 102, 66, 0.2),
+        inset 0 0 30px rgba(218, 198, 165, 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes turnNext {
+      0% { opacity: 0.35; transform: translateX(22px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes turnPrev {
+      0% { opacity: 0.35; transform: translateX(-22px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .anim-next { animation: turnNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-prev { animation: turnPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-[#fbf5ec]/95 backdrop-blur-md border-b border-[#e3d2bc] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/60 flex items-center justify-center shadow-sm text-2xl">
+          📚
+        </div>
+        <div>
+          <span class="brand-font text-xl sm:text-2xl font-bold text-[#4a2e16] tracking-tight block leading-none">
+            Olivia's Story World
+          </span>
+          <span class="text-xs text-[#8c6440] font-semibold hidden sm:inline-block mt-1">
+            Written & Illustrated by Olivia Chen • Managed on Google Drive
+          </span>
+        </div>
+      </div>
+
+      <button onclick="loadBooksFromDrive()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#efe2d0] hover:bg-[#e4d0b5] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition shadow-xs">
+        <span>🔄</span>
+        <span>Refresh Shelf</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Bookshelf -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-[#e6d5be] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">Welcome to Olivia’s Reading Room</h1>
+        <p id="status-banner" class="text-sm text-[#6d4c30] mt-1">
+          Syncing books and pages from Google Drive…
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-[#f4eadc] p-1 rounded-xl border border-[#e2cfb5]">
+          <button onclick="setLanguageFilter('ALL')" id="lang-ALL" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs">All</button>
+          <button onclick="setLanguageFilter('EN')" id="lang-EN" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">English</button>
+          <button onclick="setLanguageFilter('ZH')" id="lang-ZH" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">中文</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Series Pills -->
+    <div id="series-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+    <!-- Warm Oak Bookshelf -->
+    <div class="bookshelf-cabinet overflow-hidden">
+      <div class="shelf-back-recess px-5 sm:px-8 pt-8 pb-2 min-h-[320px]">
+        <div id="books-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 items-end pb-4"></div>
+      </div>
+      <div class="oak-plank"></div>
+    </div>
+  </main>
+
+  <!-- Interactive Page-by-Page Flipbook Modal -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+    <div class="bg-[#f6efe4] w-full max-w-4xl max-h-[95vh] rounded-3xl shadow-2xl border border-[#d9c3a5] flex flex-col overflow-hidden">
+      <!-- Modal Top Bar -->
+      <div class="p-4 bg-white border-b border-[#e6d5be] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="m-title" class="text-lg sm:text-xl font-bold text-[#4a2e16]"></h2>
+          <p id="m-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label class="text-xs font-extrabold text-[#5c3c20] bg-[#fbf6ee] px-3 py-1.5 rounded-xl border border-[#e6d5be] flex items-center gap-1.5">
+            <span>✨ Clarity:</span>
+            <input id="clarity-slider" type="range" min="90" max="165" value="118" oninput="applyClarity(this.value)" class="w-20 accent-amber-700 cursor-pointer" />
+            <span id="clarity-label" class="w-9 text-amber-800">118%</span>
+          </label>
+
+          <button onclick="closeReader()" class="px-3.5 py-2 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Audiobook Bar -->
+      <div id="m-audio-wrap" class="hidden px-4 py-2.5 bg-[#fbf6ee] border-b border-[#e6d5be] flex items-center gap-3">
+        <span class="text-xs font-extrabold text-emerald-800 shrink-0">🎧 Audiobook:</span>
+        <audio id="m-audio" controls class="h-8 flex-1 min-w-[180px]"></audio>
+      </div>
+
+      <!-- Page Stage -->
+      <div id="m-body" class="flex-1 overflow-auto p-4 sm:p-6 flex flex-col items-center justify-center select-none"></div>
+
+      <!-- Bottom Flip Controls -->
+      <div id="m-footer" class="p-3.5 sm:px-6 bg-white border-t border-[#e6d5be] flex items-center justify-between gap-3">
+        <button id="prev-page-btn" onclick="turnPage(-1)" class="px-4 py-2.5 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] disabled:opacity-40 disabled:cursor-not-allowed text-[#4a2e16] text-xs sm:text-sm font-extrabold transition">
+          ← Prev Page
+        </button>
+
+        <div class="text-center">
+          <div id="page-indicator" class="text-xs sm:text-sm font-extrabold text-[#4a2e16]">Page 1 of 1</div>
+          <div class="text-[11px] text-[#8c6440] font-semibold hidden sm:block">Click page or use ← / → arrow keys or swipe</div>
+        </div>
+
+        <button id="next-page-btn" onclick="turnPage(1)" class="px-4 py-2.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold transition shadow-xs">
+          Next Page →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzok5MZ95f9KsifR-8b_X8IA6mIb7d_MlXzIs-4cfCWXIF44RRgy3R-zn7U5Rx3e4v32g/exec";
+
+    let allBooks = [];
+    let currentLang = "ALL";
+    let currentSeries = "ALL";
+    let activeBook = null;
+    let currentPageIndex = 0;
+    let turnDirection = "next";
+    let swipeStartX = 0;
+
+    async function loadBooksFromDrive() {
+      const banner = document.getElementById("status-banner");
+      banner.textContent = "Syncing bookshelf from Google Drive…";
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Failed to load books");
+        allBooks = Array.isArray(data.books) ? data.books : [];
+        banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive • Tap any book to flip pages.`;
+        renderSeriesTabs();
+        renderBookshelf();
+      } catch (err) {
+        banner.textContent = "Sync error: " + err.message;
+        document.getElementById("books-grid").innerHTML = `
+          <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
+            Could not load books from Google Drive. Please check your Apps Script deployment and folder sharing permissions.
+          </div>`;
+      }
+    }
+
+    function setLanguageFilter(lang) {
+      currentLang = lang;
+      ["ALL", "EN", "ZH"].forEach(l => {
+        const btn = document.getElementById("lang-" + l);
+        btn.className = l === lang
+          ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs"
+          : "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60";
+      });
+      renderBookshelf();
+    }
+
+    function renderSeriesTabs() {
+      const seriesSet = new Set(["ALL"]);
+      allBooks.forEach(b => { if (b.series) seriesSet.add(b.series); });
+      const container = document.getElementById("series-tabs");
+      container.innerHTML = Array.from(seriesSet).map(series => {
+        const active = series === currentSeries;
+        const label = series === "ALL" ? "All Shelves" : series;
+        const safe = series.replace(/'/g, "\\'");
+        return `
+          <button onclick="setSeriesFilter('${safe}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap border transition ${
+            active ? "bg-[#4a2e16] text-white border-[#4a2e16] shadow-xs" : "bg-white text-[#5c3c20] border-[#e0ccb2] hover:bg-amber-50"
+          }">${label}</button>`;
+      }).join("");
+    }
+
+    function setSeriesFilter(series) {
+      currentSeries = series;
+      renderSeriesTabs();
+      renderBookshelf();
+    }
+
+    function renderBookshelf() {
+      const grid = document.getElementById("books-grid");
+      const filtered = allBooks.filter(book => {
+        const matchLang = currentLang === "ALL" || (book.language || "EN") === currentLang;
+        const matchSeries = currentSeries === "ALL" || (book.series || "Stories") === currentSeries;
+        return matchLang && matchSeries;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">No books match this filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(book => {
+        const realIdx = allBooks.indexOf(book);
+        const pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
+        const coverContent = book.coverUrl
+          ? `<img src="${book.coverUrl}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover" loading="lazy" />`
+          : `<div class="w-full h-full bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900 flex flex-col items-center justify-center p-4 text-white text-center">
+               <span class="text-4xl mb-2">📖</span>
+               <span class="font-bold text-sm leading-snug line-clamp-3">${escapeHtml(book.title)}</span>
+             </div>`;
+
+        return `
+          <div class="book-card flex flex-col items-center" onclick="openBookReader(${realIdx})">
+            <div class="book-cover-box w-full">${coverContent}</div>
+            <div class="mt-3 text-center px-1">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${escapeHtml(book.title)}</div>
+              <div class="text-[11px] font-semibold text-amber-200/90 mt-0.5">
+                ${escapeHtml(book.language || "EN")} • ${pageCount > 0 ? pageCount + " pages" : (book.pdfUrl ? "PDF" : "Folder")}
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openBookReader(index) {
+      activeBook = allBooks[index];
+      if (!activeBook) return;
+
+      currentPageIndex = 0;
+      turnDirection = "next";
+
+      document.getElementById("m-title").textContent = activeBook.title || "Untitled Story";
+      document.getElementById("m-meta").textContent = `${activeBook.series || "Stories"} • ${activeBook.language || "EN"} • ${activeBook.writtenDate || activeBook.updatedAt || ""}`;
+
+      const audioWrap = document.getElementById("m-audio-wrap");
+      const audioEl = document.getElementById("m-audio");
+      if (activeBook.audioUrl) {
+        audioEl.src = activeBook.audioUrl;
+        audioWrap.classList.remove("hidden");
+      } else {
+        audioEl.pause();
+        audioEl.removeAttribute("src");
+        audioWrap.classList.add("hidden");
+      }
+
+      document.getElementById("reader-modal").classList.remove("hidden");
+      renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+      const body = document.getElementById("m-body");
+      const footer = document.getElementById("m-footer");
+      const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [];
+
+      if (pages.length > 0) {
+        footer.classList.remove("hidden");
+        const page = pages[currentPageIndex];
+        const total = pages.length;
+
+        document.getElementById("page-indicator").textContent = `Page ${currentPageIndex + 1} of ${total}`;
+        document.getElementById("prev-page-btn").disabled = currentPageIndex <= 0;
+        document.getElementById("next-page-btn").disabled = currentPageIndex >= total - 1;
+
+        const animClass = turnDirection === "prev" ? "anim-prev" : "anim-next";
+        const canGoNext = currentPageIndex < total - 1;
+
+        body.innerHTML = `
+          <div class="paper-sheet ${animClass} w-full max-w-2xl p-4 sm:p-6 flex flex-col items-center ${canGoNext ? "cursor-pointer" : ""}" ${canGoNext ? `onclick="turnPage(1)"` : ""}>
+            <div class="w-full flex items-center justify-between text-xs font-extrabold text-[#8c6440] mb-3">
+              <span>${escapeHtml(page.title || page.pageNumber || ("Page " + (currentPageIndex + 1)))}</span>
+              <span>${currentPageIndex + 1} / ${total}</span>
+            </div>
+            <img
+              id="current-page-img"
+              src="${page.imageUrl}"
+              alt="Page ${currentPageIndex + 1}"
+              class="max-h-[58vh] w-auto object-contain rounded-lg shadow-sm"
+              onerror="this.alt='Failed to load page image'; this.className='p-6 text-xs font-bold text-rose-700';"
+            />
+          </div>`;
+
+        applyClarity(document.getElementById("clarity-slider").value);
+      } else if (activeBook?.pdfUrl) {
+        footer.classList.add("hidden");
+        body.innerHTML = `
+          <iframe
+            src="${activeBook.pdfUrl}"
+            class="w-full h-[64vh] rounded-2xl border border-[#decbb2] bg-white"
+            allow="autoplay"
+          ></iframe>`;
+      } else {
+        footer.classList.add("hidden");
+        body.innerHTML = `
+          <div class="text-center py-12 text-sm font-bold text-[#6d4c30]">
+            No pages uploaded yet. Put page images inside <code>pages/</code> or upload to <code>upload file</code>.
+          </div>`;
+      }
+    }
+
+    function turnPage(delta) {
+      const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [];
+      const nextIndex = currentPageIndex + delta;
+      if (nextIndex >= 0 && nextIndex < pages.length) {
+        turnDirection = delta > 0 ? "next" : "prev";
+        currentPageIndex = nextIndex;
+        renderCurrentPage();
+      }
+    }
+
+    function applyClarity(val) {
+      const pct = Number(val) || 118;
+      const label = document.getElementById("clarity-label");
+      if (label) label.textContent = pct + "%";
+      const img = document.getElementById("current-page-img");
+      if (!img) return;
+      const brightness = Math.min(128, Math.max(92, 95 + (pct - 100) * 0.35));
+      img.style.filter = `contrast(${pct}%) brightness(${brightness}%)`;
+    }
+
+    function closeReader() {
+      const audioEl = document.getElementById("m-audio");
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      document.getElementById("reader-modal").classList.add("hidden");
+      activeBook = null;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!activeBook) return;
+      if (e.key === "ArrowRight") turnPage(1);
+      if (e.key === "ArrowLeft") turnPage(-1);
+      if (e.key === "Escape") closeReader();
+    });
+
+    const readerBody = document.getElementById("m-body");
+    readerBody.addEventListener("touchstart", (e) => {
+      swipeStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    readerBody.addEventListener("touchend", (e) => {
+      const diff = swipeStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) {
+        turnPage(diff > 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    loadBooksFromDrive();
+  </script>
+</body>
+</html>
