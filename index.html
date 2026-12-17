@@ -469,7 +469,7 @@
               </button>
             </div>
 
-            <div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] flex items-center justify-center p-2" style="max-height: ${baseMaxH};">
+            <div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] block text-center p-2" style="max-height: ${baseMaxH};">
               <img
                 id="current-page-img"
                 src="${page.imageUrl}"
@@ -479,12 +479,17 @@
                 onmousemove="handleLoupeMove(event)"
                 onmouseleave="hideLoupe()"
                 style="max-height: ${zoomPct === 100 ? baseMaxH : 'none'}; width: ${zoomPct === 100 ? 'auto' : (scaleFactor * 85) + '%'}; max-width: none; cursor: ${loupeEnabled ? 'crosshair' : (zoomPct > 100 ? 'grab' : 'zoom-in')};"
-                class="object-contain rounded-lg shadow-sm transition-[width] duration-150"
+                class="inline-block object-contain rounded-lg shadow-sm transition-[width] duration-150"
                 onerror="this.alt='Failed to load page image'; this.className='p-6 text-xs font-bold text-rose-700';"
               />
             </div>
           </div>`;
         applyClarity(document.getElementById("clarity-slider").value);
+        const vp = document.getElementById("img-viewport");
+        if (vp) {
+          vp.scrollTop = 0;
+          vp.scrollLeft = 0;
+        }
       } else if (activeBook?.pdfUrl) {
         footer.classList.add("hidden");
         body.innerHTML = `
