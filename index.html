@@ -100,9 +100,9 @@
       background: var(--paper-cream);
       border-radius: 16px;
       box-shadow:
-        0 20px 50px rgba(45, 28, 14, 0.22),
+        0 14px 36px rgba(45, 28, 14, 0.14),
         0 0 0 1px rgba(138, 102, 66, 0.2),
-        inset 0 0 30px rgba(218, 198, 165, 0.32);
+        inset 0 0 28px rgba(218, 198, 165, 0.28);
       position: relative;
     }
     #loupe-box {
@@ -133,8 +133,8 @@
   <!-- Loupe Lens -->
   <div id="loupe-box"></div>
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 bg-[#fbf5ec]/95 backdrop-blur-md border-b border-[#e3d2bc] shadow-sm">
+  <!-- Bookshelf Top Navigation Header -->
+  <header id="shelf-header" class="sticky top-0 z-30 bg-[#fbf5ec]/95 backdrop-blur-md border-b border-[#e3d2bc] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/60 flex items-center justify-center shadow-sm text-2xl">
@@ -159,8 +159,8 @@
     </div>
   </header>
 
-  <!-- Main Bookshelf -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <!-- Main Bookshelf View -->
+  <main id="shelf-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
     <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-[#e6d5be] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">Welcome to Olivia's Reading Room</h1>
@@ -189,61 +189,59 @@
     </div>
   </main>
 
-  <!-- Interactive Page-by-Page Flipbook Modal -->
-  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div id="reader-card" class="bg-[#f6efe4] w-full max-w-6xl h-[94vh] rounded-3xl shadow-2xl border border-[#d9c3a5] flex flex-col overflow-hidden transition-all duration-200">
-      <!-- Modal Top Bar -->
-      <div class="px-4 py-3 bg-white border-b border-[#e6d5be] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+  <!-- Full-Screen Book Reader View -->
+  <section id="reader-view" class="hidden fixed inset-0 z-50 bg-[#f6efe4] w-screen h-screen flex flex-col overflow-hidden">
+    <!-- Top Reader Header -->
+    <div class="px-3 sm:px-6 py-2.5 bg-[#fbf5ec] border-b border-[#e3d2bc] shadow-xs flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          onclick="closeReader()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs sm:text-sm font-extrabold transition shrink-0 shadow-xs"
+        >
+          <span>←</span>
+          <span>Bookshelf</span>
+        </button>
         <div class="min-w-0">
-          <h2 id="m-title" class="text-lg sm:text-xl font-bold text-[#4a2e16] truncate"></h2>
-          <p id="m-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5 truncate"></p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Clarity Slider -->
-          <label class="text-xs font-extrabold text-[#5c3c20] bg-[#fbf6ee] px-2.5 py-1.5 rounded-xl border border-[#e6d5be] flex items-center gap-1.5">
-            <span>Clarity</span>
-            <input id="clarity-slider" type="range" min="90" max="165" value="118" oninput="applyClarity(this.value)" class="w-16 sm:w-20 accent-amber-700 cursor-pointer" />
-            <span id="clarity-label" class="w-9 text-amber-800">118%</span>
-          </label>
-
-          <!-- Expand / Theatre Mode -->
-          <button onclick="toggleExpandModal()" id="expand-btn" class="px-3 py-2 rounded-xl bg-[#fbf6ee] hover:bg-[#efe2d0] border border-[#e6d5be] text-[#4a2e16] text-xs font-extrabold transition">
-            ⛶ Expand
-          </button>
-
-          <button onclick="closeReader()" class="px-3.5 py-2 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition">
-            ✕ Close
-          </button>
+          <h2 id="m-title" class="text-base sm:text-xl font-bold text-[#4a2e16] truncate leading-tight"></h2>
+          <p id="m-meta" class="text-xs text-[#7c5836] font-semibold truncate"></p>
         </div>
       </div>
 
-      <!-- Optional Audiobook Bar -->
-      <div id="m-audio-wrap" class="hidden px-4 py-2 bg-[#fbf6ee] border-b border-[#e6d5be] flex items-center gap-3 shrink-0">
-        <span class="text-xs font-extrabold text-emerald-800 shrink-0">🎧 Audiobook:</span>
-        <audio id="m-audio" controls class="h-8 flex-1 min-w-[180px]"></audio>
-      </div>
-
-      <!-- Page Stage -->
-      <div id="m-body" class="flex-1 overflow-auto p-3 sm:p-5 flex items-center justify-center select-none bg-[#efe5d5]/60"></div>
-
-      <!-- Bottom Flip Controls -->
-      <div id="m-footer" class="p-3 sm:px-6 bg-white border-t border-[#e6d5be] flex items-center justify-between gap-3 shrink-0">
-        <button id="prev-page-btn" onclick="turnPage(-1)" class="px-4 py-2.5 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] disabled:opacity-40 disabled:cursor-not-allowed text-[#4a2e16] text-xs sm:text-sm font-extrabold transition">
-          ← Prev Page
-        </button>
-        <div class="text-center">
-          <div id="page-indicator" class="text-xs sm:text-sm font-extrabold text-[#4a2e16]">Page 1 of 1</div>
-          <div class="text-[11px] text-[#8c6440] font-semibold hidden sm:block">
-            Click image to toggle 200% zoom · Drag when zoomed · Use ← / → keys to flip
-          </div>
-        </div>
-        <button id="next-page-btn" onclick="turnPage(1)" class="px-4 py-2.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold transition shadow-xs">
-          Next Page →
-        </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Clarity Slider -->
+        <label class="text-xs font-extrabold text-[#5c3c20] bg-white px-2.5 py-1.5 rounded-xl border border-[#e6d5be] flex items-center gap-1.5">
+          <span>Clarity</span>
+          <input id="clarity-slider" type="range" min="90" max="165" value="118" oninput="applyClarity(this.value)" class="w-16 sm:w-20 accent-amber-700 cursor-pointer" />
+          <span id="clarity-label" class="w-9 text-amber-800">118%</span>
+        </label>
       </div>
     </div>
-  </div>
+
+    <!-- Optional Audiobook Bar -->
+    <div id="m-audio-wrap" class="hidden px-4 sm:px-6 py-2 bg-[#fbf6ee] border-b border-[#e6d5be] flex items-center gap-3 shrink-0">
+      <span class="text-xs font-extrabold text-emerald-800 shrink-0">🎧 Audiobook:</span>
+      <audio id="m-audio" controls class="h-8 flex-1 min-w-[180px]"></audio>
+    </div>
+
+    <!-- Full-Screen Page Stage -->
+    <div id="m-body" class="flex-1 overflow-auto p-2 sm:p-4 flex items-start justify-center select-none bg-[#efe5d5]/70"></div>
+
+    <!-- Bottom Flip Controls -->
+    <div id="m-footer" class="px-3 sm:px-6 py-2.5 bg-white border-t border-[#e6d5be] flex items-center justify-between gap-3 shrink-0">
+      <button id="prev-page-btn" onclick="turnPage(-1)" class="px-4 py-2 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] disabled:opacity-40 disabled:cursor-not-allowed text-[#4a2e16] text-xs sm:text-sm font-extrabold transition">
+        ← Prev Page
+      </button>
+      <div class="text-center">
+        <div id="page-indicator" class="text-xs sm:text-sm font-extrabold text-[#4a2e16]">Page 1 of 1</div>
+        <div class="text-[11px] text-[#8c6440] font-semibold hidden sm:block">
+          Click image to toggle 200% zoom · Drag when zoomed · Use ← / → keys or swipe to flip
+        </div>
+      </div>
+      <button id="next-page-btn" onclick="turnPage(1)" class="px-4 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold transition shadow-xs">
+        Next Page →
+      </button>
+    </div>
+  </section>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzok5MZ95f9KsifR-8b_X8IA6mIb7d_MlXzIs-4cfCWXIF44RRgy3R-zn7U5Rx3e4v32g/exec";
@@ -256,7 +254,6 @@
     let turnDirection = "next";
     let zoomPct = 100;
     let loupeEnabled = false;
-    let isExpanded = false;
 
     // Swipe & Pan state
     let swipeStartX = 0;
@@ -297,7 +294,7 @@
             throw new Error((data && data.error) || "Failed to load books");
           }
           allBooks = Array.isArray(data.books) ? data.books : [];
-          banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to read & zoom.`;
+          banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to open full-screen reader.`;
           renderSeriesTabs();
           renderBookshelf();
         } catch (err) {
@@ -413,7 +410,9 @@
         audioWrap.classList.add("hidden");
       }
 
-      document.getElementById("reader-modal").classList.remove("hidden");
+      document.getElementById("shelf-header").classList.add("hidden");
+      document.getElementById("shelf-view").classList.add("hidden");
+      document.getElementById("reader-view").classList.remove("hidden");
       renderCurrentPage();
     }
 
@@ -432,21 +431,21 @@
 
         const animClass = turnDirection === "prev" ? "anim-prev" : "anim-next";
         const scaleFactor = zoomPct / 100;
-        const baseMaxH = isExpanded ? "72vh" : "60vh";
+        const baseMaxH = "72vh";
 
         const zoomBtnClass = (target) => zoomPct === target
           ? "px-2.5 py-1 rounded-lg bg-[#4a2e16] text-white text-xs font-extrabold"
           : "px-2.5 py-1 rounded-lg bg-white hover:bg-[#efe2d0] text-[#4a2e16] border border-[#dfc9ac] text-xs font-extrabold";
 
         body.innerHTML = `
-          <div class="paper-sheet ${animClass} w-full max-w-4xl p-3 sm:p-5 flex flex-col items-center">
-            <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#8c6440] mb-2.5">
+          <div class="paper-sheet ${animClass} w-full max-w-6xl p-3 sm:p-5 flex flex-col items-center">
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#8c6440] mb-2">
               <span>${escapeHtml(page.title || page.pageNumber || ("Page " + (currentPageIndex + 1)))}</span>
               <span>${currentPageIndex + 1}/${total}</span>
             </div>
 
-            <!-- Prominent Zoom Toolbar right above the page -->
-            <div class="w-full mb-3 px-3 py-2 rounded-xl bg-[#f3e8d8] border border-[#e2cfb5] flex flex-wrap items-center justify-between gap-2">
+            <!-- Zoom Toolbar right above the page -->
+            <div class="w-full mb-2.5 px-3 py-2 rounded-xl bg-[#f3e8d8] border border-[#e2cfb5] flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-xs font-extrabold text-[#5c3c20] mr-1">🔍 Zoom:</span>
                 <button onclick="stepZoom(-25)" class="w-7 h-7 rounded-lg bg-white hover:bg-[#efe2d0] border border-[#dfc9ac] text-[#4a2e16] font-extrabold text-sm flex items-center justify-center">−</button>
@@ -478,7 +477,7 @@
                 onclick="handleImageClick()"
                 onmousemove="handleLoupeMove(event)"
                 onmouseleave="hideLoupe()"
-                style="max-height: ${zoomPct === 100 ? baseMaxH : 'none'}; width: ${zoomPct === 100 ? 'auto' : (scaleFactor * 85) + '%'}; max-width: none; cursor: ${loupeEnabled ? 'crosshair' : (zoomPct > 100 ? 'grab' : 'zoom-in')};"
+                style="max-height: ${zoomPct === 100 ? baseMaxH : 'none'}; width: ${zoomPct === 100 ? 'auto' : (scaleFactor * 92) + '%'}; max-width: none; cursor: ${loupeEnabled ? 'crosshair' : (zoomPct > 100 ? 'grab' : 'zoom-in')};"
                 class="inline-block object-contain rounded-lg shadow-sm transition-[width] duration-150"
                 onerror="this.alt='Failed to load page image'; this.className='p-6 text-xs font-bold text-rose-700';"
               />
@@ -495,7 +494,7 @@
         body.innerHTML = `
           <iframe
             src="${activeBook.pdfUrl}"
-            class="w-full h-full min-h-[65vh] rounded-2xl border border-[#decbb2] bg-white"
+            class="w-full max-w-6xl h-[76vh] rounded-2xl border border-[#decbb2] bg-white"
             allow="autoplay"
           ></iframe>`;
       } else {
@@ -559,22 +558,6 @@
       if (loupe) loupe.style.display = "none";
     }
 
-    function toggleExpandModal() {
-      isExpanded = !isExpanded;
-      const card = document.getElementById("reader-card");
-      const btn = document.getElementById("expand-btn");
-      if (isExpanded) {
-        card.classList.remove("max-w-6xl", "h-[94vh]", "rounded-3xl");
-        card.classList.add("max-w-none", "w-full", "h-full", "rounded-2xl");
-        btn.textContent = "🗗 Normal";
-      } else {
-        card.classList.add("max-w-6xl", "h-[94vh]", "rounded-3xl");
-        card.classList.remove("max-w-none", "w-full", "h-full", "rounded-2xl");
-        btn.textContent = "⛶ Expand";
-      }
-      renderCurrentPage();
-    }
-
     function turnPage(delta) {
       const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [];
       const nextIndex = currentPageIndex + delta;
@@ -603,7 +586,9 @@
       const audioEl = document.getElementById("m-audio");
       audioEl.pause();
       audioEl.removeAttribute("src");
-      document.getElementById("reader-modal").classList.add("hidden");
+      document.getElementById("reader-view").classList.add("hidden");
+      document.getElementById("shelf-header").classList.remove("hidden");
+      document.getElementById("shelf-view").classList.remove("hidden");
       activeBook = null;
     }
 
