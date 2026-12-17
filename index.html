@@ -107,8 +107,8 @@
     }
     #loupe-box {
       position: fixed;
-      width: 210px;
-      height: 210px;
+      width: 220px;
+      height: 220px;
       border-radius: 9999px;
       border: 4px solid #6e4726;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
@@ -267,24 +267,62 @@
     let scrollStartTop = 0;
     let didDrag = false;
 
-    async function loadBooksFromDrive() {
+    function loadBooksFromDrive() {
       const banner = document.getElementById("status-banner");
       banner.textContent = "Syncing bookshelf from Google Drive...";
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Failed to load books");
-        allBooks = Array.isArray(data.books) ? data.books : [];
-        banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to read & zoom.`;
-        renderSeriesTabs();
-        renderBookshelf();
-      } catch (err) {
-        banner.textContent = "Sync error: " + err.message;
+
+      const cbName = "onDriveBooksLoaded_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+      const script = document.createElement("script");
+      let finished = false;
+
+      const timer = setTimeout(() => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        banner.textContent = "Sync timeout: please check Apps Script deployment.";
+      }, 15000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = function (data) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        try {
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || "Failed to load books");
+          }
+          allBooks = Array.isArray(data.books) ? data.books : [];
+          banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to read & zoom.`;
+          renderSeriesTabs();
+          renderBookshelf();
+        } catch (err) {
+          banner.textContent = "Sync error: " + err.message;
+          document.getElementById("books-grid").innerHTML = `
+            <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
+              Could not load books from Google Drive. Please check your Apps Script deployment and folder sharing permissions.
+            </div>`;
+        }
+      };
+
+      script.onerror = function () {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        banner.textContent = "Sync error: Failed to load script from Google Drive.";
         document.getElementById("books-grid").innerHTML = `
           <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
-            Could not load books from Google Drive. Please check your Apps Script deployment and folder sharing permissions.
+            Could not load books from Google Drive. Please make sure code.gs supports JSONP callback and is redeployed as a New version.
           </div>`;
-      }
+      };
+
+      const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+      script.src = `${APPS_SCRIPT_URL}${sep}callback=${encodeURIComponent(cbName)}&_t=${Date.now()}`;
+      document.body.appendChild(script);
     }
 
     function setLanguageFilter(lang) {
