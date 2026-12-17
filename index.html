@@ -105,18 +105,6 @@
         inset 0 0 30px rgba(218, 198, 165, 0.32);
       position: relative;
     }
-    #loupe-box {
-      position: fixed;
-      width: 210px;
-      height: 210px;
-      border-radius: 9999px;
-      border: 4px solid #6e4726;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
-      z-index: 90;
-      background-repeat: no-repeat;
-      display: none;
-    }
     @keyframes turnNext {
       0% { opacity: 0.35; transform: translateX(22px) scale(0.985); }
       100% { opacity: 1; transform: translateX(0) scale(1); }
@@ -130,9 +118,6 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Loupe Lens -->
-  <div id="loupe-box"></div>
-
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 bg-[#fbf5ec]/95 backdrop-blur-md border-b border-[#e3d2bc] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
@@ -200,6 +185,14 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Zoom Controls -->
+          <div class="flex items-center bg-[#fbf6ee] border border-[#e6d5be] rounded-xl px-1.5 py-1 gap-1">
+            <button onclick="stepZoom(-25)" title="Zoom Out" class="w-7 h-7 rounded-lg hover:bg-[#efe2d0] text-[#4a2e16] font-extrabold text-sm flex items-center justify-center">−</button>
+            <button onclick="setZoom(100)" id="zoom-label" title="Reset Zoom (100%)" class="px-2 h-7 rounded-lg hover:bg-[#efe2d0] text-xs font-extrabold text-amber-900">100%</button>
+            <button onclick="stepZoom(25)" title="Zoom In" class="w-7 h-7 rounded-lg hover:bg-[#efe2d0] text-[#4a2e16] font-extrabold text-sm flex items-center justify-center">+</button>
+            <button onclick="setZoom(175)" class="hidden sm:inline-flex px-2 h-7 rounded-lg hover:bg-[#efe2d0] text-[11px] font-extrabold text-[#6e4726] items-center">1.75x</button>
+          </div>
+
           <!-- Clarity Slider -->
           <label class="text-xs font-extrabold text-[#5c3c20] bg-[#fbf6ee] px-2.5 py-1.5 rounded-xl border border-[#e6d5be] flex items-center gap-1.5">
             <span>Clarity</span>
@@ -235,7 +228,7 @@
         <div class="text-center">
           <div id="page-indicator" class="text-xs sm:text-sm font-extrabold text-[#4a2e16]">Page 1 of 1</div>
           <div class="text-[11px] text-[#8c6440] font-semibold hidden sm:block">
-            Click image to toggle 200% zoom · Drag when zoomed · Use ← / → keys to flip
+            Use ← / → keys, swipe, or drag when zoomed in to read small text
           </div>
         </div>
         <button id="next-page-btn" onclick="turnPage(1)" class="px-4 py-2.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold transition shadow-xs">
@@ -255,7 +248,6 @@
     let currentPageIndex = 0;
     let turnDirection = "next";
     let zoomPct = 100;
-    let loupeEnabled = false;
     let isExpanded = false;
 
     // Swipe & Pan state
@@ -275,7 +267,7 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Failed to load books");
         allBooks = Array.isArray(data.books) ? data.books : [];
-        banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to read & zoom.`;
+        banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to open & zoom pages.`;
         renderSeriesTabs();
         renderBookshelf();
       } catch (err) {
@@ -357,8 +349,7 @@
       currentPageIndex = 0;
       turnDirection = "next";
       zoomPct = 100;
-      loupeEnabled = false;
-      hideLoupe();
+      updateZoomLabel();
 
       document.getElementById("m-title").textContent = activeBook.title || "Untitled Story";
       document.getElementById("m-meta").textContent =
@@ -394,43 +385,14 @@
 
         const animClass = turnDirection === "prev" ? "anim-prev" : "anim-next";
         const scaleFactor = zoomPct / 100;
-        const baseMaxH = isExpanded ? "72vh" : "60vh";
-
-        const zoomBtnClass = (target) => zoomPct === target
-          ? "px-2.5 py-1 rounded-lg bg-[#4a2e16] text-white text-xs font-extrabold"
-          : "px-2.5 py-1 rounded-lg bg-white hover:bg-[#efe2d0] text-[#4a2e16] border border-[#dfc9ac] text-xs font-extrabold";
+        const baseMaxH = isExpanded ? "78vh" : "68vh";
 
         body.innerHTML = `
           <div class="paper-sheet ${animClass} w-full max-w-4xl p-3 sm:p-5 flex flex-col items-center">
-            <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#8c6440] mb-2.5">
+            <div class="w-full flex items-center justify-between text-xs font-extrabold text-[#8c6440] mb-2.5">
               <span>${escapeHtml(page.title || page.pageNumber || ("Page " + (currentPageIndex + 1)))}</span>
-              <span>${currentPageIndex + 1}/${total}</span>
+              <span>${currentPageIndex + 1}/${total} · Zoom ${zoomPct}%</span>
             </div>
-
-            <!-- Prominent Zoom Toolbar right above the page -->
-            <div class="w-full mb-3 px-3 py-2 rounded-xl bg-[#f3e8d8] border border-[#e2cfb5] flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-extrabold text-[#5c3c20] mr-1">🔍 Zoom:</span>
-                <button onclick="stepZoom(-25)" class="w-7 h-7 rounded-lg bg-white hover:bg-[#efe2d0] border border-[#dfc9ac] text-[#4a2e16] font-extrabold text-sm flex items-center justify-center">−</button>
-                <span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-950 text-xs font-extrabold min-w-[48px] text-center">${zoomPct}%</span>
-                <button onclick="stepZoom(25)" class="w-7 h-7 rounded-lg bg-white hover:bg-[#efe2d0] border border-[#dfc9ac] text-[#4a2e16] font-extrabold text-sm flex items-center justify-center">+</button>
-                <button onclick="setZoom(100)" class="${zoomBtnClass(100)}">Fit</button>
-                <button onclick="setZoom(150)" class="${zoomBtnClass(150)}">150%</button>
-                <button onclick="setZoom(200)" class="${zoomBtnClass(200)}">200%</button>
-                <button onclick="setZoom(250)" class="${zoomBtnClass(250)}">250%</button>
-              </div>
-              <button
-                onclick="toggleLoupe()"
-                class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ${
-                  loupeEnabled
-                    ? "bg-emerald-700 text-white border-emerald-800"
-                    : "bg-white hover:bg-emerald-50 text-emerald-900 border-emerald-300"
-                }"
-              >
-                ${loupeEnabled ? "🔎 Magnifier ON (Move on image)" : "🔎 Magnifier Lens"}
-              </button>
-            </div>
-
             <div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] flex items-center justify-center p-2" style="max-height: ${baseMaxH};">
               <img
                 id="current-page-img"
@@ -438,9 +400,7 @@
                 alt="Page ${currentPageIndex + 1}"
                 draggable="false"
                 onclick="handleImageClick()"
-                onmousemove="handleLoupeMove(event)"
-                onmouseleave="hideLoupe()"
-                style="max-height: ${zoomPct === 100 ? baseMaxH : 'none'}; width: ${zoomPct === 100 ? 'auto' : (scaleFactor * 85) + '%'}; max-width: none; cursor: ${loupeEnabled ? 'crosshair' : (zoomPct > 100 ? 'grab' : 'zoom-in')};"
+                style="max-height: ${zoomPct === 100 ? baseMaxH : 'none'}; width: ${zoomPct === 100 ? 'auto' : (scaleFactor * 85) + '%'}; max-width: none; cursor: ${zoomPct > 100 ? 'grab' : 'zoom-in'};"
                 class="object-contain rounded-lg shadow-sm transition-[width] duration-150"
                 onerror="this.alt='Failed to load page image'; this.className='p-6 text-xs font-bold text-rose-700';"
               />
@@ -469,12 +429,12 @@
         didDrag = false;
         return;
       }
-      if (loupeEnabled) return;
-      setZoom(zoomPct === 100 ? 200 : 100);
+      setZoom(zoomPct === 100 ? 175 : 100);
     }
 
     function setZoom(val) {
-      zoomPct = Math.min(300, Math.max(75, Number(val) || 100));
+      zoomPct = Math.min(250, Math.max(75, Number(val) || 100));
+      updateZoomLabel();
       renderCurrentPage();
     }
 
@@ -482,38 +442,9 @@
       setZoom(zoomPct + delta);
     }
 
-    function toggleLoupe() {
-      loupeEnabled = !loupeEnabled;
-      if (!loupeEnabled) hideLoupe();
-      renderCurrentPage();
-    }
-
-    function handleLoupeMove(e) {
-      const loupe = document.getElementById("loupe-box");
-      const img = document.getElementById("current-page-img");
-      if (!loupeEnabled || !loupe || !img) return;
-
-      const rect = img.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      const relX = (e.clientX - rect.left) / rect.width;
-      const relY = (e.clientY - rect.top) / rect.height;
-      const mag = 2.4;
-
-      loupe.style.display = "block";
-      loupe.style.left = (e.clientX + 24) + "px";
-      loupe.style.top = (e.clientY - 105) + "px";
-      loupe.style.backgroundImage = `url("${img.src}")`;
-      loupe.style.backgroundSize = `${rect.width * mag}px ${rect.height * mag}px`;
-
-      const bgX = -(relX * rect.width * mag - loupe.offsetWidth / 2);
-      const bgY = -(relY * rect.height * mag - loupe.offsetHeight / 2);
-      loupe.style.backgroundPosition = `${bgX}px ${bgY}px`;
-    }
-
-    function hideLoupe() {
-      const loupe = document.getElementById("loupe-box");
-      if (loupe) loupe.style.display = "none";
+    function updateZoomLabel() {
+      const el = document.getElementById("zoom-label");
+      if (el) el.textContent = zoomPct + "%";
     }
 
     function toggleExpandModal() {
@@ -539,7 +470,7 @@
         turnDirection = delta > 0 ? "next" : "prev";
         currentPageIndex = nextIndex;
         zoomPct = 100;
-        hideLoupe();
+        updateZoomLabel();
         renderCurrentPage();
       }
     }
@@ -555,8 +486,6 @@
     }
 
     function closeReader() {
-      hideLoupe();
-      loupeEnabled = false;
       const audioEl = document.getElementById("m-audio");
       audioEl.pause();
       audioEl.removeAttribute("src");
@@ -583,7 +512,7 @@
     const readerBody = document.getElementById("m-body");
     readerBody.addEventListener("mousedown", (e) => {
       const vp = document.getElementById("img-viewport");
-      if (!vp || zoomPct <= 100 || loupeEnabled) return;
+      if (!vp || zoomPct <= 100) return;
       isPanning = true;
       didDrag = false;
       panStartX = e.clientX;
@@ -609,7 +538,7 @@
       if (!isPanning) return;
       isPanning = false;
       const img = document.getElementById("current-page-img");
-      if (img && zoomPct > 100 && !loupeEnabled) img.style.cursor = "grab";
+      if (img && zoomPct > 100) img.style.cursor = "grab";
     });
 
     readerBody.addEventListener("touchstart", (e) => {
