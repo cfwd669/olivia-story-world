@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Olivia's Story World - Interactive Children's Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/globe.gl"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -23,6 +24,27 @@
     }
     h1, h2, h3, .brand-font {
       font-family: 'Fredoka', sans-serif;
+    }
+    /* World Backdrop + Soft Overlay */
+    #world-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -20;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      opacity: 0;
+      transition: opacity 0.7s ease, background-image 0.7s ease;
+      pointer-events: none;
+    }
+    #world-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      background: rgba(246, 239, 228, 0.92);
+      backdrop-filter: blur(10px);
+      transition: background 0.7s ease;
+      pointer-events: none;
     }
     .bookshelf-cabinet {
       background:
@@ -127,21 +149,53 @@
     }
     .anim-next { animation: turnNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-prev { animation: turnPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    /* Globe Pin styling */
+    .globe-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(252, 249, 242, 0.95);
+      border: 2px solid #8c6440;
+      box-shadow: 0 6px 16px rgba(58, 42, 29, 0.28);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4a2e16;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      pointer-events: auto;
+    }
+    .globe-pin:hover {
+      transform: scale(1.12);
+      background: #fff3d6;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #world-bg, #world-overlay, .book-card, .globe-pin {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+  <!-- World Backdrop Layers -->
+  <div id="world-bg"></div>
+  <div id="world-overlay"></div>
+
   <!-- Loupe Lens -->
   <div id="loupe-box"></div>
 
-  <!-- Bookshelf Top Navigation Header -->
+  <!-- Top Navigation Header -->
   <header id="shelf-header" class="sticky top-0 z-30 bg-[#fbf5ec]/95 backdrop-blur-md border-b border-[#e3d2bc] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/60 flex items-center justify-center shadow-sm text-2xl">
-          📚
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/60 flex items-center justify-center shadow-sm text-2xl shrink-0">
+          🌍
         </div>
-        <div>
-          <span class="brand-font text-xl sm:text-2xl font-bold text-[#4a2e16] tracking-tight block leading-none">
+        <div class="min-w-0">
+          <span class="brand-font text-xl sm:text-2xl font-bold text-[#4a2e16] tracking-tight block leading-none truncate">
             Olivia's Story World
           </span>
           <span class="text-xs text-[#8c6440] font-semibold hidden sm:inline-block mt-1">
@@ -149,18 +203,81 @@
           </span>
         </div>
       </div>
-      <button
-        onclick="loadBooksFromDrive()"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#efe2d0] hover:bg-[#e4d0b5] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition shadow-xs"
-      >
-        <span>🔄</span>
-        <span>Refresh Shelf</span>
-      </button>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Globe / Bookshelf View Switcher -->
+        <div class="flex items-center bg-[#f4eadc] p-1 rounded-xl border border-[#e2cfb5]">
+          <button
+            id="btn-view-globe"
+            onclick="switchMainView('globe')"
+            class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition"
+          >
+            🌍 Globe
+          </button>
+          <button
+            id="btn-view-shelf"
+            onclick="switchMainView('shelf')"
+            class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60 transition"
+          >
+            📚 Shelf
+          </button>
+        </div>
+
+        <button
+          onclick="loadBooksFromDrive()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#efe2d0] hover:bg-[#e4d0b5] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition shadow-xs"
+        >
+          <span>🔄</span>
+          <span class="hidden sm:inline">Refresh</span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- 3D Rotating Globe View -->
+  <section id="globe-view" class="flex-1 flex flex-col items-center justify-start px-4 pt-4 pb-8 max-w-7xl w-full mx-auto">
+    <div class="w-full bg-white/85 backdrop-blur-sm rounded-3xl px-5 py-4 border border-[#e6d5be] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-[#4a2e16]">Explore Olivia's Stories Across the World!</h1>
+        <p id="globe-status-banner" class="text-xs sm:text-sm text-[#6d4c30] mt-0.5">
+          Syncing adventure pins from Google Drive...
+        </p>
+      </div>
+      <div class="text-xs font-bold text-[#8c6440] bg-[#fbf5ec] px-3 py-1.5 rounded-full border border-[#e6d5be] shrink-0">
+        Drag to spin · Click a pin to open book
+      </div>
+    </div>
+
+    <div class="relative w-full h-[68vh] min-h-[420px] max-h-[680px] rounded-3xl overflow-hidden border border-[#e3d2bc] bg-gradient-to-b from-[#e8f2f6]/80 via-[#f6efe4]/75 to-[#f1e5d3]/85 shadow-inner flex items-center justify-center">
+      <div id="globe-container" class="w-full h-full"></div>
+
+      <!-- Floating Book Preview Card when a pin is clicked -->
+      <div id="book-popover" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md rounded-2xl bg-[#fbf6ee]/95 backdrop-blur-md p-4 shadow-2xl border border-[#d9c2a3]">
+        <button
+          onclick="hideBookPopover()"
+          class="absolute top-2.5 right-3 text-[#8c6440] hover:text-[#4a2e16] font-extrabold text-sm"
+          aria-label="Close preview"
+        >✕</button>
+        <div class="flex gap-3.5 items-center">
+          <img id="pop-cover" src="" alt="" class="w-20 h-20 object-cover rounded-xl border border-[#e2cfb5] shadow-sm shrink-0 bg-white" />
+          <div class="flex-1 min-w-0">
+            <div id="pop-place" class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800/80"></div>
+            <h3 id="pop-title" class="text-base font-bold text-[#4a2e16] truncate leading-snug"></h3>
+            <p id="pop-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5"></p>
+            <button
+              id="pop-open-btn"
+              class="mt-2.5 px-3.5 py-1.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition shadow-xs"
+            >
+              Open Book &amp; Audio →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Main Bookshelf View -->
-  <main id="shelf-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <main id="shelf-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
     <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-[#e6d5be] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">Welcome to Olivia's Reading Room</h1>
@@ -199,7 +316,7 @@
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs sm:text-sm font-extrabold transition shrink-0 shadow-xs"
         >
           <span>←</span>
-          <span>Bookshelf</span>
+          <span>Back</span>
         </button>
         <div class="min-w-0">
           <h2 id="m-title" class="text-base sm:text-xl font-bold text-[#4a2e16] truncate leading-tight"></h2>
@@ -246,9 +363,21 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzok5MZ95f9KsifR-8b_X8IA6mIb7d_MlXzIs-4cfCWXIF44RRgy3R-zn7U5Rx3e4v32g/exec";
 
+    // Map book title keywords to globe locations
+    const BOOK_LOCATIONS = [
+      { match: /mariana|trench|ocean|sea/i, lat: 11.35, lng: 142.20, icon: "🫧", place: "Mariana Trench" },
+      { match: /vampire|forest|spooky|queen/i, lat: 46.77, lng: 23.60, icon: "🦇", place: "Spooky Forest" },
+      { match: /snow|christmas|north|ice/i, lat: 74.00, lng: 15.00, icon: "❄️", place: "Snowy North" },
+      { match: /magic|book|sunday/i, lat: 51.50, lng: -0.12, icon: "✨", place: "Magic Library" },
+      { match: /skull|king|ruin|egypt/i, lat: 25.68, lng: 32.64, icon: "🗝️", place: "Ancient Ruins" }
+    ];
+
     let allBooks = [];
     let currentLang = "ALL";
     let currentSeries = "ALL";
+    let currentMainView = "globe"; // "globe" | "shelf"
+    let globeInstance = null;
+
     let activeBook = null;
     let currentPageIndex = 0;
     let turnDirection = "next";
@@ -264,9 +393,155 @@
     let scrollStartTop = 0;
     let didDrag = false;
 
+    function switchMainView(view) {
+      currentMainView = view;
+      const globeView = document.getElementById("globe-view");
+      const shelfView = document.getElementById("shelf-view");
+      const btnGlobe = document.getElementById("btn-view-globe");
+      const btnShelf = document.getElementById("btn-view-shelf");
+
+      if (view === "globe") {
+        globeView.classList.remove("hidden");
+        shelfView.classList.add("hidden");
+        btnGlobe.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition";
+        btnShelf.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60 transition";
+        setWorldBackdrop(null);
+        setTimeout(() => resizeGlobe(), 60);
+      } else {
+        globeView.classList.add("hidden");
+        shelfView.classList.remove("hidden");
+        btnShelf.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition";
+        btnGlobe.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60 transition";
+      }
+    }
+
+    function setWorldBackdrop(imgUrl, tintRgba = "rgba(246, 239, 228, 0.88)") {
+      const bg = document.getElementById("world-bg");
+      const overlay = document.getElementById("world-overlay");
+      if (!bg || !overlay) return;
+      if (!imgUrl) {
+        bg.style.opacity = "0";
+        overlay.style.background = "rgba(246, 239, 228, 0.92)";
+        return;
+      }
+      bg.style.backgroundImage = `url("${imgUrl}")`;
+      bg.style.opacity = "1";
+      overlay.style.background = tintRgba;
+    }
+
+    function resolveBookLocation(book, index) {
+      const title = book.title || "";
+      const matched = BOOK_LOCATIONS.find(loc => loc.match.test(title));
+      if (matched) return matched;
+      // Fallback deterministic position for new books
+      return {
+        lat: -10 + ((index * 23) % 60),
+        lng: -120 + ((index * 57) % 240),
+        icon: "📖",
+        place: book.series || "Adventure Spot"
+      };
+    }
+
+    function initStoryGlobe(books) {
+      const container = document.getElementById("globe-container");
+      if (!container || typeof Globe !== "function") return;
+
+      const pins = books.map((book, idx) => {
+        const loc = resolveBookLocation(book, idx);
+        return {
+          ...loc,
+          book,
+          index: idx
+        };
+      });
+
+      if (!globeInstance) {
+        globeInstance = Globe()(container)
+          .globeImageUrl("./globe-texture.jpeg")
+          .backgroundColor("rgba(0,0,0,0)")
+          .showAtmosphere(true)
+          .atmosphereColor("#dcebf2")
+          .atmosphereAltitude(0.14);
+
+        globeInstance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        globeInstance.controls().autoRotateSpeed = 0.45;
+        globeInstance.controls().enableZoom = true;
+        globeInstance.controls().minDistance = 210;
+        globeInstance.controls().maxDistance = 420;
+        globeInstance.pointOfView({ lat: 24, lng: 85, altitude: 2.15 });
+      }
+
+      globeInstance
+        .htmlElementsData(pins)
+        .htmlLat(d => d.lat)
+        .htmlLng(d => d.lng)
+        .htmlAltitude(0.06)
+        .htmlElement(d => {
+          const btn = document.createElement("button");
+          btn.className = "globe-pin";
+          btn.textContent = `${d.icon} ${d.place}`;
+          btn.title = d.book.title || "Open story";
+          btn.onmouseenter = () => {
+            if (globeInstance) globeInstance.controls().autoRotate = false;
+            const isOcean = /mariana|trench|ocean|sea/i.test(d.book.title || "");
+            setWorldBackdrop(d.book.coverUrl, isOcean ? "rgba(224, 240, 247, 0.78)" : "rgba(246, 239, 228, 0.80)");
+          };
+          btn.onmouseleave = () => {
+            if (globeInstance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              globeInstance.controls().autoRotate = true;
+            }
+            setWorldBackdrop(null);
+          };
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            showBookPopover(d);
+          };
+          return btn;
+        });
+
+      resizeGlobe();
+    }
+
+    function resizeGlobe() {
+      const container = document.getElementById("globe-container");
+      if (!globeInstance || !container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        globeInstance.width(w).height(h);
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (currentMainView === "globe") resizeGlobe();
+    });
+
+    function showBookPopover(pin) {
+      const pop = document.getElementById("book-popover");
+      const book = pin.book;
+      const pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
+
+      document.getElementById("pop-cover").src = book.coverUrl || "./globe-texture.jpeg";
+      document.getElementById("pop-place").textContent = `${pin.icon} ${pin.place}`;
+      document.getElementById("pop-title").textContent = book.title || "Untitled Story";
+      document.getElementById("pop-meta").textContent =
+        `${book.language || "EN"} · ${pageCount > 0 ? pageCount + " pages" : (book.pdfUrl ? "PDF" : "Folder")}${book.audioUrl ? " · 🎧 Audio" : ""}`;
+      document.getElementById("pop-open-btn").onclick = () => {
+        hideBookPopover();
+        openBookReader(pin.index);
+      };
+      pop.classList.remove("hidden");
+    }
+
+    function hideBookPopover() {
+      document.getElementById("book-popover").classList.add("hidden");
+    }
+
     function loadBooksFromDrive() {
       const banner = document.getElementById("status-banner");
+      const globeBanner = document.getElementById("globe-status-banner");
       banner.textContent = "Syncing bookshelf from Google Drive...";
+      globeBanner.textContent = "Syncing adventure pins from Google Drive...";
 
       const cbName = "onDriveBooksLoaded_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
       const script = document.createElement("script");
@@ -277,6 +552,7 @@
         finished = true;
         cleanup();
         banner.textContent = "Sync timeout: please check Apps Script deployment.";
+        globeBanner.textContent = "Sync timeout: please check Apps Script deployment.";
       }, 25000);
 
       function cleanup() {
@@ -295,10 +571,13 @@
           }
           allBooks = Array.isArray(data.books) ? data.books : [];
           banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to open full-screen reader.`;
+          globeBanner.textContent = `Loaded ${allBooks.length} adventure(s) across the globe. Spin and tap any pin!`;
           renderSeriesTabs();
           renderBookshelf();
+          initStoryGlobe(allBooks);
         } catch (err) {
           banner.textContent = "Sync error: " + err.message;
+          globeBanner.textContent = "Sync error: " + err.message;
           document.getElementById("books-grid").innerHTML = `
             <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
               Could not load books from Google Drive. Please check your Apps Script deployment and folder sharing permissions.
@@ -311,6 +590,7 @@
         finished = true;
         cleanup();
         banner.textContent = "Sync error: Failed to load script from Google Drive.";
+        globeBanner.textContent = "Sync error: Failed to load script from Google Drive.";
         document.getElementById("books-grid").innerHTML = `
           <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
             Could not load books from Google Drive. Please make sure code.gs supports JSONP callback and is redeployed as a New version.
@@ -367,6 +647,8 @@
       grid.innerHTML = filtered.map(book => {
         const realIdx = allBooks.indexOf(book);
         const pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
+        const isOcean = /mariana|trench|ocean|sea/i.test(book.title || "");
+        const tint = isOcean ? "rgba(224, 240, 247, 0.78)" : "rgba(246, 239, 228, 0.80)";
         const coverContent = book.coverUrl
           ? `<img src="${book.coverUrl}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover" loading="lazy" />`
           : `<div class="w-full h-full bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900 flex flex-col items-center justify-center p-4 text-white text-center">
@@ -374,7 +656,12 @@
                <span class="font-bold text-sm leading-snug line-clamp-3">${escapeHtml(book.title)}</span>
              </div>`;
         return `
-          <div class="book-card flex flex-col items-center" onclick="openBookReader(${realIdx})">
+          <div
+            class="book-card flex flex-col items-center"
+            onclick="openBookReader(${realIdx})"
+            onmouseenter="setWorldBackdrop('${book.coverUrl || ""}', '${tint}')"
+            onmouseleave="setWorldBackdrop(null)"
+          >
             <div class="book-cover-box w-full">${coverContent}</div>
             <div class="mt-3 text-center px-1">
               <div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${escapeHtml(book.title)}</div>
@@ -394,6 +681,7 @@
       zoomPct = 100;
       loupeEnabled = false;
       hideLoupe();
+      setWorldBackdrop(null);
 
       document.getElementById("m-title").textContent = activeBook.title || "Untitled Story";
       document.getElementById("m-meta").textContent =
@@ -411,6 +699,7 @@
       }
 
       document.getElementById("shelf-header").classList.add("hidden");
+      document.getElementById("globe-view").classList.add("hidden");
       document.getElementById("shelf-view").classList.add("hidden");
       document.getElementById("reader-view").classList.remove("hidden");
       renderCurrentPage();
@@ -588,7 +877,7 @@
       audioEl.removeAttribute("src");
       document.getElementById("reader-view").classList.add("hidden");
       document.getElementById("shelf-header").classList.remove("hidden");
-      document.getElementById("shelf-view").classList.remove("hidden");
+      switchMainView(currentMainView);
       activeBook = null;
     }
 
