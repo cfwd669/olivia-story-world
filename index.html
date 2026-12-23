@@ -235,46 +235,37 @@
   </header>
 
   <!-- 3D Rotating Globe View -->
-  <section id="globe-view" class="flex-1 flex flex-col items-center justify-start px-4 pt-4 pb-8 max-w-7xl w-full mx-auto">
-    <div class="w-full bg-white/85 backdrop-blur-sm rounded-3xl px-5 py-4 border border-[#e6d5be] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-      <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-[#4a2e16]">Explore Olivia's Stories Across the World!</h1>
-        <p id="globe-status-banner" class="text-xs sm:text-sm text-[#6d4c30] mt-0.5">
-          Syncing adventure pins from Google Drive...
-        </p>
-      </div>
-      <div class="text-xs font-bold text-[#8c6440] bg-[#fbf5ec] px-3 py-1.5 rounded-full border border-[#e6d5be] shrink-0">
-        Drag to spin · Click a pin to open book
-      </div>
-    </div>
+  <section id="globe-view" class="relative flex-1 w-full h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] overflow-hidden">
+  <div id="globe-container" class="w-full h-full"></div>
 
-    <div class="relative w-full h-[68vh] min-h-[420px] max-h-[680px] rounded-3xl overflow-hidden border border-[#e3d2bc] bg-gradient-to-b from-[#e8f2f6]/80 via-[#f6efe4]/75 to-[#f1e5d3]/85 shadow-inner flex items-center justify-center">
-      <div id="globe-container" class="w-full h-full"></div>
+  <!-- 左下角极简提示 -->
+  <div id="globe-hint" class="pointer-events-none absolute bottom-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-[#fbf6ee]/80 backdrop-blur-sm border border-[#e3d2bc]/80 text-xs font-bold text-[#6d4c30]">
+    Drag to spin · Tap a pin
+  </div>
 
-      <!-- Floating Book Preview Card when a pin is clicked -->
-      <div id="book-popover" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md rounded-2xl bg-[#fbf6ee]/95 backdrop-blur-md p-4 shadow-2xl border border-[#d9c2a3]">
+  <!-- 点击图钉后弹出的书本预览卡（原样保留） -->
+  <div id="book-popover" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md rounded-2xl bg-[#fbf6ee]/95 backdrop-blur-md p-4 shadow-2xl border border-[#d9c2a3]">
+    <button
+      onclick="hideBookPopover()"
+      class="absolute top-2.5 right-3 text-[#8c6440] hover:text-[#4a2e16] font-extrabold text-sm"
+      aria-label="Close preview"
+    >✕</button>
+    <div class="flex gap-3.5 items-center">
+      <img id="pop-cover" src="" alt="" class="w-20 h-20 object-cover rounded-xl border border-[#e2cfb5] shadow-sm shrink-0 bg-white" />
+      <div class="flex-1 min-w-0">
+        <div id="pop-place" class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800/80"></div>
+        <h3 id="pop-title" class="text-base font-bold text-[#4a2e16] truncate leading-snug"></h3>
+        <p id="pop-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5"></p>
         <button
-          onclick="hideBookPopover()"
-          class="absolute top-2.5 right-3 text-[#8c6440] hover:text-[#4a2e16] font-extrabold text-sm"
-          aria-label="Close preview"
-        >✕</button>
-        <div class="flex gap-3.5 items-center">
-          <img id="pop-cover" src="" alt="" class="w-20 h-20 object-cover rounded-xl border border-[#e2cfb5] shadow-sm shrink-0 bg-white" />
-          <div class="flex-1 min-w-0">
-            <div id="pop-place" class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800/80"></div>
-            <h3 id="pop-title" class="text-base font-bold text-[#4a2e16] truncate leading-snug"></h3>
-            <p id="pop-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5"></p>
-            <button
-              id="pop-open-btn"
-              class="mt-2.5 px-3.5 py-1.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition shadow-xs"
-            >
-              Open Book &amp; Audio →
-            </button>
-          </div>
-        </div>
+          id="pop-open-btn"
+          class="mt-2.5 px-3.5 py-1.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition shadow-xs"
+        >
+          Open Book &amp; Audio →
+        </button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- Main Bookshelf View -->
   <main id="shelf-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
