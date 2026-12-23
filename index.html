@@ -234,38 +234,38 @@
     </div>
   </header>
 
-  <!-- 3D Rotating Globe View -->
+  <!-- Full-Screen 3D Rotating Globe View -->
   <section id="globe-view" class="relative flex-1 w-full h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] overflow-hidden">
-  <div id="globe-container" class="w-full h-full"></div>
+    <div id="globe-container" class="w-full h-full"></div>
 
-  <!-- 左下角极简提示 -->
-  <div id="globe-hint" class="pointer-events-none absolute bottom-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-[#fbf6ee]/80 backdrop-blur-sm border border-[#e3d2bc]/80 text-xs font-bold text-[#6d4c30]">
-    Drag to spin · Tap a pin
-  </div>
+    <!-- Minimal Hint -->
+    <div id="globe-hint" class="pointer-events-none absolute bottom-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-[#fbf6ee]/80 backdrop-blur-sm border border-[#e3d2bc]/80 text-xs font-bold text-[#6d4c30]">
+      Drag to spin · Tap a pin
+    </div>
 
-  <!-- 点击图钉后弹出的书本预览卡（原样保留） -->
-  <div id="book-popover" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md rounded-2xl bg-[#fbf6ee]/95 backdrop-blur-md p-4 shadow-2xl border border-[#d9c2a3]">
-    <button
-      onclick="hideBookPopover()"
-      class="absolute top-2.5 right-3 text-[#8c6440] hover:text-[#4a2e16] font-extrabold text-sm"
-      aria-label="Close preview"
-    >✕</button>
-    <div class="flex gap-3.5 items-center">
-      <img id="pop-cover" src="" alt="" class="w-20 h-20 object-cover rounded-xl border border-[#e2cfb5] shadow-sm shrink-0 bg-white" />
-      <div class="flex-1 min-w-0">
-        <div id="pop-place" class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800/80"></div>
-        <h3 id="pop-title" class="text-base font-bold text-[#4a2e16] truncate leading-snug"></h3>
-        <p id="pop-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5"></p>
-        <button
-          id="pop-open-btn"
-          class="mt-2.5 px-3.5 py-1.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition shadow-xs"
-        >
-          Open Book &amp; Audio →
-        </button>
+    <!-- Floating Book Preview Card when a pin is clicked -->
+    <div id="book-popover" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md rounded-2xl bg-[#fbf6ee]/95 backdrop-blur-md p-4 shadow-2xl border border-[#d9c2a3]">
+      <button
+        onclick="hideBookPopover()"
+        class="absolute top-2.5 right-3 text-[#8c6440] hover:text-[#4a2e16] font-extrabold text-sm"
+        aria-label="Close preview"
+      >✕</button>
+      <div class="flex gap-3.5 items-center">
+        <img id="pop-cover" src="" alt="" class="w-20 h-20 object-cover rounded-xl border border-[#e2cfb5] shadow-sm shrink-0 bg-white" />
+        <div class="flex-1 min-w-0">
+          <div id="pop-place" class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800/80"></div>
+          <h3 id="pop-title" class="text-base font-bold text-[#4a2e16] truncate leading-snug"></h3>
+          <p id="pop-meta" class="text-xs text-[#7c5836] font-semibold mt-0.5"></p>
+          <button
+            id="pop-open-btn"
+            class="mt-2.5 px-3.5 py-1.5 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition shadow-xs"
+          >
+            Open Book &amp; Audio →
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- Main Bookshelf View -->
   <main id="shelf-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
@@ -359,7 +359,7 @@
       { match: /mariana|trench|ocean|sea/i, lat: 11.35, lng: 142.20, icon: "🫧", place: "Mariana Trench" },
       { match: /skull|king|sahara|desert|ruin/i, lat: 23.40, lng: 12.00, icon: "🗝️", place: "Sahara Desert" },
       { match: /magic|book|sunday|wellesley/i, lat: 42.30, lng: -71.30, icon: "✨", place: "Wellesley, MA" },
-      { match: /vampire|forest|spooky|queen/i, lat: 42.42, lng: -71.85, icon: "🦇", place: "MA Woods" },
+      { match: /vampire|forest|spooky|queen/i, lat: 42.65, lng: -72.55, icon: "🦇", place: "MA Woods" },
       { match: /snow|christmas|canada|north|ice/i, lat: 60.00, lng: -105.00, icon: "❄️", place: "Canada" }
     ];
 
@@ -424,7 +424,6 @@
       const title = book.title || "";
       const matched = BOOK_LOCATIONS.find(loc => loc.match.test(title));
       if (matched) return matched;
-      // Fallback deterministic position for new books
       return {
         lat: -10 + ((index * 23) % 60),
         lng: -120 + ((index * 57) % 240),
@@ -439,11 +438,7 @@
 
       const pins = books.map((book, idx) => {
         const loc = resolveBookLocation(book, idx);
-        return {
-          ...loc,
-          book,
-          index: idx
-        };
+        return { ...loc, book, index: idx };
       });
 
       if (!globeInstance) {
@@ -459,7 +454,7 @@
         globeInstance.controls().enableZoom = true;
         globeInstance.controls().minDistance = 210;
         globeInstance.controls().maxDistance = 420;
-        globeInstance.pointOfView({ lat: 24, lng: 85, altitude: 2.15 });
+        globeInstance.pointOfView({ lat: 32, lng: -35, altitude: 2.35 });
       }
 
       globeInstance
@@ -530,9 +525,7 @@
 
     function loadBooksFromDrive() {
       const banner = document.getElementById("status-banner");
-      const globeBanner = document.getElementById("globe-status-banner");
-      banner.textContent = "Syncing bookshelf from Google Drive...";
-      globeBanner.textContent = "Syncing adventure pins from Google Drive...";
+      if (banner) banner.textContent = "Syncing bookshelf from Google Drive...";
 
       const cbName = "onDriveBooksLoaded_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
       const script = document.createElement("script");
@@ -542,8 +535,7 @@
         if (finished) return;
         finished = true;
         cleanup();
-        banner.textContent = "Sync timeout: please check Apps Script deployment.";
-        globeBanner.textContent = "Sync timeout: please check Apps Script deployment.";
+        if (banner) banner.textContent = "Sync timeout: please check Apps Script deployment.";
       }, 25000);
 
       function cleanup() {
@@ -561,14 +553,14 @@
             throw new Error((data && data.error) || "Failed to load books");
           }
           allBooks = Array.isArray(data.books) ? data.books : [];
-          banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to open full-screen reader.`;
-          globeBanner.textContent = `Loaded ${allBooks.length} adventure(s) across the globe. Spin and tap any pin!`;
+          if (banner) {
+            banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to open full-screen reader.`;
+          }
           renderSeriesTabs();
           renderBookshelf();
           initStoryGlobe(allBooks);
         } catch (err) {
-          banner.textContent = "Sync error: " + err.message;
-          globeBanner.textContent = "Sync error: " + err.message;
+          if (banner) banner.textContent = "Sync error: " + err.message;
           document.getElementById("books-grid").innerHTML = `
             <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
               Could not load books from Google Drive. Please check your Apps Script deployment and folder sharing permissions.
@@ -580,8 +572,7 @@
         if (finished) return;
         finished = true;
         cleanup();
-        banner.textContent = "Sync error: Failed to load script from Google Drive.";
-        globeBanner.textContent = "Sync error: Failed to load script from Google Drive.";
+        if (banner) banner.textContent = "Sync error: Failed to load script from Google Drive.";
         document.getElementById("books-grid").innerHTML = `
           <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
             Could not load books from Google Drive. Please make sure code.gs supports JSONP callback and is redeployed as a New version.
