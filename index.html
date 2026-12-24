@@ -396,6 +396,7 @@
     let zoomMult = 1;
     let baseFitWidth = 0;
     let baseFitHeight = 0;
+    let fitCapturedForPage = false;
     let loupeEnabled = false;
 
     // Swipe & Pan state
@@ -593,6 +594,7 @@
       if (currentMainView === "globe") resizeGlobe();
       if (activeBook) {
         zoomMult = 1;
+        fitCapturedForPage = false;
         captureFitSizeAndApplyZoom();
       }
     });
@@ -758,6 +760,7 @@
       zoomMult = 1;
       baseFitWidth = 0;
       baseFitHeight = 0;
+      fitCapturedForPage = false;
       loupeEnabled = false;
       hideLoupe();
       stopSeasonAmbient();
@@ -832,19 +835,21 @@
             </div>
 
             <div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] block text-center p-2" style="max-height: ${baseMaxH};">
-              <img
-                id="current-page-img"
-                src="${page.imageUrl}"
-                alt="Page ${currentPageIndex + 1}"
-                draggable="false"
-                onload="captureFitSizeAndApplyZoom()"
-                onclick="handleImageClick()"
-                onmousemove="handleLoupeMove(event)"
-                onmouseleave="hideLoupe()"
-                style="max-width: 100%; max-height: ${baseMaxH}; width: auto; height: auto; cursor: ${loupeEnabled ? 'crosshair' : 'zoom-in'};"
-                class="inline-block object-contain rounded-lg shadow-sm"
-                onerror="this.alt='Failed to load page image'; this.className='p-6 text-xs font-bold text-rose-700';"
-              />
+              <div id="img-zoom-wrapper" class="inline-block relative align-top">
+                <img
+                  id="current-page-img"
+                  src="${page.imageUrl}"
+                  alt="Page ${currentPageIndex + 1}"
+                  draggable="false"
+                  onload="captureFitSizeAndApplyZoom()"
+                  onclick="handleImageClick()"
+                  onmousemove="handleLoupeMove(event)"
+                  onmouseleave="hideLoupe()"
+                  style="max-width: 100%; max-height: ${baseMaxH}; width: auto; height: auto; cursor: ${loupeEnabled ? 'crosshair' : 'zoom-in'};"
+                  class="block object-contain rounded-lg shadow-sm"
+                  onerror="this.alt='Failed to load page image'; this.className='p-6 text-xs font-bold text-rose-700';"
+                />
+              </div>
             </div>
           </div>`;
         applyClarity(document.getElementById("clarity-slider").value);
@@ -872,18 +877,31 @@
 
     function captureFitSizeAndApplyZoom() {
       const img = document.getElementById("current-page-img");
+      const wrap = document.getElementById("img-zoom-wrapper");
       const vp = document.getElementById("img-viewport");
-      if (!img || !vp) return;
+      if (!img || !wrap || !vp) return;
 
-      img.style.maxWidth = "100%";
-      img.style.maxHeight = "78vh";
-      img.style.width = "auto";
-      img.style.height = "auto";
+      if (!fitCapturedForPage) {
+        wrap.style.width = "auto";
+        wrap.style.height = "auto";
+        img.style.maxWidth = "100%";
+        img.style.maxHeight = "78vh";
+        img.style.width = "auto";
+        img.style.height = "auto";
 
-      const rect = img.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        baseFitWidth = rect.width;
-        baseFitHeight = rect.height;
+        const rect = img.getBoundingClientRect();
+        const maxAllowedW = Math.max(200, vp.clientWidth - 24);
+        if (rect.width > 0 && rect.height > 0) {
+          if (rect.width > maxAllowedW) {
+            const ratio = maxAllowedW / rect.width;
+            baseFitWidth = maxAllowedW;
+            baseFitHeight = rect.height * ratio;
+          } else {
+            baseFitWidth = rect.width;
+            baseFitHeight = rect.height;
+          }
+          fitCapturedForPage = true;
+        }
       }
       applyZoomToImg();
       renderZoomButtons();
@@ -891,23 +909,31 @@
 
     function applyZoomToImg() {
       const img = document.getElementById("current-page-img");
+      const wrap = document.getElementById("img-zoom-wrapper");
       const label = document.getElementById("zoom-readout");
-      if (!img) return;
+      if (!img || !wrap) return;
 
+      const isAuto = Math.abs(zoomMult - 1) < 0.01 || !baseFitWidth;
       const pct = Math.round(zoomMult * 100);
-      if (label) label.textContent = zoomMult === 1 ? "Auto" : `${pct}%`;
+      if (label) label.textContent = isAuto ? "Auto" : `${pct}%`;
 
-      if (zoomMult === 1 || !baseFitWidth) {
+      if (isAuto) {
+        wrap.style.width = "auto";
+        wrap.style.height = "auto";
         img.style.maxWidth = "100%";
         img.style.maxHeight = "78vh";
         img.style.width = "auto";
         img.style.height = "auto";
         img.style.cursor = loupeEnabled ? "crosshair" : "zoom-in";
       } else {
+        const targetW = Math.round(baseFitWidth * zoomMult);
+        const targetH = Math.round(baseFitHeight * zoomMult);
+        wrap.style.width = `${targetW}px`;
+        wrap.style.height = `${targetH}px`;
         img.style.maxWidth = "none";
         img.style.maxHeight = "none";
-        img.style.width = `${Math.round(baseFitWidth * zoomMult)}px`;
-        img.style.height = `${Math.round(baseFitHeight * zoomMult)}px`;
+        img.style.width = "100%";
+        img.style.height = "100%";
         img.style.cursor = loupeEnabled ? "crosshair" : "grab";
       }
     }
@@ -934,12 +960,12 @@
         return;
       }
       if (loupeEnabled) return;
-      setZoomMult(zoomMult === 1 ? 1.25 : 1);
+      setZoomMult(Math.abs(zoomMult - 1) < 0.01 ? 1.25 : 1);
     }
 
     function setZoomMult(val) {
       zoomMult = Math.min(2.4, Math.max(0.7, Number(val) || 1));
-      if (!baseFitWidth) {
+      if (!fitCapturedForPage) {
         captureFitSizeAndApplyZoom();
       } else {
         applyZoomToImg();
@@ -994,6 +1020,7 @@
         zoomMult = 1;
         baseFitWidth = 0;
         baseFitHeight = 0;
+        fitCapturedForPage = false;
         hideLoupe();
         renderCurrentPage();
       }
