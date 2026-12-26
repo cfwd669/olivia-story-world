@@ -459,7 +459,7 @@
       { match: /mariana|trench|ocean|sea/i, lat: 11.35, lng: 142.20, icon: "🫧", place: "Mariana Trench" },
       { match: /skull|king|sahara|desert|ruin/i, lat: 23.40, lng: 12.00, icon: "🗝️", place: "Sahara Desert" },
       { match: /magic|book|sunday|wellesley/i, lat: 42.30, lng: -71.30, icon: "✨", place: "Wellesley, MA" },
-      { match: /vampire|forest|spooky|queen/i, lat: 47.80, lng: -123.60, icon: "🦇", place: "Olympic Rainforest" },
+      { match: /vampire|forest|spooky|queen|yellowstone/i, lat: 44.43, lng: -110.59, icon: "🌋", place: "Yellowstone" },
       { match: /snow|christmas|canada|north|ice/i, lat: 60.00, lng: -105.00, icon: "❄️", place: "Canada" }
     ];
 
@@ -527,14 +527,14 @@
         ]
       },
       {
-        id: "olympic-rainforest",
-        title: "Olympic Rainforest",
+        id: "yellowstone",
+        title: "Yellowstone",
         subtitle: "Vampire Queen's Misty Woods",
-        icon: "🦇",
-        match: /vampire|forest|spooky|queen|olympic/i,
+        icon: "🌋",
+        match: /vampire|forest|spooky|queen|yellowstone/i,
         accent: "from-emerald-800 to-slate-950",
         bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#0f172a"/><circle cx="900" cy="140" r="64" fill="#fef08a" opacity="0.85"/><path d="M0 540 Q300 490 600 545 T1200 520 V700 H0 Z" fill="#064e3b"/></svg>`),
-        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#dcfce7" text-anchor="middle">Rainforest Relics</text></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#dcfce7" text-anchor="middle">Yellowstone Relics</text></svg>`),
         items: [
           { id: "bat", name: "Sleepy Bat", x: 30, y: 24 },
           { id: "mushroom", name: "Red Mushroom", x: 54, y: 78 },
