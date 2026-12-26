@@ -209,10 +209,6 @@
     }
     .hidden-object-btn {
       position: absolute;
-      transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
-      border-radius: 9999px;
       background: transparent;
       border: none;
       padding: 0;
@@ -468,17 +464,32 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
             <rect width="400" height="400" fill="#05233b"/>
             <circle cx="200" cy="70" r="95" fill="#0ea5e9" opacity="0.22"/>
-            <rect x="24" y="34" width="352" height="96" rx="22" fill="#0c3a5c" stroke="#38bdf8" stroke-width="3"/>
-            <text x="200" y="92" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#e0f2fe" text-anchor="middle">Glowing Fish</text>
-            <rect x="24" y="152" width="352" height="96" rx="22" fill="#0c3a5c" stroke="#fb7185" stroke-width="3"/>
-            <text x="200" y="210" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#ffe4e6" text-anchor="middle">Coral</text>
-            <rect x="24" y="270" width="352" height="96" rx="22" fill="#0c3a5c" stroke="#a5f3fc" stroke-width="3"/>
-            <text x="200" y="328" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#cffafe" text-anchor="middle">Transparent Fish</text>
+            <rect x="20" y="30" width="360" height="100" rx="20" fill="#0c3a5c" stroke="#fde047" stroke-width="3"/>
+            <text x="200" y="76" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fef08a" text-anchor="middle">Glowing Anglerfish Lure</text>
+            <text x="200" y="108" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Tiny curved gold light in lower-left crack</text>
+            <rect x="20" y="150" width="360" height="100" rx="20" fill="#0c3a5c" stroke="#f472b6" stroke-width="3"/>
+            <text x="200" y="196" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fbcfe8" text-anchor="middle">Neon-Pink Coral</text>
+            <text x="200" y="228" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#ffe4e6" text-anchor="middle">Bright glowing pink cluster at bottom right</text>
+            <rect x="20" y="270" width="360" height="100" rx="20" fill="#0c3a5c" stroke="#a5f3fc" stroke-width="3"/>
+            <text x="200" y="316" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#cffafe" text-anchor="middle">Faint Transparent Fish</text>
+            <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Camouflaged silhouette above-left of sub</text>
           </svg>`),
         items: [
-          { id: "glowing-fish", name: "Glowing Fish", x: 24, y: 74 },
-          { id: "coral", name: "Coral", x: 84, y: 80 },
-          { id: "transparent-fish", name: "Transparent Fish", x: 41, y: 32 }
+          {
+            id: "glowing-fish",
+            name: "Glowing Anglerfish Lure (Lower-left crack)",
+            box: { x: 10.5, y: 68.5, w: 11, h: 10 }
+          },
+          {
+            id: "coral",
+            name: "Neon-Pink Coral (Bottom right)",
+            box: { x: 83.5, y: 85.5, w: 6, h: 8.5 }
+          },
+          {
+            id: "transparent-fish",
+            name: "Faint Transparent Fish (Above-left of sub)",
+            box: { x: 37, y: 27, w: 10.5, h: 11 }
+          }
         ]
       },
       {
@@ -962,12 +973,15 @@
 
         const hiddenButtons = activeGame.items.map(item => {
           const isFound = foundItemIds.has(item.id);
+          const style = item.box
+            ? `left:${item.box.x}%; top:${item.box.y}%; width:${item.box.w}%; height:${item.box.h}%; transform:none; border-radius:8px;`
+            : `left:${item.x}%; top:${item.y}%; width:68px; height:68px; transform:translate(-50%,-50%); border-radius:9999px;`;
           return `
             <button
               type="button"
               onclick="onFindHiddenItem(event, '${item.id}')"
               class="hidden-object-btn ${isFound ? "found" : ""}"
-              style="left:${item.x}%; top:${item.y}%;"
+              style="${style}"
               aria-label="${escapeHtml(item.name)}"
             ></button>`;
         }).join("");
@@ -979,7 +993,7 @@
                 <span class="text-xs font-extrabold text-[#7c5836] uppercase tracking-wide mr-1">Clues:</span>
                 ${clueChips}
               </div>
-              <span class="text-xs font-bold text-[#7c5836]">${escapeHtml(searchFeedback || "Tap the picture to search")}</span>
+              <span id="search-feedback-text" class="text-xs font-bold text-[#7c5836]">${escapeHtml(searchFeedback || "Tap the picture to search")}</span>
             </div>
 
             <div
@@ -1076,7 +1090,8 @@
 
     function onMissedSceneClick() {
       searchFeedback = "Not there — keep looking!";
-      renderGameStage();
+      const fbEl = document.getElementById("search-feedback-text");
+      if (fbEl) fbEl.textContent = searchFeedback;
     }
 
     function setWorldBackdrop(imgUrl, tintRgba = "rgba(246, 239, 228, 0.88)") {
