@@ -491,24 +491,36 @@
             <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Camouflaged silhouette above-left of sub</text>
           </svg>`),
         items: [
-          { id: "glowing-fish", name: "Glowing Anglerfish Lure (Lower-left crack)", box: { x: 10.5, y: 68.5, w: 11, h: 10 } },
-          { id: "coral", name: "Neon-Pink Coral (Bottom right)", box: { x: 83.5, y: 85.5, w: 6, h: 8.5 } },
-          { id: "transparent-fish", name: "Faint Transparent Fish (Above-left of sub)", box: { x: 37, y: 27, w: 10.5, h: 11 } }
+          { id: "glowing-fish", name: "Glowing Anglefish", box: { x: 10.5, y: 68.5, w: 11, h: 10 } },
+          { id: "coral", name: "Neon-Pink Coral", box: { x: 83.5, y: 85.5, w: 6, h: 8.5 } },
+          { id: "transparent-fish", name: "Transparent Fish", box: { x: 37, y: 27, w: 10.5, h: 11 } }
         ]
       },
       {
         id: "sahara",
         title: "Sahara Desert",
-        subtitle: "The Skull King's Ruins",
+        subtitle: "The Secret King Skull",
         icon: "🗝️",
         match: /skull|king|sahara|desert|ruin/i,
         accent: "from-amber-600 to-orange-900",
-        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#f59e0b"/><path d="M0 490 Q280 410 560 490 T1200 470 V700 H0 Z" fill="#b45309"/></svg>`),
-        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#78350f"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#fef3c7" text-anchor="middle">Desert Relics</text></svg>`),
+        bgUrl: "./games/sahara-bg.jpg",
+        puzzleUrl: svgDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+            <rect width="400" height="400" fill="#78350f"/>
+            <rect x="20" y="30" width="360" height="100" rx="20" fill="#92400e" stroke="#e2e8f0" stroke-width="3"/>
+            <text x="200" y="76" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#f8fafc" text-anchor="middle">Silver Fox</text>
+            <text x="200" y="108" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Only tiny ear tips peeking over left dune</text>
+            <rect x="20" y="150" width="360" height="100" rx="20" fill="#92400e" stroke="#cbd5e1" stroke-width="3"/>
+            <text x="200" y="196" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#f8fafc" text-anchor="middle">Silver Coin</text>
+            <text x="200" y="228" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Tucked inside the right tent doorway</text>
+            <rect x="20" y="270" width="360" height="100" rx="20" fill="#92400e" stroke="#f9a8d4" stroke-width="3"/>
+            <text x="200" y="316" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fbcfe8" text-anchor="middle">Flowering Cactus</text>
+            <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Peeking behind the lower-right mound</text>
+          </svg>`),
         items: [
-          { id: "key", name: "Golden Key", x: 31, y: 69 },
-          { id: "beetle", name: "Scarab Beetle", x: 74, y: 58 },
-          { id: "jar", name: "Ancient Jar", x: 18, y: 47 }
+          { id: "silver-fox", name: "Silver Fox", box: { x: 7.5, y: 28.5, w: 5.5, h: 6.5 } },
+          { id: "silver-coin", name: "Silver Coin", box: { x: 69.5, y: 44.5, w: 5, h: 5 } },
+          { id: "flowering-cactus", name: "Flowering Cactus", box: { x: 82.5, y: 79.5, w: 6.5, h: 8.5 } }
         ]
       },
       {
