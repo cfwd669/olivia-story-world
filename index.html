@@ -6,6 +6,7 @@
   <title>Olivia's Story World - Interactive Children's Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/globe.gl"></script>
+  <script src="./games/vampire-coin-game.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -364,7 +365,7 @@
       <div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">👑 Story World Game Set</h1>
         <p class="text-sm text-[#6d4c30] mt-1">
-          Solve the 4×4 puzzle to reveal 3 clues, then tap all 3 hidden items in the story's background to earn the crown!
+          Solve puzzles, hunt hidden treasures, or catch coins in Yellowstone to earn every crown!
         </p>
       </div>
       <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 shrink-0">
@@ -481,19 +482,19 @@
             <rect width="400" height="400" fill="#05233b"/>
             <circle cx="200" cy="70" r="95" fill="#0ea5e9" opacity="0.22"/>
             <rect x="20" y="30" width="360" height="100" rx="20" fill="#0c3a5c" stroke="#fde047" stroke-width="3"/>
-            <text x="200" y="76" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fef08a" text-anchor="middle">Glowing Anglefish</text>
-            <text x="200" y="108" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Tiny curved gold light</text>
+            <text x="200" y="76" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fef08a" text-anchor="middle">Glowing Anglerfish Lure</text>
+            <text x="200" y="108" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Tiny curved gold light in lower-left crack</text>
             <rect x="20" y="150" width="360" height="100" rx="20" fill="#0c3a5c" stroke="#f472b6" stroke-width="3"/>
             <text x="200" y="196" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fbcfe8" text-anchor="middle">Neon-Pink Coral</text>
-            <text x="200" y="228" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#ffe4e6" text-anchor="middle">Bright glowing pink cluster</text>
+            <text x="200" y="228" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#ffe4e6" text-anchor="middle">Bright glowing pink cluster at bottom right</text>
             <rect x="20" y="270" width="360" height="100" rx="20" fill="#0c3a5c" stroke="#a5f3fc" stroke-width="3"/>
-            <text x="200" y="316" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#cffafe" text-anchor="middle">Transparent Fish</text>
-            <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Camouflaged silhouette above</text>
+            <text x="200" y="316" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#cffafe" text-anchor="middle">Faint Transparent Fish</text>
+            <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Camouflaged silhouette above-left of sub</text>
           </svg>`),
         items: [
-          { id: "glowing-fish", name: "Glowing Anglefish", box: { x: 10.5, y: 68.5, w: 11, h: 10 } },
-          { id: "coral", name: "Neon-Pink Coral", box: { x: 83.5, y: 85.5, w: 6, h: 8.5 } },
-          { id: "transparent-fish", name: "Transparent Fish", box: { x: 37, y: 27, w: 10.5, h: 11 } }
+          { id: "glowing-fish", name: "Glowing Anglerfish Lure (Lower-left crack)", box: { x: 10.5, y: 68.5, w: 11, h: 10 } },
+          { id: "coral", name: "Neon-Pink Coral (Bottom right)", box: { x: 83.5, y: 85.5, w: 6, h: 8.5 } },
+          { id: "transparent-fish", name: "Faint Transparent Fish (Above-left of sub)", box: { x: 37, y: 27, w: 10.5, h: 11 } }
         ]
       },
       {
@@ -509,18 +510,18 @@
             <rect width="400" height="400" fill="#78350f"/>
             <rect x="20" y="30" width="360" height="100" rx="20" fill="#92400e" stroke="#e2e8f0" stroke-width="3"/>
             <text x="200" y="76" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#f8fafc" text-anchor="middle">Silver Fox</text>
-            <text x="200" y="108" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Around dune</text>
+            <text x="200" y="108" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Only tiny ear tips peeking over left dune</text>
             <rect x="20" y="150" width="360" height="100" rx="20" fill="#92400e" stroke="#cbd5e1" stroke-width="3"/>
             <text x="200" y="196" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#f8fafc" text-anchor="middle">Silver Coin</text>
-            <text x="200" y="228" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Around Tent</text>
+            <text x="200" y="228" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Tucked inside the right tent doorway</text>
             <rect x="20" y="270" width="360" height="100" rx="20" fill="#92400e" stroke="#f9a8d4" stroke-width="3"/>
             <text x="200" y="316" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fbcfe8" text-anchor="middle">Flowering Cactus</text>
-            <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Around mound</text>
+            <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#fde68a" text-anchor="middle">Peeking behind the lower-right mound</text>
           </svg>`),
         items: [
-          { id: "silver-fox", name: "Silver Fox", box: { x: 7.5, y: 28.5, w: 5.5, h: 6.5 } },
-          { id: "silver-coin", name: "Silver Coin", box: { x: 69.5, y: 44.5, w: 5, h: 5 } },
-          { id: "flowering-cactus", name: "Flowering Cactus", box: { x: 82.5, y: 79.5, w: 6.5, h: 8.5 } }
+          { id: "silver-fox", name: "Silver Fox (Ear tips on left dune)", box: { x: 7.5, y: 28.5, w: 5.5, h: 6.5 } },
+          { id: "silver-coin", name: "Silver Coin (Inside right tent)", box: { x: 69.5, y: 44.5, w: 5, h: 5 } },
+          { id: "flowering-cactus", name: "Flowering Cactus (Behind lower-right mound)", box: { x: 82.5, y: 79.5, w: 6.5, h: 8.5 } }
         ]
       },
       {
@@ -541,17 +542,13 @@
       {
         id: "yellowstone",
         title: "Yellowstone",
-        subtitle: "Vampire Queen's Misty Woods",
+        subtitle: "Vampire Queen Coin Catch",
         icon: "🌋",
         match: /vampire|forest|spooky|queen|yellowstone/i,
         accent: "from-emerald-800 to-slate-950",
-        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#0f172a"/><circle cx="900" cy="140" r="64" fill="#fef08a" opacity="0.85"/><path d="M0 540 Q300 490 600 545 T1200 520 V700 H0 Z" fill="#064e3b"/></svg>`),
-        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#dcfce7" text-anchor="middle">Yellowstone Relics</text></svg>`),
-        items: [
-          { id: "bat", name: "Sleepy Bat", x: 30, y: 24 },
-          { id: "mushroom", name: "Red Mushroom", x: 54, y: 78 },
-          { id: "lantern", name: "Forest Lantern", x: 85, y: 52 }
-        ]
+        bgUrl: "./games/yellowstone-coin-bg.jpg",
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#dcfce7" text-anchor="middle">Yellowstone Coin Catch</text></svg>`),
+        items: []
       },
       {
         id: "canada",
@@ -597,6 +594,7 @@
     let loupeEnabled = false;
 
     let activeGame = null;
+    let activeGameCleanup = null;
     let gameStage = "puzzle";
     let puzzleOrder = [];
     let selectedTilePos = null;
@@ -611,6 +609,13 @@
     let scrollStartLeft = 0;
     let scrollStartTop = 0;
     let didDrag = false;
+
+    function cleanupActiveGame() {
+      if (typeof activeGameCleanup === "function") {
+        activeGameCleanup();
+        activeGameCleanup = null;
+      }
+    }
 
     function getEarnedCrowns() {
       try { return new Set(JSON.parse(localStorage.getItem(CROWN_STORAGE_KEY) || "[]")); }
@@ -715,24 +720,26 @@
       const crowns = getEarnedCrowns();
       document.getElementById("games-grid").innerHTML = GAME_CONFIGS.map(g => {
         const won = crowns.has(g.id);
+        const modeLabel = g.id === "yellowstone" ? "Coin Catch" : "4×4 Puzzle";
         return `
           <div class="glass-panel rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col">
             <div class="h-44 relative bg-cover bg-center flex items-center justify-center" style="background-image:url('${g.bgUrl}')">
               <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
-              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold ${won ? "bg-amber-400 text-amber-950" : "bg-white/90 text-[#5c3c20]"}">${won ? "👑 Crown Earned" : "4×4 Puzzle"}</div>
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold ${won ? "bg-amber-400 text-amber-950" : "bg-white/90 text-[#5c3c20]"}">${won ? "👑 Crown Earned" : modeLabel}</div>
               <div class="relative z-10 mt-auto w-full p-4 flex items-center gap-2 text-white">
                 <span class="text-2xl">${g.icon}</span>
                 <div><div class="brand-font text-lg font-bold leading-tight">${escapeHtml(g.title)}</div><div class="text-xs text-white/90 font-semibold">${escapeHtml(g.subtitle)}</div></div>
               </div>
             </div>
             <div class="p-4 flex items-center justify-between gap-3">
-              <div class="text-xs font-bold text-[#6d4c30]">3 hidden items to discover</div>
+              <div class="text-xs font-bold text-[#6d4c30]">${g.id === "yellowstone" ? "Catch 20 pts · Dodge Queen" : "3 hidden items to discover"}</div>
               <button onclick="openStoryGame('${g.id}')" class="px-4 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition">${won ? "Play Again" : "Start Game →"}</button>
             </div>
           </div>`;
       }).join("");
     }
     function openStoryGame(gameId) {
+      cleanupActiveGame();
       activeGame = GAME_CONFIGS.find(g => g.id === gameId);
       if (!activeGame) return;
       gameStage = "puzzle";
@@ -744,6 +751,7 @@
       renderGameStage();
     }
     function closeStoryGame() {
+      cleanupActiveGame();
       activeGame = null;
       document.getElementById("game-stage").classList.add("hidden");
       document.getElementById("shelf-header").classList.remove("hidden");
@@ -766,6 +774,18 @@
       const curr = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#6e4726] text-white";
       const wait = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#efe2d0] text-[#7c5836]";
       const p1 = document.getElementById("g-stage-pill-1"), p2 = document.getElementById("g-stage-pill-2"), p3 = document.getElementById("g-stage-pill-3");
+      if (activeGame && activeGame.id === "yellowstone") {
+        p1.textContent = "1. Pick Character";
+        p2.textContent = "2. Catch 20 Pts";
+        p3.textContent = "3. Crown";
+        p1.className = done;
+        p2.className = curr;
+        p3.className = getEarnedCrowns().has("yellowstone") ? "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white" : wait;
+        return;
+      }
+      p1.textContent = "1. 4×4 Puzzle";
+      p2.textContent = "2. Find 3 Items";
+      p3.textContent = "3. Crown";
       if (gameStage === "puzzle") { p1.className = curr; p2.className = wait; p3.className = wait; }
       else if (gameStage === "search") { p1.className = done; p2.className = curr; p3.className = wait; }
       else { p1.className = done; p2.className = done; p3.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white"; }
@@ -775,6 +795,21 @@
       updateGamePills();
       document.getElementById("g-title").textContent = `${activeGame.icon} ${activeGame.title}`;
       const body = document.getElementById("g-body");
+
+      if (activeGame.id === "yellowstone" && window.VampireCoinGame) {
+        document.getElementById("g-step-label").textContent =
+          "Use ← / → (or drag) to catch coins for 20 points and dodge Vampire Queen!";
+        cleanupActiveGame();
+        activeGameCleanup = VampireCoinGame.mount(body, {
+          onCrownEarned: () => {
+            playChime("win");
+            saveEarnedCrown("yellowstone");
+            updateGamePills();
+          }
+        });
+        return;
+      }
+
       if (gameStage === "puzzle") {
         document.getElementById("g-step-label").textContent = "Tap two tiles to swap them and solve the 4×4 clue puzzle!";
         const tilesHtml = puzzleOrder.map((pieceIndex, pos) => {
