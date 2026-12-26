@@ -14,16 +14,30 @@
   />
   <style>
     :root {
-      --paper-cream: #fcf9f2;
+      --paper-cream: #fdfaf3;
+      --ink-espresso: #3b2618;
+      --gold-trim: rgba(217, 167, 96, 0.45);
     }
     body {
       font-family: 'Nunito', sans-serif;
-      background-color: #f6efe4;
-      color: #3a2a1d;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(254, 226, 185, 0.75), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(219, 234, 254, 0.7), transparent 45%),
+        linear-gradient(180deg, #faf3e6 0%, #f1e4d0 100%);
+      color: var(--ink-espresso);
       overflow-x: hidden;
     }
     h1, h2, h3, .brand-font {
       font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+    .glass-panel {
+      background: rgba(253, 250, 243, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--gold-trim);
+      box-shadow:
+        0 14px 34px rgba(74, 46, 22, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     #world-bg {
       position: fixed;
@@ -40,30 +54,31 @@
       position: fixed;
       inset: 0;
       z-index: -10;
-      background: rgba(246, 239, 228, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(246, 239, 228, 0.88);
+      backdrop-filter: blur(12px);
       transition: background 0.7s ease;
       pointer-events: none;
     }
     .bookshelf-cabinet {
       background:
+        radial-gradient(circle at 50% 0%, rgba(255, 238, 204, 0.25), transparent 60%),
         repeating-linear-gradient(
           90deg,
-          rgba(124, 82, 44, 0.05) 0px,
-          rgba(124, 82, 44, 0.05) 3px,
+          rgba(124, 82, 44, 0.06) 0px,
+          rgba(124, 82, 44, 0.06) 3px,
           transparent 3px,
           transparent 14px
         ),
-        linear-gradient(180deg, #9d6f44 0%, #865a33 100%);
-      border: 14px solid #a9784a;
-      border-radius: 22px;
+        linear-gradient(180deg, #9d6f44 0%, #7d522c 100%);
+      border: 14px solid #b58352;
+      border-radius: 26px;
       box-shadow:
-        inset 0 12px 28px rgba(42, 23, 8, 0.55),
-        0 18px 40px rgba(74, 46, 22, 0.22);
+        inset 0 14px 32px rgba(42, 23, 8, 0.58),
+        0 22px 46px rgba(74, 46, 22, 0.24);
     }
     .shelf-back-recess {
       background:
-        radial-gradient(circle at 50% 20%, rgba(255, 236, 208, 0.14), rgba(45, 24, 9, 0.42)),
+        radial-gradient(circle at 50% 15%, rgba(255, 241, 214, 0.22), rgba(38, 19, 7, 0.5)),
         repeating-linear-gradient(
           0deg,
           rgba(58, 34, 15, 0.14) 0px,
@@ -74,10 +89,10 @@
     }
     .oak-plank {
       height: 22px;
-      background: linear-gradient(180deg, #dfb991 0%, #c69666 45%, #9a6b3e 100%);
+      background: linear-gradient(180deg, #e7c49c 0%, #c89765 48%, #956538 100%);
       box-shadow:
         0 10px 18px rgba(34, 17, 5, 0.45),
-        inset 0 2px 1px rgba(255, 248, 235, 0.55);
+        inset 0 2px 1px rgba(255, 250, 240, 0.65);
       border-radius: 4px;
     }
     .book-card {
@@ -86,16 +101,16 @@
       cursor: pointer;
     }
     .book-card:hover {
-      transform: translateY(-8px) scale(1.02);
+      transform: translateY(-9px) scale(1.025);
       z-index: 20;
     }
     .book-cover-box {
       aspect-ratio: 1 / 1;
-      border-radius: 6px 14px 14px 6px;
+      border-radius: 6px 16px 16px 6px;
       box-shadow:
-        -4px 0 0 #e6dccb,
-        -7px 2px 8px rgba(30, 15, 4, 0.45),
-        0 12px 22px rgba(30, 15, 4, 0.38);
+        -4px 0 0 #eadfce,
+        -7px 2px 10px rgba(30, 15, 4, 0.45),
+        0 14px 26px rgba(30, 15, 4, 0.40);
       position: relative;
       overflow: hidden;
       background-color: #ffffff;
@@ -109,7 +124,7 @@
       width: 12px;
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.35) 0%,
         rgba(0, 0, 0, 0.22) 38%,
         rgba(255, 255, 255, 0.14) 68%,
         rgba(0, 0, 0, 0.06) 100%
@@ -119,11 +134,11 @@
     }
     .paper-sheet {
       background: var(--paper-cream);
-      border-radius: 16px;
+      border-radius: 18px;
       box-shadow:
-        0 14px 36px rgba(45, 28, 14, 0.14),
-        0 0 0 1px rgba(138, 102, 66, 0.2),
-        inset 0 0 28px rgba(218, 198, 165, 0.28);
+        0 16px 40px rgba(45, 28, 14, 0.14),
+        0 0 0 1px rgba(138, 102, 66, 0.22),
+        inset 0 0 32px rgba(218, 198, 165, 0.28);
       position: relative;
     }
     #loupe-box {
@@ -151,41 +166,42 @@
     .globe-pin {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
+      gap: 5px;
+      padding: 5px 11px;
       border-radius: 9999px;
-      background: rgba(252, 249, 242, 0.95);
-      border: 2px solid #8c6440;
-      box-shadow: 0 6px 16px rgba(58, 42, 29, 0.28);
+      background: rgba(253, 250, 243, 0.96);
+      border: 2px solid #b58352;
+      box-shadow: 0 8px 20px rgba(58, 42, 29, 0.28);
       font-family: 'Fredoka', sans-serif;
       font-size: 12px;
       font-weight: 600;
       color: #4a2e16;
       white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       pointer-events: auto;
     }
     .globe-pin:hover {
       transform: scale(1.12);
-      background: #fff3d6;
+      background: #fff4d8;
+      box-shadow: 0 12px 24px rgba(180, 120, 40, 0.35);
     }
 
     /* ===== Story World Game Styles ===== */
     .puzzle-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      gap: 5px;
       width: 100%;
       max-width: 420px;
       aspect-ratio: 1 / 1;
-      background: #4a2e16;
-      padding: 6px;
-      border-radius: 18px;
-      box-shadow: 0 14px 32px rgba(42, 23, 8, 0.35);
+      background: linear-gradient(145deg, #5d3a1d, #3d2410);
+      padding: 7px;
+      border-radius: 20px;
+      box-shadow: 0 16px 34px rgba(42, 23, 8, 0.35);
     }
     .puzzle-tile {
-      border-radius: 8px;
+      border-radius: 9px;
       background-size: 400% 400%;
       background-repeat: no-repeat;
       cursor: pointer;
@@ -238,10 +254,10 @@
   <div id="loupe-box"></div>
 
   <!-- Top Navigation Header -->
-  <header id="shelf-header" class="sticky top-0 z-30 bg-[#fbf5ec]/95 backdrop-blur-md border-b border-[#e3d2bc] shadow-sm">
+  <header id="shelf-header" class="sticky top-0 z-30 glass-panel border-b border-[#e5d2b5]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/60 flex items-center justify-center shadow-sm text-2xl shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200 border-2 border-amber-400/70 flex items-center justify-center shadow-sm text-2xl shrink-0">
           🌍
         </div>
         <div class="min-w-0">
@@ -255,19 +271,19 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <div class="flex items-center bg-[#f4eadc] p-1 rounded-xl border border-[#e2cfb5]">
-          <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition">
+        <div class="flex items-center bg-[#f4eadc]/90 p-1 rounded-xl border border-[#e2cfb5]">
+          <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#7c4d25] to-[#563316] text-white shadow-xs transition">
             🌍 Globe
           </button>
-          <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60 transition">
+          <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition">
             📚 Shelf
           </button>
-          <button id="btn-view-games" onclick="switchMainView('games')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60 transition">
-            🎮 Games <span id="header-crown-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px]">0</span>
+          <button id="btn-view-games" onclick="switchMainView('games')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition">
+            🎮 Games <span id="header-crown-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-300/90 text-amber-950 text-[10px]">0</span>
           </button>
         </div>
 
-        <button onclick="loadBooksFromDrive()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#efe2d0] hover:bg-[#e4d0b5] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition shadow-xs">
+        <button onclick="loadBooksFromDrive()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/85 hover:bg-amber-50 border border-[#e2cfb5] text-[#4a2e16] text-xs sm:text-sm font-extrabold transition shadow-xs">
           <span>🔄</span>
           <span class="hidden sm:inline">Refresh</span>
         </button>
@@ -279,7 +295,7 @@
   <section id="globe-view" class="relative flex-1 w-full h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] overflow-hidden">
     <div id="season-particles" class="pointer-events-none absolute inset-0 z-10 overflow-hidden"></div>
 
-    <div id="season-switcher" class="absolute top-4 left-4 z-20 flex items-center gap-1 bg-[#fbf6ee]/90 backdrop-blur-sm px-2 py-1.5 rounded-full border border-[#e3d2bc] shadow-sm text-xs font-extrabold text-[#4a2e16]">
+    <div id="season-switcher" class="absolute top-4 left-4 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
       <button data-season="auto" onclick="setSeason('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
       <button data-season="spring" onclick="setSeason('spring')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Spring (Morning)">🌸</button>
       <button data-season="summer" onclick="setSeason('summer')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Summer (Noon)">☀️</button>
@@ -289,11 +305,11 @@
 
     <div id="globe-container" class="w-full h-full"></div>
 
-    <div id="globe-hint" class="pointer-events-none absolute bottom-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-[#fbf6ee]/80 backdrop-blur-sm border border-[#e3d2bc]/80 text-xs font-bold text-[#6d4c30]">
+    <div id="globe-hint" class="pointer-events-none absolute bottom-5 left-5 z-20 px-3.5 py-1.5 rounded-full glass-panel text-xs font-bold text-[#6d4c30]">
       Drag to spin · Tap a pin
     </div>
 
-    <div id="book-popover" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md rounded-2xl bg-[#fbf6ee]/95 backdrop-blur-md p-4 shadow-2xl border border-[#d9c2a3]">
+    <div id="book-popover" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md rounded-2xl glass-panel p-4 shadow-2xl">
       <button onclick="hideBookPopover()" class="absolute top-2.5 right-3 text-[#8c6440] hover:text-[#4a2e16] font-extrabold text-sm" aria-label="Close preview">✕</button>
       <div class="flex gap-3.5 items-center">
         <img id="pop-cover" src="" alt="" class="w-20 h-20 object-cover rounded-xl border border-[#e2cfb5] shadow-sm shrink-0 bg-white" />
@@ -316,7 +332,7 @@
 
   <!-- Main Bookshelf View -->
   <main id="shelf-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-    <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-[#e6d5be] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">Welcome to Olivia's Reading Room</h1>
         <p id="status-banner" class="text-sm text-[#6d4c30] mt-1">
@@ -344,7 +360,7 @@
 
   <!-- Story World Game Set Hub -->
   <main id="games-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-    <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-[#e6d5be] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#4a2e16]">👑 Story World Game Set</h1>
         <p class="text-sm text-[#6d4c30] mt-1">
@@ -365,7 +381,7 @@
 
   <!-- Full-Screen Story Game Stage -->
   <section id="game-stage" class="hidden fixed inset-0 z-50 bg-[#f6efe4] w-screen h-screen flex flex-col overflow-hidden">
-    <div class="px-3 sm:px-6 py-2.5 bg-[#fbf5ec] border-b border-[#e3d2bc] shadow-xs flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+    <div class="px-3 sm:px-6 py-2.5 glass-panel border-b border-[#e3d2bc] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="closeStoryGame()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs sm:text-sm font-extrabold transition shrink-0 shadow-xs">
           <span>←</span>
@@ -389,7 +405,7 @@
 
   <!-- Full-Screen Book Reader View -->
   <section id="reader-view" class="hidden fixed inset-0 z-50 bg-[#f6efe4] w-screen h-screen flex flex-col overflow-hidden">
-    <div class="px-3 sm:px-6 py-2.5 bg-[#fbf5ec] border-b border-[#e3d2bc] shadow-xs flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+    <div class="px-3 sm:px-6 py-2.5 glass-panel border-b border-[#e3d2bc] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="closeReader()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs sm:text-sm font-extrabold transition shrink-0 shadow-xs">
           <span>←</span>
@@ -443,7 +459,7 @@
       { match: /mariana|trench|ocean|sea/i, lat: 11.35, lng: 142.20, icon: "🫧", place: "Mariana Trench" },
       { match: /skull|king|sahara|desert|ruin/i, lat: 23.40, lng: 12.00, icon: "🗝️", place: "Sahara Desert" },
       { match: /magic|book|sunday|wellesley/i, lat: 42.30, lng: -71.30, icon: "✨", place: "Wellesley, MA" },
-      { match: /vampire|forest|spooky|queen/i, lat: 42.65, lng: -72.55, icon: "🦇", place: "MA Woods" },
+      { match: /vampire|forest|spooky|queen/i, lat: 47.80, lng: -123.60, icon: "🦇", place: "Olympic Rainforest" },
       { match: /snow|christmas|canada|north|ice/i, lat: 60.00, lng: -105.00, icon: "❄️", place: "Canada" }
     ];
 
@@ -475,21 +491,9 @@
             <text x="200" y="348" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#e0f2fe" text-anchor="middle">Camouflaged silhouette above-left of sub</text>
           </svg>`),
         items: [
-          {
-            id: "glowing-fish",
-            name: "Glowing Anglerfish Lure (Lower-left crack)",
-            box: { x: 10.5, y: 68.5, w: 11, h: 10 }
-          },
-          {
-            id: "coral",
-            name: "Neon-Pink Coral (Bottom right)",
-            box: { x: 83.5, y: 85.5, w: 6, h: 8.5 }
-          },
-          {
-            id: "transparent-fish",
-            name: "Faint Transparent Fish (Above-left of sub)",
-            box: { x: 37, y: 27, w: 10.5, h: 11 }
-          }
+          { id: "glowing-fish", name: "Glowing Anglerfish Lure (Lower-left crack)", box: { x: 10.5, y: 68.5, w: 11, h: 10 } },
+          { id: "coral", name: "Neon-Pink Coral (Bottom right)", box: { x: 83.5, y: 85.5, w: 6, h: 8.5 } },
+          { id: "transparent-fish", name: "Faint Transparent Fish (Above-left of sub)", box: { x: 37, y: 27, w: 10.5, h: 11 } }
         ]
       },
       {
@@ -499,32 +503,8 @@
         icon: "🗝️",
         match: /skull|king|sahara|desert|ruin/i,
         accent: "from-amber-600 to-orange-900",
-        bgUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f59e0b"/>
-                <stop offset="55%" stop-color="#fde68a"/>
-                <stop offset="100%" stop-color="#fef3c7"/>
-              </linearGradient>
-            </defs>
-            <rect width="1200" height="700" fill="url(#sky)"/>
-            <circle cx="920" cy="145" r="68" fill="#fffbeb" opacity="0.9"/>
-            <polygon points="180,470 320,250 460,470" fill="#b45309"/>
-            <polygon points="320,250 460,470 355,470" fill="#92400e"/>
-            <path d="M0 490 Q280 410 560 490 T1200 470 V700 H0 Z" fill="#d97706"/>
-            <path d="M0 575 Q340 505 700 580 T1200 550 V700 H0 Z" fill="#92400e"/>
-          </svg>`),
-        puzzleUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-            <rect width="400" height="400" fill="#78350f"/>
-            <rect x="24" y="34" width="352" height="96" rx="22" fill="#92400e" stroke="#fbbf24" stroke-width="3"/>
-            <text x="200" y="92" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fef3c7" text-anchor="middle">Golden Key</text>
-            <rect x="24" y="152" width="352" height="96" rx="22" fill="#92400e" stroke="#fcd34d" stroke-width="3"/>
-            <text x="200" y="210" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fef3c7" text-anchor="middle">Scarab Beetle</text>
-            <rect x="24" y="270" width="352" height="96" rx="22" fill="#92400e" stroke="#fde68a" stroke-width="3"/>
-            <text x="200" y="328" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fef3c7" text-anchor="middle">Ancient Jar</text>
-          </svg>`),
+        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#f59e0b"/><path d="M0 490 Q280 410 560 490 T1200 470 V700 H0 Z" fill="#b45309"/></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#78350f"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#fef3c7" text-anchor="middle">Desert Relics</text></svg>`),
         items: [
           { id: "key", name: "Golden Key", x: 31, y: 69 },
           { id: "beetle", name: "Scarab Beetle", x: 74, y: 58 },
@@ -538,24 +518,8 @@
         icon: "✨",
         match: /magic|book|sunday|wellesley/i,
         accent: "from-violet-600 to-fuchsia-900",
-        bgUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-            <rect width="1200" height="700" fill="#2e1065"/>
-            <circle cx="600" cy="260" r="240" fill="#7c3aed" opacity="0.28"/>
-            <rect x="90" y="130" width="1020" height="440" rx="24" fill="#4c1d95" stroke="#c4b5fd" stroke-width="6"/>
-            <line x1="90" y1="290" x2="1110" y2="290" stroke="#7c3aed" stroke-width="10"/>
-            <line x1="90" y1="435" x2="1110" y2="435" stroke="#7c3aed" stroke-width="10"/>
-          </svg>`),
-        puzzleUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-            <rect width="400" height="400" fill="#3b0764"/>
-            <rect x="24" y="34" width="352" height="96" rx="22" fill="#581c87" stroke="#d8b4fe" stroke-width="3"/>
-            <text x="200" y="92" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#f3e8ff" text-anchor="middle">Star Wand</text>
-            <rect x="24" y="152" width="352" height="96" rx="22" fill="#581c87" stroke="#f0abfc" stroke-width="3"/>
-            <text x="200" y="210" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fae8ff" text-anchor="middle">Spell Scroll</text>
-            <rect x="24" y="270" width="352" height="96" rx="22" fill="#581c87" stroke="#fde047" stroke-width="3"/>
-            <text x="200" y="328" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fef9c3" text-anchor="middle">Tiny Owl</text>
-          </svg>`),
+        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#2e1065"/><circle cx="600" cy="260" r="240" fill="#7c3aed" opacity="0.28"/></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#3b0764"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#f3e8ff" text-anchor="middle">Magic Clues</text></svg>`),
         items: [
           { id: "wand", name: "Star Wand", x: 26, y: 36 },
           { id: "scroll", name: "Spell Scroll", x: 66, y: 58 },
@@ -563,28 +527,14 @@
         ]
       },
       {
-        id: "ma-woods",
-        title: "MA Woods",
-        subtitle: "Spooky Moonlit Forest",
+        id: "olympic-rainforest",
+        title: "Olympic Rainforest",
+        subtitle: "Vampire Queen's Misty Woods",
         icon: "🦇",
-        match: /vampire|forest|spooky|queen/i,
+        match: /vampire|forest|spooky|queen|olympic/i,
         accent: "from-emerald-800 to-slate-950",
-        bgUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-            <rect width="1200" height="700" fill="#0f172a"/>
-            <circle cx="900" cy="140" r="64" fill="#fef08a" opacity="0.9"/>
-            <path d="M0 540 Q300 490 600 545 T1200 520 V700 H0 Z" fill="#064e3b"/>
-          </svg>`),
-        puzzleUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-            <rect width="400" height="400" fill="#0f172a"/>
-            <rect x="24" y="34" width="352" height="96" rx="22" fill="#1e293b" stroke="#86efac" stroke-width="3"/>
-            <text x="200" y="92" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#dcfce7" text-anchor="middle">Sleepy Bat</text>
-            <rect x="24" y="152" width="352" height="96" rx="22" fill="#1e293b" stroke="#fca5a5" stroke-width="3"/>
-            <text x="200" y="210" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fee2e2" text-anchor="middle">Red Mushroom</text>
-            <rect x="24" y="270" width="352" height="96" rx="22" fill="#1e293b" stroke="#fde047" stroke-width="3"/>
-            <text x="200" y="328" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#fef9c3" text-anchor="middle">Forest Lantern</text>
-          </svg>`),
+        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#0f172a"/><circle cx="900" cy="140" r="64" fill="#fef08a" opacity="0.85"/><path d="M0 540 Q300 490 600 545 T1200 520 V700 H0 Z" fill="#064e3b"/></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#dcfce7" text-anchor="middle">Rainforest Relics</text></svg>`),
         items: [
           { id: "bat", name: "Sleepy Bat", x: 30, y: 24 },
           { id: "mushroom", name: "Red Mushroom", x: 54, y: 78 },
@@ -598,28 +548,8 @@
         icon: "❄️",
         match: /snow|christmas|canada|north|ice/i,
         accent: "from-sky-500 to-blue-900",
-        bgUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-            <defs>
-              <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1e3a8a"/>
-                <stop offset="65%" stop-color="#93c5fd"/>
-                <stop offset="100%" stop-color="#e0f2fe"/>
-              </linearGradient>
-            </defs>
-            <rect width="1200" height="700" fill="url(#win)"/>
-            <path d="M0 510 Q320 460 660 520 T1200 490 V700 H0 Z" fill="#f8fafc"/>
-          </svg>`),
-        puzzleUrl: svgDataUri(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-            <rect width="400" height="400" fill="#1e3a8a"/>
-            <rect x="24" y="34" width="352" height="96" rx="22" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="3"/>
-            <text x="200" y="92" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#eff6ff" text-anchor="middle">Snowman</text>
-            <rect x="24" y="152" width="352" height="96" rx="22" fill="#1d4ed8" stroke="#fbcfe8" stroke-width="3"/>
-            <text x="200" y="210" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#eff6ff" text-anchor="middle">Warm Scarf</text>
-            <rect x="24" y="270" width="352" height="96" rx="22" fill="#1d4ed8" stroke="#fde68a" stroke-width="3"/>
-            <text x="200" y="328" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#eff6ff" text-anchor="middle">Reindeer</text>
-          </svg>`),
+        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#1e3a8a"/><path d="M0 510 Q320 460 660 520 T1200 490 V700 H0 Z" fill="#f8fafc"/></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#1e3a8a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#eff6ff" text-anchor="middle">Winter Relics</text></svg>`),
         items: [
           { id: "snowman", name: "Snowman", x: 24, y: 72 },
           { id: "scarf", name: "Warm Scarf", x: 60, y: 46 },
@@ -671,20 +601,15 @@
     let didDrag = false;
 
     function getEarnedCrowns() {
-      try {
-        return new Set(JSON.parse(localStorage.getItem(CROWN_STORAGE_KEY) || "[]"));
-      } catch (e) {
-        return new Set();
-      }
+      try { return new Set(JSON.parse(localStorage.getItem(CROWN_STORAGE_KEY) || "[]")); }
+      catch (e) { return new Set(); }
     }
-
     function saveEarnedCrown(gameId) {
       const crowns = getEarnedCrowns();
       crowns.add(gameId);
       localStorage.setItem(CROWN_STORAGE_KEY, JSON.stringify(Array.from(crowns)));
       updateCrownCounters();
     }
-
     function updateCrownCounters() {
       const count = getEarnedCrowns().size;
       const headerBadge = document.getElementById("header-crown-count");
@@ -692,12 +617,10 @@
       if (headerBadge) headerBadge.textContent = count;
       if (hubSummary) hubSummary.textContent = `${count} / ${GAME_CONFIGS.length}`;
     }
-
     function resolveGameForBook(book) {
       const title = (book && book.title) || "";
       return GAME_CONFIGS.find(g => g.match.test(title)) || GAME_CONFIGS[0];
     }
-
     function playChime(type = "good") {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -718,7 +641,6 @@
         });
       } catch (e) {}
     }
-
     function detectSeasonByHour() {
       const h = new Date().getHours();
       if (h >= 5 && h < 11) return "spring";
@@ -726,148 +648,89 @@
       if (h >= 16 && h < 20) return "autumn";
       return "winter";
     }
-
     function stopSeasonAmbient() {
       clearInterval(seasonTimer);
       seasonTimer = null;
       const layer = document.getElementById("season-particles");
       if (layer) layer.innerHTML = "";
     }
-
     function applySeasonAmbient(mode = currentSeasonMode) {
       const active = mode === "auto" ? detectSeasonByHour() : mode;
       const theme = SEASON_THEMES[active] || SEASON_THEMES.spring;
       const overlay = document.getElementById("world-overlay");
       const layer = document.getElementById("season-particles");
-
-      if (overlay && currentMainView === "globe") {
-        overlay.style.background = theme.overlay;
-      }
-
+      if (overlay && currentMainView === "globe") overlay.style.background = theme.overlay;
       stopSeasonAmbient();
       if (!layer || currentMainView !== "globe") return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
       const spawn = () => {
         if (layer.childElementCount > 18) return;
         const el = document.createElement("span");
         el.textContent = theme.glyphs[Math.floor(Math.random() * theme.glyphs.length)];
-        el.style.cssText = `
-          position:absolute; top:-24px; left:${Math.random() * 100}%;
-          font-size:${14 + Math.random() * 12}px; opacity:${0.45 + Math.random() * 0.4};
-          transition: transform 7s linear, opacity 7s linear;
-        `;
+        el.style.cssText = `position:absolute;top:-24px;left:${Math.random()*100}%;font-size:${14+Math.random()*12}px;opacity:${0.45+Math.random()*0.4};transition:transform 7s linear,opacity 7s linear;`;
         layer.appendChild(el);
         requestAnimationFrame(() => {
-          el.style.transform = `translate(${(Math.random() - 0.5) * 140}px, ${window.innerHeight + 60}px) rotate(${Math.random() * 240}deg)`;
+          el.style.transform = `translate(${(Math.random()-0.5)*140}px,${window.innerHeight+60}px) rotate(${Math.random()*240}deg)`;
           el.style.opacity = "0";
         });
         setTimeout(() => el.remove(), 7200);
       };
-
       for (let i = 0; i < 6; i++) setTimeout(spawn, i * 350);
       seasonTimer = setInterval(spawn, 1100);
     }
-
     function setSeason(mode) {
       currentSeasonMode = mode;
       document.querySelectorAll("#season-switcher button").forEach(btn => {
-        const isSelected = btn.dataset.season === mode;
-        btn.className = isSelected
-          ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white"
-          : "px-2.5 py-1 rounded-full hover:bg-amber-100/70";
+        btn.className = btn.dataset.season === mode ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white" : "px-2.5 py-1 rounded-full hover:bg-amber-100/70";
       });
       applySeasonAmbient(mode);
     }
-
     function switchMainView(view) {
       currentMainView = view;
-      const globeView = document.getElementById("globe-view");
-      const shelfView = document.getElementById("shelf-view");
-      const gamesView = document.getElementById("games-view");
-      const btnGlobe = document.getElementById("btn-view-globe");
-      const btnShelf = document.getElementById("btn-view-shelf");
-      const btnGames = document.getElementById("btn-view-games");
-
-      const activeCls = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition";
-      const idleCls = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60 transition";
-
-      globeView.classList.toggle("hidden", view !== "globe");
-      shelfView.classList.toggle("hidden", view !== "shelf");
-      gamesView.classList.toggle("hidden", view !== "games");
-
-      btnGlobe.className = view === "globe" ? activeCls : idleCls;
-      btnShelf.className = view === "shelf" ? activeCls : idleCls;
-      btnGames.className = view === "games" ? activeCls : idleCls;
-
-      if (view === "globe") {
-        setWorldBackdrop(null);
-        applySeasonAmbient(currentSeasonMode);
-        setTimeout(() => resizeGlobe(), 60);
-      } else {
-        stopSeasonAmbient();
-        if (view === "games") renderGamesHub();
-      }
+      const activeCls = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#7c4d25] to-[#563316] text-white shadow-xs transition";
+      const idleCls = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition";
+      document.getElementById("globe-view").classList.toggle("hidden", view !== "globe");
+      document.getElementById("shelf-view").classList.toggle("hidden", view !== "shelf");
+      document.getElementById("games-view").classList.toggle("hidden", view !== "games");
+      document.getElementById("btn-view-globe").className = view === "globe" ? activeCls : idleCls;
+      document.getElementById("btn-view-shelf").className = view === "shelf" ? activeCls : idleCls;
+      document.getElementById("btn-view-games").className = view === "games" ? activeCls : idleCls;
+      if (view === "globe") { setWorldBackdrop(null); applySeasonAmbient(currentSeasonMode); setTimeout(() => resizeGlobe(), 60); }
+      else { stopSeasonAmbient(); if (view === "games") renderGamesHub(); }
     }
-
     function renderGamesHub() {
       updateCrownCounters();
       const crowns = getEarnedCrowns();
-      const grid = document.getElementById("games-grid");
-      grid.innerHTML = GAME_CONFIGS.map(g => {
+      document.getElementById("games-grid").innerHTML = GAME_CONFIGS.map(g => {
         const won = crowns.has(g.id);
         return `
-          <div class="bg-white/95 rounded-3xl overflow-hidden border border-[#e6d5be] shadow-sm hover:shadow-lg transition flex flex-col">
+          <div class="glass-panel rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col">
             <div class="h-44 relative bg-cover bg-center flex items-center justify-center" style="background-image:url('${g.bgUrl}')">
               <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
-              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold ${
-                won ? "bg-amber-400 text-amber-950 shadow-sm" : "bg-white/85 text-[#5c3c20]"
-              }">
-                ${won ? "👑 Crown Earned" : "4×4 Puzzle"}
-              </div>
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold ${won ? "bg-amber-400 text-amber-950" : "bg-white/90 text-[#5c3c20]"}">${won ? "👑 Crown Earned" : "4×4 Puzzle"}</div>
               <div class="relative z-10 mt-auto w-full p-4 flex items-center gap-2 text-white">
                 <span class="text-2xl">${g.icon}</span>
-                <div>
-                  <div class="brand-font text-lg font-bold leading-tight">${escapeHtml(g.title)}</div>
-                  <div class="text-xs text-white/90 font-semibold">${escapeHtml(g.subtitle)}</div>
-                </div>
+                <div><div class="brand-font text-lg font-bold leading-tight">${escapeHtml(g.title)}</div><div class="text-xs text-white/90 font-semibold">${escapeHtml(g.subtitle)}</div></div>
               </div>
             </div>
             <div class="p-4 flex items-center justify-between gap-3">
-              <div class="text-xs font-bold text-[#6d4c30]">
-                3 hidden items to discover
-              </div>
-              <button onclick="openStoryGame('${g.id}')" class="px-4 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition shadow-xs">
-                ${won ? "Play Again" : "Start Game →"}
-              </button>
+              <div class="text-xs font-bold text-[#6d4c30]">3 hidden items to discover</div>
+              <button onclick="openStoryGame('${g.id}')" class="px-4 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition">${won ? "Play Again" : "Start Game →"}</button>
             </div>
           </div>`;
       }).join("");
     }
-
     function openStoryGame(gameId) {
       activeGame = GAME_CONFIGS.find(g => g.id === gameId);
       if (!activeGame) return;
-
       gameStage = "puzzle";
       puzzleOrder = shuffleSolvable(Array.from({ length: 16 }, (_, i) => i));
-      selectedTilePos = null;
-      peekPuzzle = false;
-      foundItemIds = new Set();
-      searchFeedback = "";
-
-      stopSeasonAmbient();
-      setWorldBackdrop(null);
-      document.getElementById("shelf-header").classList.add("hidden");
-      document.getElementById("globe-view").classList.add("hidden");
-      document.getElementById("shelf-view").classList.add("hidden");
-      document.getElementById("games-view").classList.add("hidden");
-      document.getElementById("reader-view").classList.add("hidden");
+      selectedTilePos = null; peekPuzzle = false; foundItemIds = new Set(); searchFeedback = "";
+      stopSeasonAmbient(); setWorldBackdrop(null);
+      ["shelf-header","globe-view","shelf-view","games-view","reader-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById("game-stage").classList.remove("hidden");
-
       renderGameStage();
     }
-
     function closeStoryGame() {
       activeGame = null;
       document.getElementById("game-stage").classList.add("hidden");
@@ -875,273 +738,103 @@
       switchMainView(currentMainView);
       if (currentMainView === "games") renderGamesHub();
     }
-
     function launchGameFromReader() {
       if (!activeBook) return;
       const g = resolveGameForBook(activeBook);
-      closeReader();
-      openStoryGame(g.id);
+      closeReader(); openStoryGame(g.id);
     }
-
     function shuffleSolvable(arr) {
       const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      if (a.every((v, i) => v === i)) {
-        [a[0], a[1]] = [a[1], a[0]];
-      }
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      if (a.every((v, i) => v === i)) [a[0], a[1]] = [a[1], a[0]];
       return a;
     }
-
     function updateGamePills() {
-      const p1 = document.getElementById("g-stage-pill-1");
-      const p2 = document.getElementById("g-stage-pill-2");
-      const p3 = document.getElementById("g-stage-pill-3");
       const done = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white";
       const curr = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#6e4726] text-white";
       const wait = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#efe2d0] text-[#7c5836]";
-
-      if (gameStage === "puzzle") {
-        p1.className = curr; p2.className = wait; p3.className = wait;
-      } else if (gameStage === "search") {
-        p1.className = done; p2.className = curr; p3.className = wait;
-      } else {
-        p1.className = done; p2.className = done; p3.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white";
-      }
+      const p1 = document.getElementById("g-stage-pill-1"), p2 = document.getElementById("g-stage-pill-2"), p3 = document.getElementById("g-stage-pill-3");
+      if (gameStage === "puzzle") { p1.className = curr; p2.className = wait; p3.className = wait; }
+      else if (gameStage === "search") { p1.className = done; p2.className = curr; p3.className = wait; }
+      else { p1.className = done; p2.className = done; p3.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white"; }
     }
-
     function renderGameStage() {
       if (!activeGame) return;
       updateGamePills();
       document.getElementById("g-title").textContent = `${activeGame.icon} ${activeGame.title}`;
       const body = document.getElementById("g-body");
-
       if (gameStage === "puzzle") {
         document.getElementById("g-step-label").textContent = "Tap two tiles to swap them and solve the 4×4 clue puzzle!";
         const tilesHtml = puzzleOrder.map((pieceIndex, pos) => {
           const shownIndex = peekPuzzle ? pos : pieceIndex;
-          const row = Math.floor(shownIndex / 4);
-          const col = shownIndex % 4;
-          const bgX = (col / 3) * 100;
-          const bgY = (row / 3) * 100;
-          const isSelected = selectedTilePos === pos;
-          const isCorrect = !peekPuzzle && pieceIndex === pos;
-          return `
-            <button
-              type="button"
-              onclick="onPuzzleTileClick(${pos})"
-              class="puzzle-tile ${isSelected ? "selected" : ""} ${isCorrect ? "correct" : ""}"
-              style="background-image:url('${activeGame.puzzleUrl}'); background-position:${bgX}% ${bgY}%;"
-              aria-label="Puzzle tile ${pos + 1}"
-            ></button>`;
+          const bgX = ((shownIndex % 4) / 3) * 100, bgY = (Math.floor(shownIndex / 4) / 3) * 100;
+          return `<button type="button" onclick="onPuzzleTileClick(${pos})" class="puzzle-tile ${selectedTilePos===pos?"selected":""} ${!peekPuzzle&&pieceIndex===pos?"correct":""}" style="background-image:url('${activeGame.puzzleUrl}');background-position:${bgX}% ${bgY}%;"></button>`;
         }).join("");
-
-        body.innerHTML = `
-          <div class="w-full max-w-xl flex flex-col items-center gap-4">
-            <div class="puzzle-grid">${tilesHtml}</div>
-            <div class="flex flex-wrap items-center justify-center gap-2">
-              <button onclick="togglePeekPuzzle()" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 border border-[#dfc9ac] text-[#4a2e16] text-xs font-extrabold transition shadow-xs">
-                ${peekPuzzle ? "🙈 Hide Answer" : "👀 Peek Picture"}
-              </button>
-              <button onclick="shufflePuzzleAgain()" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 border border-[#dfc9ac] text-[#4a2e16] text-xs font-extrabold transition shadow-xs">
-                🔀 Shuffle
-              </button>
-              <button onclick="skipToSearchStage()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 text-xs font-extrabold transition">
-                Reveal Clues →
-              </button>
-            </div>
-          </div>`;
+        body.innerHTML = `<div class="w-full max-w-xl flex flex-col items-center gap-4"><div class="puzzle-grid">${tilesHtml}</div><div class="flex flex-wrap justify-center gap-2"><button onclick="togglePeekPuzzle()" class="px-4 py-2 rounded-xl bg-white border border-[#dfc9ac] text-[#4a2e16] text-xs font-extrabold">${peekPuzzle?"🙈 Hide Answer":"👀 Peek Picture"}</button><button onclick="shufflePuzzleAgain()" class="px-4 py-2 rounded-xl bg-white border border-[#dfc9ac] text-[#4a2e16] text-xs font-extrabold">🔀 Shuffle</button><button onclick="skipToSearchStage()" class="px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">Reveal Clues →</button></div></div>`;
       } else if (gameStage === "search") {
         const remaining = activeGame.items.length - foundItemIds.size;
-        document.getElementById("g-step-label").textContent =
-          `Find the ${remaining} hidden item${remaining === 1 ? "" : "s"} by tapping directly on the ${activeGame.title} picture!`;
-
+        document.getElementById("g-step-label").textContent = `Find the ${remaining} hidden item${remaining===1?"":"s"} by tapping directly on the ${activeGame.title} picture!`;
         const clueChips = activeGame.items.map(item => {
           const isFound = foundItemIds.has(item.id);
-          return `
-            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold border ${
-              isFound
-                ? "bg-emerald-100 border-emerald-300 text-emerald-900 line-through opacity-75"
-                : "bg-white border-[#dfc9ac] text-[#4a2e16] shadow-xs"
-            }">
-              <span>${escapeHtml(item.name)}</span>
-              ${isFound ? "<span>✓</span>" : ""}
-            </div>`;
+          return `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold border ${isFound?"bg-emerald-100 border-emerald-300 text-emerald-900 line-through opacity-75":"bg-white border-[#dfc9ac] text-[#4a2e16]"}"><span>${escapeHtml(item.name)}</span>${isFound?"<span>✓</span>":""}</div>`;
         }).join("");
-
         const hiddenButtons = activeGame.items.map(item => {
           const isFound = foundItemIds.has(item.id);
-          const style = item.box
-            ? `left:${item.box.x}%; top:${item.box.y}%; width:${item.box.w}%; height:${item.box.h}%; transform:none; border-radius:8px;`
-            : `left:${item.x}%; top:${item.y}%; width:68px; height:68px; transform:translate(-50%,-50%); border-radius:9999px;`;
-          return `
-            <button
-              type="button"
-              onclick="onFindHiddenItem(event, '${item.id}')"
-              class="hidden-object-btn ${isFound ? "found" : ""}"
-              style="${style}"
-              aria-label="${escapeHtml(item.name)}"
-            ></button>`;
+          const style = item.box ? `left:${item.box.x}%;top:${item.box.y}%;width:${item.box.w}%;height:${item.box.h}%;border-radius:8px;` : `left:${item.x}%;top:${item.y}%;width:68px;height:68px;transform:translate(-50%,-50%);border-radius:9999px;`;
+          return `<button type="button" onclick="onFindHiddenItem(event,'${item.id}')" class="hidden-object-btn ${isFound?"found":""}" style="${style}" aria-label="${escapeHtml(item.name)}"></button>`;
         }).join("");
-
-        body.innerHTML = `
-          <div class="w-full max-w-5xl flex flex-col items-center gap-3">
-            <div class="w-full flex flex-wrap items-center justify-between gap-2 bg-[#fbf6ee] px-4 py-2.5 rounded-2xl border border-[#e2cfb5] shadow-xs">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-extrabold text-[#7c5836] uppercase tracking-wide mr-1">Clues:</span>
-                ${clueChips}
-              </div>
-              <span id="search-feedback-text" class="text-xs font-bold text-[#7c5836]">${escapeHtml(searchFeedback || "Tap the picture to search")}</span>
-            </div>
-
-            <div
-              onclick="onMissedSceneClick()"
-              class="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border-4 border-[#8c6440] shadow-2xl bg-cover bg-center cursor-crosshair"
-              style="background-image:url('${activeGame.bgUrl}')"
-            >
-              ${hiddenButtons}
-            </div>
-          </div>`;
+        body.innerHTML = `<div class="w-full max-w-5xl flex flex-col items-center gap-3"><div class="w-full flex flex-wrap items-center justify-between gap-2 glass-panel px-4 py-2.5 rounded-2xl"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-[#7c5836] uppercase tracking-wide mr-1">Clues:</span>${clueChips}</div><span id="search-feedback-text" class="text-xs font-bold text-[#7c5836]">${escapeHtml(searchFeedback||"Tap the picture to search")}</span></div><div onclick="onMissedSceneClick()" class="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border-4 border-[#8c6440] shadow-2xl bg-cover bg-center cursor-crosshair" style="background-image:url('${activeGame.bgUrl}')">${hiddenButtons}</div></div>`;
       } else {
         document.getElementById("g-step-label").textContent = "You found every hidden treasure!";
-        body.innerHTML = `
-          <div class="my-auto bg-white/95 rounded-3xl p-8 max-w-md w-full text-center border-2 border-amber-300 shadow-2xl space-y-4">
-            <div class="text-7xl crown-bounce">👑</div>
-            <h3 class="brand-font text-3xl font-bold text-[#4a2e16]">Crown Earned!</h3>
-            <p class="text-sm text-[#6d4c30] font-semibold">
-              Amazing job! You solved the 4×4 puzzle and found all 3 hidden items in <strong>${escapeHtml(activeGame.title)}</strong>.
-            </p>
-            <div class="flex justify-center flex-wrap gap-2 py-2">
-              ${activeGame.items.map(i => `<span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-extrabold text-[#4a2e16]">${escapeHtml(i.name)}</span>`).join("")}
-            </div>
-            <div class="flex flex-wrap justify-center gap-2 pt-2">
-              <button onclick="openStoryGame('${activeGame.id}')" class="px-4 py-2 rounded-xl bg-[#efe2d0] hover:bg-[#e2cfb5] text-[#4a2e16] text-xs font-extrabold transition">
-                Play Again
-              </button>
-              <button onclick="closeStoryGame()" class="px-5 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition shadow-xs">
-                Back to Story World
-              </button>
-            </div>
-          </div>`;
+        body.innerHTML = `<div class="my-auto glass-panel rounded-3xl p-8 max-w-md w-full text-center border-2 border-amber-300 shadow-2xl space-y-4"><div class="text-7xl crown-bounce">👑</div><h3 class="brand-font text-3xl font-bold text-[#4a2e16]">Crown Earned!</h3><p class="text-sm text-[#6d4c30] font-semibold">Amazing job! You earned the crown for <strong>${escapeHtml(activeGame.title)}</strong>.</p><div class="flex justify-center gap-2 pt-2"><button onclick="openStoryGame('${activeGame.id}')" class="px-4 py-2 rounded-xl bg-[#efe2d0] text-[#4a2e16] text-xs font-extrabold">Play Again</button><button onclick="closeStoryGame()" class="px-5 py-2 rounded-xl bg-[#4a2e16] text-white text-xs font-extrabold">Back to Story World</button></div></div>`;
       }
     }
-
     function onPuzzleTileClick(pos) {
       if (peekPuzzle) return;
-      if (selectedTilePos === null) {
-        selectedTilePos = pos;
-        renderGameStage();
-        return;
-      }
-      if (selectedTilePos === pos) {
-        selectedTilePos = null;
-        renderGameStage();
-        return;
-      }
+      if (selectedTilePos === null) { selectedTilePos = pos; renderGameStage(); return; }
+      if (selectedTilePos === pos) { selectedTilePos = null; renderGameStage(); return; }
       [puzzleOrder[selectedTilePos], puzzleOrder[pos]] = [puzzleOrder[pos], puzzleOrder[selectedTilePos]];
       selectedTilePos = null;
-
-      const solved = puzzleOrder.every((val, idx) => val === idx);
-      if (solved) {
-        playChime("good");
-        gameStage = "search";
-        searchFeedback = "Puzzle solved! Now find all 3 items.";
-      }
+      if (puzzleOrder.every((v, i) => v === i)) { playChime("good"); gameStage = "search"; searchFeedback = "Puzzle solved! Now find all 3 items."; }
       renderGameStage();
     }
-
-    function togglePeekPuzzle() {
-      peekPuzzle = !peekPuzzle;
-      renderGameStage();
-    }
-
-    function shufflePuzzleAgain() {
-      peekPuzzle = false;
-      selectedTilePos = null;
-      puzzleOrder = shuffleSolvable(Array.from({ length: 16 }, (_, i) => i));
-      renderGameStage();
-    }
-
-    function skipToSearchStage() {
-      gameStage = "search";
-      searchFeedback = "Clues revealed! Tap the picture to search.";
-      renderGameStage();
-    }
-
+    function togglePeekPuzzle() { peekPuzzle = !peekPuzzle; renderGameStage(); }
+    function shufflePuzzleAgain() { peekPuzzle = false; selectedTilePos = null; puzzleOrder = shuffleSolvable(Array.from({length:16},(_,i)=>i)); renderGameStage(); }
+    function skipToSearchStage() { gameStage = "search"; searchFeedback = "Clues revealed! Tap the picture to search."; renderGameStage(); }
     function onFindHiddenItem(event, itemId) {
       if (event) event.stopPropagation();
       if (foundItemIds.has(itemId)) return;
       foundItemIds.add(itemId);
-
       const item = activeGame.items.find(i => i.id === itemId);
-      if (foundItemIds.size >= activeGame.items.length) {
-        playChime("win");
-        saveEarnedCrown(activeGame.id);
-        gameStage = "crown";
-        searchFeedback = "";
-      } else {
-        playChime("good");
-        searchFeedback = `Found ${item ? item.name : "item"}!`;
-      }
+      if (foundItemIds.size >= activeGame.items.length) { playChime("win"); saveEarnedCrown(activeGame.id); gameStage = "crown"; searchFeedback = ""; }
+      else { playChime("good"); searchFeedback = `Found ${item ? item.name : "item"}!`; }
       renderGameStage();
     }
-
     function onMissedSceneClick() {
       searchFeedback = "Not there — keep looking!";
       const fbEl = document.getElementById("search-feedback-text");
       if (fbEl) fbEl.textContent = searchFeedback;
     }
-
     function setWorldBackdrop(imgUrl, tintRgba = "rgba(246, 239, 228, 0.88)") {
-      const bg = document.getElementById("world-bg");
-      const overlay = document.getElementById("world-overlay");
+      const bg = document.getElementById("world-bg"), overlay = document.getElementById("world-overlay");
       if (!bg || !overlay) return;
-      if (!imgUrl) {
-        bg.style.opacity = "0";
-        if (currentMainView === "globe") {
-          const active = currentSeasonMode === "auto" ? detectSeasonByHour() : currentSeasonMode;
-          overlay.style.background = (SEASON_THEMES[active] || SEASON_THEMES.spring).overlay;
-        } else {
-          overlay.style.background = "rgba(246, 239, 228, 0.92)";
-        }
-        return;
-      }
-      bg.style.backgroundImage = `url("${imgUrl}")`;
-      bg.style.opacity = "1";
-      overlay.style.background = tintRgba;
+      if (!imgUrl) { bg.style.opacity = "0"; if (currentMainView === "globe") { const active = currentSeasonMode === "auto" ? detectSeasonByHour() : currentSeasonMode; overlay.style.background = (SEASON_THEMES[active] || SEASON_THEMES.spring).overlay; } else overlay.style.background = "rgba(246, 239, 228, 0.92)"; return; }
+      bg.style.backgroundImage = `url("${imgUrl}")`; bg.style.opacity = "1"; overlay.style.background = tintRgba;
     }
-
     function resolveBookLocation(book, index) {
       const title = book.title || "";
       const matched = BOOK_LOCATIONS.find(loc => loc.match.test(title));
-      if (matched) return matched;
-      return {
-        lat: -10 + ((index * 23) % 60),
-        lng: -120 + ((index * 57) % 240),
-        icon: "📖",
-        place: book.series || "Adventure Spot"
-      };
+      const base = matched || { lat: -10 + ((index * 23) % 60), lng: -120 + ((index * 57) % 240), icon: "📖", place: book.series || "Adventure Spot" };
+      const jitterLat = ((index % 3) - 1) * 0.6;
+      const jitterLng = (Math.floor(index / 3) % 2 === 0 ? 1 : -1) * 0.8;
+      return { ...base, lat: base.lat + (matched ? 0 : jitterLat), lng: base.lng + (matched ? 0 : jitterLng) };
     }
-
     function initStoryGlobe(books) {
       const container = document.getElementById("globe-container");
       if (!container || typeof Globe !== "function") return;
-
-      const pins = books.map((book, idx) => {
-        const loc = resolveBookLocation(book, idx);
-        return { ...loc, book, index: idx };
-      });
-
+      const pins = books.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }));
       if (!globeInstance) {
-        globeInstance = Globe()(container)
-          .globeImageUrl("./globe-texture.jpeg")
-          .backgroundColor("rgba(0,0,0,0)")
-          .showAtmosphere(true)
-          .atmosphereColor("#dcebf2")
-          .atmosphereAltitude(0.14);
-
+        globeInstance = Globe()(container).globeImageUrl("./globe-texture.jpeg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#dcebf2").atmosphereAltitude(0.14);
         globeInstance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         globeInstance.controls().autoRotateSpeed = 0.45;
         globeInstance.controls().enableZoom = true;
@@ -1149,538 +842,155 @@
         globeInstance.controls().maxDistance = 420;
         globeInstance.pointOfView({ lat: 32, lng: -35, altitude: 2.35 });
       }
-
-      globeInstance
-        .htmlElementsData(pins)
-        .htmlLat(d => d.lat)
-        .htmlLng(d => d.lng)
-        .htmlAltitude(0.06)
-        .htmlElement(d => {
-          const btn = document.createElement("button");
-          btn.className = "globe-pin";
-          btn.textContent = `${d.icon} ${d.place}`;
-          btn.title = d.book.title || "Open story";
-          btn.onmouseenter = () => {
-            if (globeInstance) globeInstance.controls().autoRotate = false;
-            const isOcean = /mariana|trench|ocean|sea/i.test(d.book.title || "");
-            setWorldBackdrop(d.book.coverUrl, isOcean ? "rgba(224, 240, 247, 0.78)" : "rgba(246, 239, 228, 0.80)");
-          };
-          btn.onmouseleave = () => {
-            if (globeInstance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              globeInstance.controls().autoRotate = true;
-            }
-            setWorldBackdrop(null);
-          };
-          btn.onclick = (e) => {
-            e.stopPropagation();
-            showBookPopover(d);
-          };
-          return btn;
-        });
-
+      globeInstance.htmlElementsData(pins).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.06).htmlElement(d => {
+        const btn = document.createElement("button");
+        btn.className = "globe-pin";
+        btn.textContent = `${d.icon} ${d.place}`;
+        btn.title = d.book.title || "Open story";
+        btn.onmouseenter = () => { if (globeInstance) globeInstance.controls().autoRotate = false; setWorldBackdrop(d.book.coverUrl, "rgba(246, 239, 228, 0.80)"); };
+        btn.onmouseleave = () => { if (globeInstance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) globeInstance.controls().autoRotate = true; setWorldBackdrop(null); };
+        btn.onclick = (e) => { e.stopPropagation(); showBookPopover(d); };
+        return btn;
+      });
       resizeGlobe();
     }
-
     function resizeGlobe() {
       const container = document.getElementById("globe-container");
       if (!globeInstance || !container) return;
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      if (w > 0 && h > 0) globeInstance.width(w).height(h);
+      if (container.clientWidth > 0 && container.clientHeight > 0) globeInstance.width(container.clientWidth).height(container.clientHeight);
     }
-
-    window.addEventListener("resize", () => {
-      if (currentMainView === "globe") resizeGlobe();
-      if (activeBook) {
-        zoomMult = 1;
-        fitCapturedForPage = false;
-        captureFitSizeAndApplyZoom();
-      }
-    });
-
+    window.addEventListener("resize", () => { if (currentMainView === "globe") resizeGlobe(); if (activeBook) { zoomMult = 1; fitCapturedForPage = false; captureFitSizeAndApplyZoom(); } });
     function showBookPopover(pin) {
-      const pop = document.getElementById("book-popover");
-      const book = pin.book;
+      const pop = document.getElementById("book-popover"), book = pin.book, game = resolveGameForBook(book);
       const pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
-      const game = resolveGameForBook(book);
-
       document.getElementById("pop-cover").src = book.coverUrl || "./globe-texture.jpeg";
       document.getElementById("pop-place").textContent = `${pin.icon} ${pin.place}`;
       document.getElementById("pop-title").textContent = book.title || "Untitled Story";
-      document.getElementById("pop-meta").textContent =
-        `${book.language || "EN"} · ${pageCount > 0 ? pageCount + " pages" : (book.pdfUrl ? "PDF" : "Folder")}${book.audioUrl ? " · 🎧 Audio" : ""}`;
-      document.getElementById("pop-open-btn").onclick = () => {
-        hideBookPopover();
-        openBookReader(pin.index);
-      };
-      document.getElementById("pop-game-btn").onclick = () => {
-        hideBookPopover();
-        openStoryGame(game.id);
-      };
+      document.getElementById("pop-meta").textContent = `${book.language || "EN"} · ${pageCount > 0 ? pageCount + " pages" : (book.pdfUrl ? "PDF" : "Folder")}${book.audioUrl ? " · 🎧 Audio" : ""}`;
+      document.getElementById("pop-open-btn").onclick = () => { hideBookPopover(); openBookReader(pin.index); };
+      document.getElementById("pop-game-btn").onclick = () => { hideBookPopover(); openStoryGame(game.id); };
       pop.classList.remove("hidden");
     }
-
-    function hideBookPopover() {
-      document.getElementById("book-popover").classList.add("hidden");
-    }
-
+    function hideBookPopover() { document.getElementById("book-popover").classList.add("hidden"); }
     function loadBooksFromDrive() {
       const banner = document.getElementById("status-banner");
       if (banner) banner.textContent = "Syncing bookshelf from Google Drive...";
-
       const cbName = "onDriveBooksLoaded_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
       const script = document.createElement("script");
       let finished = false;
-
-      const timer = setTimeout(() => {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        if (banner) banner.textContent = "Sync timeout: please check Apps Script deployment.";
-      }, 25000);
-
-      function cleanup() {
-        clearTimeout(timer);
-        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-        if (script.parentNode) script.parentNode.removeChild(script);
-      }
-
+      const timer = setTimeout(() => { if (!finished) { finished = true; cleanup(); if (banner) banner.textContent = "Sync timeout."; } }, 25000);
+      function cleanup() { clearTimeout(timer); try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } if (script.parentNode) script.parentNode.removeChild(script); }
       window[cbName] = function (data) {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        try {
-          if (!data || !data.ok) throw new Error((data && data.error) || "Failed to load books");
-          allBooks = Array.isArray(data.books) ? data.books : [];
-          if (banner) {
-            banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive. Tap any book to open full-screen reader.`;
-          }
-          renderSeriesTabs();
-          renderBookshelf();
-          initStoryGlobe(allBooks);
-        } catch (err) {
-          if (banner) banner.textContent = "Sync error: " + err.message;
-          document.getElementById("books-grid").innerHTML = `
-            <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
-              Could not load books from Google Drive. Please check your Apps Script deployment and folder sharing permissions.
-            </div>`;
-        }
+        if (finished) return; finished = true; cleanup();
+        if (!data || !data.ok) { if (banner) banner.textContent = "Sync error."; return; }
+        allBooks = Array.isArray(data.books) ? data.books : [];
+        if (banner) banner.textContent = `Loaded ${allBooks.length} book(s) from Google Drive.`;
+        renderSeriesTabs(); renderBookshelf(); initStoryGlobe(allBooks);
       };
-
-      script.onerror = function () {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        if (banner) banner.textContent = "Sync error: Failed to load script from Google Drive.";
-        document.getElementById("books-grid").innerHTML = `
-          <div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">
-            Could not load books from Google Drive. Please make sure code.gs supports JSONP callback and is redeployed as a New version.
-          </div>`;
-      };
-
+      script.onerror = function () { if (!finished) { finished = true; cleanup(); if (banner) banner.textContent = "Sync error."; } };
       const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
       script.src = `${APPS_SCRIPT_URL}${sep}callback=${encodeURIComponent(cbName)}&_t=${Date.now()}`;
       document.body.appendChild(script);
     }
-
     function setLanguageFilter(lang) {
       currentLang = lang;
-      ["ALL", "EN", "ZH"].forEach(l => {
-        const btn = document.getElementById("lang-" + l);
-        btn.className = l === lang
-          ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs"
-          : "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60";
-      });
+      ["ALL","EN","ZH"].forEach(l => { document.getElementById("lang-"+l).className = l===lang ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs" : "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60"; });
       renderBookshelf();
     }
-
     function renderSeriesTabs() {
-      const seriesSet = new Set(["ALL"]);
-      allBooks.forEach(b => { if (b.series) seriesSet.add(b.series); });
-      const container = document.getElementById("series-tabs");
-      container.innerHTML = Array.from(seriesSet).map(series => {
-        const active = series === currentSeries;
-        const label = series === "ALL" ? "All Shelves" : series;
-        return `
-          <button data-series="${escapeHtml(series)}" onclick="setSeriesFilter(this.dataset.series)" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap border transition ${
-            active ? "bg-[#4a2e16] text-white border-[#4a2e16] shadow-xs" : "bg-white text-[#5c3c20] border-[#e0ccb2] hover:bg-amber-50"
-          }">${escapeHtml(label)}</button>`;
-      }).join("");
+      const set = new Set(["ALL"]); allBooks.forEach(b => { if (b.series) set.add(b.series); });
+      document.getElementById("series-tabs").innerHTML = Array.from(set).map(s => `<button data-series="${escapeHtml(s)}" onclick="setSeriesFilter(this.dataset.series)" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap border transition ${s===currentSeries?"bg-[#4a2e16] text-white border-[#4a2e16]":"bg-white text-[#5c3c20] border-[#e0ccb2]"}">${escapeHtml(s==="ALL"?"All Shelves":s)}</button>`).join("");
     }
-
-    function setSeriesFilter(series) {
-      currentSeries = series;
-      renderSeriesTabs();
-      renderBookshelf();
-    }
-
+    function setSeriesFilter(s) { currentSeries = s; renderSeriesTabs(); renderBookshelf(); }
     function renderBookshelf() {
-      const grid = document.getElementById("books-grid");
-      const filtered = allBooks.filter(book => {
-        const matchLang = currentLang === "ALL" || (book.language || "EN") === currentLang;
-        const matchSeries = currentSeries === "ALL" || (book.series || "Stories") === currentSeries;
-        return matchLang && matchSeries;
-      });
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div class="col-span-full text-center text-amber-100 py-12 text-sm font-bold">No books match this filter.</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(book => {
+      const filtered = allBooks.filter(b => (currentLang==="ALL"||(b.language||"EN")===currentLang) && (currentSeries==="ALL"||(b.series||"Stories")===currentSeries));
+      document.getElementById("books-grid").innerHTML = filtered.map(book => {
         const realIdx = allBooks.indexOf(book);
         const pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
-        const isOcean = /mariana|trench|ocean|sea/i.test(book.title || "");
-        const tint = isOcean ? "rgba(224, 240, 247, 0.78)" : "rgba(246, 239, 228, 0.80)";
-        const coverContent = book.coverUrl
-          ? `<img src="${book.coverUrl}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover" loading="lazy" />`
-          : `<div class="w-full h-full bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900 flex flex-col items-center justify-center p-4 text-white text-center">
-               <span class="text-4xl mb-2">📖</span>
-               <span class="font-bold text-sm leading-snug line-clamp-3">${escapeHtml(book.title)}</span>
-             </div>`;
-        return `
-          <div
-            class="book-card flex flex-col items-center"
-            onclick="openBookReader(${realIdx})"
-            onmouseenter="setWorldBackdrop('${book.coverUrl || ""}', '${tint}')"
-            onmouseleave="setWorldBackdrop(null)"
-          >
-            <div class="book-cover-box w-full">${coverContent}</div>
-            <div class="mt-3 text-center px-1">
-              <div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${escapeHtml(book.title)}</div>
-              <div class="text-[11px] font-semibold text-amber-200/90 mt-0.5">
-                ${escapeHtml(book.language || "EN")} · ${pageCount > 0 ? pageCount + " pages" : (book.pdfUrl ? "PDF" : "Folder")}
-              </div>
-            </div>
-          </div>`;
+        const coverContent = book.coverUrl ? `<img src="${book.coverUrl}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full bg-sky-800 flex items-center justify-center text-white text-sm font-bold p-3 text-center">${escapeHtml(book.title)}</div>`;
+        return `<div class="book-card flex flex-col items-center" onclick="openBookReader(${realIdx})" onmouseenter="setWorldBackdrop('${book.coverUrl||""}')" onmouseleave="setWorldBackdrop(null)"><div class="book-cover-box w-full">${coverContent}</div><div class="mt-3 text-center px-1"><div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${escapeHtml(book.title)}</div><div class="text-[11px] font-semibold text-amber-200/90 mt-0.5">${escapeHtml(book.language||"EN")} · ${pageCount>0?pageCount+" pages":"Book"}</div></div></div>`;
       }).join("");
     }
-
     function openBookReader(index) {
-      activeBook = allBooks[index];
-      if (!activeBook) return;
-      currentPageIndex = 0;
-      turnDirection = "next";
-      zoomMult = 1;
-      baseFitWidth = 0;
-      baseFitHeight = 0;
-      fitCapturedForPage = false;
-      loupeEnabled = false;
-      hideLoupe();
-      stopSeasonAmbient();
-      setWorldBackdrop(null);
-
+      activeBook = allBooks[index]; if (!activeBook) return;
+      currentPageIndex = 0; turnDirection = "next"; zoomMult = 1; baseFitWidth = 0; baseFitHeight = 0; fitCapturedForPage = false; loupeEnabled = false; hideLoupe(); stopSeasonAmbient(); setWorldBackdrop(null);
       document.getElementById("m-title").textContent = activeBook.title || "Untitled Story";
-      document.getElementById("m-meta").textContent =
-        `${activeBook.series || "Stories"} · ${activeBook.language || "EN"} · ${activeBook.writtenDate || activeBook.updatedAt || ""}`;
-
-      const audioWrap = document.getElementById("m-audio-wrap");
-      const audioEl = document.getElementById("m-audio");
-      if (activeBook.audioUrl) {
-        audioEl.src = activeBook.audioUrl;
-        audioWrap.classList.remove("hidden");
-      } else {
-        audioEl.pause();
-        audioEl.removeAttribute("src");
-        audioWrap.classList.add("hidden");
-      }
-
-      document.getElementById("shelf-header").classList.add("hidden");
-      document.getElementById("globe-view").classList.add("hidden");
-      document.getElementById("shelf-view").classList.add("hidden");
-      document.getElementById("games-view").classList.add("hidden");
+      document.getElementById("m-meta").textContent = `${activeBook.series||"Stories"} · ${activeBook.language||"EN"}`;
+      const audioWrap = document.getElementById("m-audio-wrap"), audioEl = document.getElementById("m-audio");
+      if (activeBook.audioUrl) { audioEl.src = activeBook.audioUrl; audioWrap.classList.remove("hidden"); } else { audioEl.pause(); audioEl.removeAttribute("src"); audioWrap.classList.add("hidden"); }
+      ["shelf-header","globe-view","shelf-view","games-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById("reader-view").classList.remove("hidden");
       renderCurrentPage();
     }
-
     function renderCurrentPage() {
-      const body = document.getElementById("m-body");
-      const footer = document.getElementById("m-footer");
-      const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [];
-
+      const body = document.getElementById("m-body"), footer = document.getElementById("m-footer"), pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [];
       if (pages.length > 0) {
         footer.classList.remove("hidden");
-        const page = pages[currentPageIndex];
-        const total = pages.length;
+        const page = pages[currentPageIndex], total = pages.length;
         document.getElementById("page-indicator").textContent = `Page ${currentPageIndex + 1} of ${total}`;
         document.getElementById("prev-page-btn").disabled = currentPageIndex <= 0;
         document.getElementById("next-page-btn").disabled = currentPageIndex >= total - 1;
-
-        const animClass = turnDirection === "prev" ? "anim-prev" : "anim-next";
-        const baseMaxH = "78vh";
-
-        body.innerHTML = `
-          <div class="paper-sheet ${animClass} w-full max-w-[1400px] p-2.5 sm:p-4 flex flex-col items-center">
-            <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#8c6440] mb-2">
-              <span>${escapeHtml(page.title || page.pageNumber || ("Page " + (currentPageIndex + 1)))}</span>
-              <span>${currentPageIndex + 1}/${total}</span>
-            </div>
-
-            <div class="w-full mb-2.5 px-3 py-2 rounded-xl bg-[#f3e8d8] border border-[#e2cfb5] flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-extrabold text-[#5c3c20] mr-1">🔍 Zoom:</span>
-                <button onclick="stepZoomMult(-0.15)" class="w-7 h-7 rounded-lg bg-white hover:bg-[#efe2d0] border border-[#dfc9ac] text-[#4a2e16] font-extrabold text-sm flex items-center justify-center">−</button>
-                <span id="zoom-readout" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 text-xs font-extrabold min-w-[54px] text-center">Auto</span>
-                <button onclick="stepZoomMult(0.15)" class="w-7 h-7 rounded-lg bg-white hover:bg-[#efe2d0] border border-[#dfc9ac] text-[#4a2e16] font-extrabold text-sm flex items-center justify-center">+</button>
-                <button id="zoom-preset-1" onclick="setZoomMult(1)" class="px-2.5 py-1 rounded-lg bg-[#4a2e16] text-white text-xs font-extrabold">Auto</button>
-                <button id="zoom-preset-115" onclick="setZoomMult(1.15)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#efe2d0] text-[#4a2e16] border border-[#dfc9ac] text-xs font-extrabold">+15%</button>
-                <button id="zoom-preset-130" onclick="setZoomMult(1.3)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#efe2d0] text-[#4a2e16] border border-[#dfc9ac] text-xs font-extrabold">+30%</button>
-              </div>
-              <button
-                onclick="toggleLoupe()"
-                class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ${
-                  loupeEnabled ? "bg-emerald-700 text-white border-emerald-800" : "bg-white hover:bg-emerald-50 text-emerald-900 border-emerald-300"
-                }"
-              >
-                ${loupeEnabled ? "🔎 Magnifier ON (Move on image)" : "🔎 Magnifier Lens"}
-              </button>
-            </div>
-
-            <div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] block text-center p-2" style="max-height: ${baseMaxH};">
-              <div id="img-zoom-wrapper" class="inline-block relative align-top">
-                <img
-                  id="current-page-img"
-                  src="${page.imageUrl}"
-                  alt="Page ${currentPageIndex + 1}"
-                  draggable="false"
-                  onload="captureFitSizeAndApplyZoom()"
-                  onclick="handleImageClick()"
-                  onmousemove="handleLoupeMove(event)"
-                  onmouseleave="hideLoupe()"
-                  style="max-width: 100%; max-height: ${baseMaxH}; width: auto; height: auto; cursor: ${loupeEnabled ? 'crosshair' : 'zoom-in'};"
-                  class="block object-contain rounded-lg shadow-sm"
-                  onerror="this.alt='Failed to load page image'; this.className='p-6 text-xs font-bold text-rose-700';"
-                />
-              </div>
-            </div>
-          </div>`;
+        body.innerHTML = `<div class="paper-sheet ${turnDirection==="prev"?"anim-prev":"anim-next"} w-full max-w-[1400px] p-3 flex flex-col items-center"><div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] text-center p-2" style="max-height:78vh;"><div id="img-zoom-wrapper" class="inline-block relative align-top"><img id="current-page-img" src="${page.imageUrl}" alt="Page ${currentPageIndex+1}" draggable="false" onload="captureFitSizeAndApplyZoom()" onclick="handleImageClick()" onmousemove="handleLoupeMove(event)" onmouseleave="hideLoupe()" style="max-width:100%;max-height:78vh;width:auto;height:auto;" class="block object-contain rounded-lg shadow-sm" /></div></div></div>`;
         applyClarity(document.getElementById("clarity-slider").value);
-        const vp = document.getElementById("img-viewport");
-        if (vp) { vp.scrollTop = 0; vp.scrollLeft = 0; }
       } else if (activeBook?.pdfUrl) {
         footer.classList.add("hidden");
         body.innerHTML = `<iframe src="${activeBook.pdfUrl}" class="w-full max-w-[1400px] h-[78vh] rounded-2xl border border-[#decbb2] bg-white" allow="autoplay"></iframe>`;
-      } else {
-        footer.classList.add("hidden");
-        body.innerHTML = `<div class="text-center py-12 text-sm font-bold text-[#6d4c30]">No pages uploaded yet. Put page images inside <code>pages/</code> or upload to <code>upload file</code>.</div>`;
       }
     }
-
     function captureFitSizeAndApplyZoom() {
-      const img = document.getElementById("current-page-img");
-      const wrap = document.getElementById("img-zoom-wrapper");
-      const vp = document.getElementById("img-viewport");
+      const img = document.getElementById("current-page-img"), wrap = document.getElementById("img-zoom-wrapper"), vp = document.getElementById("img-viewport");
       if (!img || !wrap || !vp) return;
-
       if (!fitCapturedForPage) {
-        wrap.style.width = "auto";
-        wrap.style.height = "auto";
-        img.style.maxWidth = "100%";
-        img.style.maxHeight = "78vh";
-        img.style.width = "auto";
-        img.style.height = "auto";
-
-        const rect = img.getBoundingClientRect();
-        const maxAllowedW = Math.max(200, vp.clientWidth - 24);
+        const rect = img.getBoundingClientRect(), maxW = Math.max(200, vp.clientWidth - 24);
         if (rect.width > 0 && rect.height > 0) {
-          if (rect.width > maxAllowedW) {
-            const ratio = maxAllowedW / rect.width;
-            baseFitWidth = maxAllowedW;
-            baseFitHeight = rect.height * ratio;
-          } else {
-            baseFitWidth = rect.width;
-            baseFitHeight = rect.height;
-          }
+          if (rect.width > maxW) { baseFitWidth = maxW; baseFitHeight = rect.height * (maxW / rect.width); }
+          else { baseFitWidth = rect.width; baseFitHeight = rect.height; }
           fitCapturedForPage = true;
         }
       }
       applyZoomToImg();
-      renderZoomButtons();
     }
-
     function applyZoomToImg() {
-      const img = document.getElementById("current-page-img");
-      const wrap = document.getElementById("img-zoom-wrapper");
-      const label = document.getElementById("zoom-readout");
+      const img = document.getElementById("current-page-img"), wrap = document.getElementById("img-zoom-wrapper");
       if (!img || !wrap) return;
-
-      const isAuto = Math.abs(zoomMult - 1) < 0.01 || !baseFitWidth;
-      const pct = Math.round(zoomMult * 100);
-      if (label) label.textContent = isAuto ? "Auto" : `${pct}%`;
-
-      if (isAuto) {
-        wrap.style.width = "auto";
-        wrap.style.height = "auto";
-        img.style.maxWidth = "100%";
-        img.style.maxHeight = "78vh";
-        img.style.width = "auto";
-        img.style.height = "auto";
-        img.style.cursor = loupeEnabled ? "crosshair" : "zoom-in";
-      } else {
-        wrap.style.width = `${Math.round(baseFitWidth * zoomMult)}px`;
-        wrap.style.height = `${Math.round(baseFitHeight * zoomMult)}px`;
-        img.style.maxWidth = "none";
-        img.style.maxHeight = "none";
-        img.style.width = "100%";
-        img.style.height = "100%";
-        img.style.cursor = loupeEnabled ? "crosshair" : "grab";
-      }
+      if (Math.abs(zoomMult - 1) < 0.01 || !baseFitWidth) { wrap.style.width = "auto"; wrap.style.height = "auto"; img.style.maxWidth = "100%"; img.style.maxHeight = "78vh"; }
+      else { wrap.style.width = `${Math.round(baseFitWidth*zoomMult)}px`; wrap.style.height = `${Math.round(baseFitHeight*zoomMult)}px`; img.style.maxWidth = "none"; img.style.maxHeight = "none"; img.style.width = "100%"; img.style.height = "100%"; }
     }
-
-    function renderZoomButtons() {
-      [["zoom-preset-1", 1], ["zoom-preset-115", 1.15], ["zoom-preset-130", 1.3]].forEach(([id, val]) => {
-        const btn = document.getElementById(id);
-        if (!btn) return;
-        const active = Math.abs(zoomMult - val) < 0.02;
-        btn.className = active
-          ? "px-2.5 py-1 rounded-lg bg-[#4a2e16] text-white text-xs font-extrabold"
-          : "px-2.5 py-1 rounded-lg bg-white hover:bg-[#efe2d0] text-[#4a2e16] border border-[#dfc9ac] text-xs font-extrabold";
-      });
-    }
-
-    function handleImageClick() {
-      if (didDrag) { didDrag = false; return; }
-      if (loupeEnabled) return;
-      setZoomMult(Math.abs(zoomMult - 1) < 0.01 ? 1.25 : 1);
-    }
-
-    function setZoomMult(val) {
-      zoomMult = Math.min(2.4, Math.max(0.7, Number(val) || 1));
-      if (!fitCapturedForPage) captureFitSizeAndApplyZoom();
-      else { applyZoomToImg(); renderZoomButtons(); }
-    }
-
-    function stepZoomMult(delta) {
-      setZoomMult(Number((zoomMult + delta).toFixed(2)));
-    }
-
-    function toggleLoupe() {
-      loupeEnabled = !loupeEnabled;
-      if (!loupeEnabled) hideLoupe();
-      applyZoomToImg();
-    }
-
+    function handleImageClick() { if (didDrag) { didDrag = false; return; } if (loupeEnabled) return; zoomMult = Math.abs(zoomMult - 1) < 0.01 ? 1.25 : 1; applyZoomToImg(); }
     function handleLoupeMove(e) {
-      const loupe = document.getElementById("loupe-box");
-      const img = document.getElementById("current-page-img");
+      const loupe = document.getElementById("loupe-box"), img = document.getElementById("current-page-img");
       if (!loupeEnabled || !loupe || !img) return;
-      const rect = img.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      const relX = (e.clientX - rect.left) / rect.width;
-      const relY = (e.clientY - rect.top) / rect.height;
-      const mag = 2.4;
-
-      loupe.style.display = "block";
-      loupe.style.left = (e.clientX + 24) + "px";
-      loupe.style.top = (e.clientY - 105) + "px";
-      loupe.style.backgroundImage = `url("${img.src}")`;
-      loupe.style.backgroundSize = `${rect.width * mag}px ${rect.height * mag}px`;
-      loupe.style.backgroundPosition = `${-(relX * rect.width * mag - loupe.offsetWidth / 2)}px ${-(relY * rect.height * mag - loupe.offsetHeight / 2)}px`;
+      const rect = img.getBoundingClientRect(); if (!rect.width || !rect.height) return;
+      const relX = (e.clientX - rect.left) / rect.width, relY = (e.clientY - rect.top) / rect.height, mag = 2.4;
+      loupe.style.display = "block"; loupe.style.left = (e.clientX + 24) + "px"; loupe.style.top = (e.clientY - 105) + "px";
+      loupe.style.backgroundImage = `url("${img.src}")`; loupe.style.backgroundSize = `${rect.width*mag}px ${rect.height*mag}px`;
+      loupe.style.backgroundPosition = `${-(relX*rect.width*mag-loupe.offsetWidth/2)}px ${-(relY*rect.height*mag-loupe.offsetHeight/2)}px`;
     }
-
-    function hideLoupe() {
-      const loupe = document.getElementById("loupe-box");
-      if (loupe) loupe.style.display = "none";
-    }
-
+    function hideLoupe() { const l = document.getElementById("loupe-box"); if (l) l.style.display = "none"; }
     function turnPage(delta) {
-      const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [];
-      const nextIndex = currentPageIndex + delta;
-      if (nextIndex >= 0 && nextIndex < pages.length) {
-        turnDirection = delta > 0 ? "next" : "prev";
-        currentPageIndex = nextIndex;
-        zoomMult = 1;
-        baseFitWidth = 0;
-        baseFitHeight = 0;
-        fitCapturedForPage = false;
-        hideLoupe();
-        renderCurrentPage();
-      }
+      const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [], next = currentPageIndex + delta;
+      if (next >= 0 && next < pages.length) { turnDirection = delta > 0 ? "next" : "prev"; currentPageIndex = next; zoomMult = 1; fitCapturedForPage = false; hideLoupe(); renderCurrentPage(); }
     }
-
     function applyClarity(val) {
-      const pct = Number(val) || 118;
-      const label = document.getElementById("clarity-label");
+      const pct = Number(val) || 118, label = document.getElementById("clarity-label"), img = document.getElementById("current-page-img");
       if (label) label.textContent = pct + "%";
-      const img = document.getElementById("current-page-img");
-      if (!img) return;
-      const brightness = Math.min(128, Math.max(92, 95 + (pct - 100) * 0.35));
-      img.style.filter = `contrast(${pct}%) brightness(${brightness}%)`;
+      if (img) img.style.filter = `contrast(${pct}%) brightness(${Math.min(128,Math.max(92,95+(pct-100)*0.35))}%)`;
     }
-
     function closeReader() {
-      hideLoupe();
-      loupeEnabled = false;
-      const audioEl = document.getElementById("m-audio");
-      audioEl.pause();
-      audioEl.removeAttribute("src");
-      document.getElementById("reader-view").classList.add("hidden");
-      document.getElementById("shelf-header").classList.remove("hidden");
-      switchMainView(currentMainView);
-      activeBook = null;
+      hideLoupe(); loupeEnabled = false;
+      const audioEl = document.getElementById("m-audio"); audioEl.pause(); audioEl.removeAttribute("src");
+      document.getElementById("reader-view").classList.add("hidden"); document.getElementById("shelf-header").classList.remove("hidden");
+      switchMainView(currentMainView); activeBook = null;
     }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (activeGame && e.key === "Escape") { closeStoryGame(); return; }
-      if (!activeBook) return;
-      if (e.key === "ArrowRight") turnPage(1);
-      if (e.key === "ArrowLeft") turnPage(-1);
-      if (e.key === "Escape") closeReader();
-    });
-
+    function escapeHtml(str) { return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+    document.addEventListener("keydown", (e) => { if (activeGame && e.key==="Escape") { closeStoryGame(); return; } if (!activeBook) return; if (e.key==="ArrowRight") turnPage(1); if (e.key==="ArrowLeft") turnPage(-1); if (e.key==="Escape") closeReader(); });
     const readerBody = document.getElementById("m-body");
-    readerBody.addEventListener("mousedown", (e) => {
-      const vp = document.getElementById("img-viewport");
-      if (!vp || zoomMult <= 1 || loupeEnabled) return;
-      isPanning = true;
-      didDrag = false;
-      panStartX = e.clientX;
-      panStartY = e.clientY;
-      scrollStartLeft = vp.scrollLeft;
-      scrollStartTop = vp.scrollTop;
-      const img = document.getElementById("current-page-img");
-      if (img) img.style.cursor = "grabbing";
-    });
-
-    document.addEventListener("mousemove", (e) => {
-      if (!isPanning) return;
-      const vp = document.getElementById("img-viewport");
-      if (!vp) return;
-      const dx = e.clientX - panStartX;
-      const dy = e.clientY - panStartY;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
-      vp.scrollLeft = scrollStartLeft - dx;
-      vp.scrollTop = scrollStartTop - dy;
-    });
-
-    document.addEventListener("mouseup", () => {
-      if (!isPanning) return;
-      isPanning = false;
-      const img = document.getElementById("current-page-img");
-      if (img && zoomMult > 1 && !loupeEnabled) img.style.cursor = "grab";
-    });
-
-    readerBody.addEventListener("touchstart", (e) => {
-      swipeStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    readerBody.addEventListener("touchend", (e) => {
-      if (zoomMult > 1) return;
-      const diff = swipeStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 45) turnPage(diff > 0 ? 1 : -1);
-    }, { passive: true });
-
-    updateCrownCounters();
-    applySeasonAmbient("auto");
-    loadBooksFromDrive();
+    readerBody.addEventListener("mousedown", (e) => { const vp = document.getElementById("img-viewport"); if (!vp || zoomMult<=1 || loupeEnabled) return; isPanning=true; didDrag=false; panStartX=e.clientX; panStartY=e.clientY; scrollStartLeft=vp.scrollLeft; scrollStartTop=vp.scrollTop; });
+    document.addEventListener("mousemove", (e) => { if (!isPanning) return; const vp = document.getElementById("img-viewport"); if (!vp) return; const dx=e.clientX-panStartX, dy=e.clientY-panStartY; if (Math.abs(dx)>4||Math.abs(dy)>4) didDrag=true; vp.scrollLeft=scrollStartLeft-dx; vp.scrollTop=scrollStartTop-dy; });
+    document.addEventListener("mouseup", () => { isPanning = false; });
+    readerBody.addEventListener("touchstart", (e) => { swipeStartX = e.changedTouches[0].screenX; }, {passive:true});
+    readerBody.addEventListener("touchend", (e) => { if (zoomMult>1) return; const diff = swipeStartX - e.changedTouches[0].screenX; if (Math.abs(diff)>45) turnPage(diff>0?1:-1); }, {passive:true});
+    updateCrownCounters(); applySeasonAmbient("auto"); loadBooksFromDrive();
   </script>
 </body>
 </html>
