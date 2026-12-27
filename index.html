@@ -20,7 +20,7 @@
     }
     body {
       font-family: 'Nunito', sans-serif;
-      background-color: #0b1628;
+      background-color: #f6efe4;
       color: var(--ink-espresso);
       overflow-x: hidden;
     }
@@ -29,11 +29,11 @@
       letter-spacing: 0.01em;
     }
     .glass-panel {
-      background: rgba(253, 250, 243, 0.9);
-      backdrop-filter: blur(14px);
+      background: rgba(253, 250, 243, 0.92);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--gold-trim);
       box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.22),
+        0 12px 28px rgba(74, 46, 22, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     #world-bg {
@@ -42,24 +42,24 @@
       z-index: -20;
       background-size: cover;
       background-position: center;
-      transform: scale(1.06);
+      transform: scale(1.05);
       opacity: 0;
-      transition: opacity 0.7s ease, background-image 0.7s ease;
+      transition: opacity 0.65s ease, background-image 0.65s ease;
       pointer-events: none;
     }
     #world-overlay {
       position: fixed;
       inset: 0;
       z-index: -10;
-      background: radial-gradient(circle at 50% 45%, rgba(23, 47, 82, 0.45), rgba(8, 15, 30, 0.88));
-      backdrop-filter: blur(10px);
-      transition: background 0.7s ease;
+      background: rgba(246, 239, 228, 0.90);
+      backdrop-filter: blur(8px);
+      transition: background 0.65s ease;
       pointer-events: none;
     }
 
-    /* Right Slide-Over Postcard Drawer */
+    /* Right Slide-Over Postcard Drawer (light cream surface for high contrast) */
     #story-drawer {
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
     #story-drawer.drawer-closed {
       transform: translateX(106%);
@@ -90,12 +90,12 @@
       border: 14px solid #b58352;
       border-radius: 26px;
       box-shadow:
-        inset 0 14px 32px rgba(42, 23, 8, 0.58),
-        0 22px 46px rgba(0, 0, 0, 0.35);
+        inset 0 14px 32px rgba(42, 23, 8, 0.55),
+        0 20px 42px rgba(74, 46, 22, 0.22);
     }
     .shelf-back-recess {
       background:
-        radial-gradient(circle at 50% 15%, rgba(255, 241, 214, 0.22), rgba(38, 19, 7, 0.5)),
+        radial-gradient(circle at 50% 15%, rgba(255, 241, 214, 0.22), rgba(38, 19, 7, 0.48)),
         repeating-linear-gradient(
           0deg,
           rgba(58, 34, 15, 0.14) 0px,
@@ -108,7 +108,7 @@
       height: 22px;
       background: linear-gradient(180deg, #e7c49c 0%, #c89765 48%, #956538 100%);
       box-shadow:
-        0 10px 18px rgba(34, 17, 5, 0.45),
+        0 10px 18px rgba(34, 17, 5, 0.42),
         inset 0 2px 1px rgba(255, 250, 240, 0.65);
       border-radius: 4px;
     }
@@ -118,7 +118,7 @@
       cursor: pointer;
     }
     .book-card:hover {
-      transform: translateY(-9px) scale(1.025);
+      transform: translateY(-8px) scale(1.02);
       z-index: 20;
     }
     .book-cover-box {
@@ -126,8 +126,8 @@
       border-radius: 6px 16px 16px 6px;
       box-shadow:
         -4px 0 0 #eadfce,
-        -7px 2px 10px rgba(30, 15, 4, 0.45),
-        0 14px 26px rgba(30, 15, 4, 0.40);
+        -7px 2px 10px rgba(30, 15, 4, 0.42),
+        0 14px 24px rgba(30, 15, 4, 0.35);
       position: relative;
       overflow: hidden;
       background-color: #ffffff;
@@ -164,7 +164,7 @@
       height: 220px;
       border-radius: 9999px;
       border: 4px solid #6e4726;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
       pointer-events: none;
       z-index: 90;
       background-repeat: no-repeat;
@@ -186,25 +186,24 @@
       gap: 5px;
       padding: 5px 11px;
       border-radius: 9999px;
-      background: rgba(253, 250, 243, 0.96);
-      border: 2px solid #f59e0b;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      background: rgba(253, 250, 243, 0.97);
+      border: 2px solid #d97706;
+      box-shadow: 0 8px 18px rgba(58, 42, 29, 0.28);
       font-family: 'Fredoka', sans-serif;
       font-size: 12px;
       font-weight: 600;
       color: #4a2e16;
       white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
       pointer-events: auto;
     }
     .globe-pin:hover {
-      transform: scale(1.13);
+      transform: scale(1.12);
       background: #fff4d8;
-      box-shadow: 0 12px 24px rgba(251, 191, 36, 0.45);
     }
 
-    /* ===== Story World Game Styles ===== */
+    /* Story World Game Styles */
     .puzzle-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -215,7 +214,7 @@
       background: linear-gradient(145deg, #5d3a1d, #3d2410);
       padding: 7px;
       border-radius: 20px;
-      box-shadow: 0 16px 34px rgba(42, 23, 8, 0.35);
+      box-shadow: 0 16px 34px rgba(42, 23, 8, 0.32);
     }
     .puzzle-tile {
       border-radius: 9px;
@@ -226,10 +225,7 @@
       transition: transform 0.16s ease, box-shadow 0.16s ease, outline 0.16s ease;
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
-    .puzzle-tile:hover {
-      transform: scale(0.97);
-      filter: brightness(1.06);
-    }
+    .puzzle-tile:hover { transform: scale(0.97); filter: brightness(1.06); }
     .puzzle-tile.selected {
       outline: 3px solid #f59e0b;
       outline-offset: -2px;
@@ -237,9 +233,7 @@
       z-index: 5;
       box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35);
     }
-    .puzzle-tile.correct {
-      border-color: rgba(52, 211, 153, 0.65);
-    }
+    .puzzle-tile.correct { border-color: rgba(52, 211, 153, 0.65); }
     .hidden-object-btn {
       position: absolute;
       background: transparent;
@@ -247,16 +241,12 @@
       padding: 0;
       cursor: pointer;
     }
-    .hidden-object-btn.found {
-      pointer-events: none;
-    }
+    .hidden-object-btn.found { pointer-events: none; }
     @keyframes crownBounce {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-10px) scale(1.08); }
     }
-    .crown-bounce {
-      animation: crownBounce 1.4s ease-in-out infinite;
-    }
+    .crown-bounce { animation: crownBounce 1.4s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
       #world-bg, #world-overlay, .book-card, .globe-pin, .crown-bounce, #story-drawer {
         transition: none !important;
@@ -283,7 +273,7 @@
       </button>
 
       <div class="pointer-events-auto glass-panel rounded-full p-1 flex items-center gap-1">
-        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#7c4d25] to-[#563316] text-white shadow-xs transition">
+        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition">
           🌍 Globe
         </button>
         <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition">
@@ -299,7 +289,7 @@
     </div>
   </header>
 
-  <!-- Full-Screen Immersive Globe View -->
+  <!-- Full-Screen Globe View (Light Fairytale Backdrop) -->
   <section id="globe-view" class="relative w-screen h-screen overflow-hidden">
     <div id="season-particles" class="pointer-events-none absolute inset-0 z-10 overflow-hidden"></div>
 
@@ -320,9 +310,9 @@
     <!-- Right Slide-Over Story Postcard Drawer -->
     <aside
       id="story-drawer"
-      class="drawer-closed fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#fbf6ee]/98 backdrop-blur-xl border-l border-[#dfc9ac] shadow-2xl flex flex-col overflow-y-auto"
+      class="drawer-closed fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#fbf6ee] border-l border-[#dfc9ac] shadow-2xl flex flex-col overflow-y-auto text-[#3b2618]"
     >
-      <div class="p-5 border-b border-[#ead9c3] flex items-center justify-between sticky top-0 bg-[#fbf6ee]/95 z-10">
+      <div class="p-5 border-b border-[#ead9c3] flex items-center justify-between sticky top-0 bg-[#fbf6ee] z-10">
         <div id="drawer-place" class="stamp-badge px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50">
           📍 Destination
         </div>
@@ -332,7 +322,7 @@
       </div>
 
       <div class="p-5 space-y-5 flex-1">
-        <div class="rounded-2xl overflow-hidden border-2 border-[#e2cfb5] shadow-lg bg-white aspect-[4/3]">
+        <div class="rounded-2xl overflow-hidden border-2 border-[#e2cfb5] shadow-md bg-white aspect-square">
           <img id="drawer-cover" src="" alt="" class="w-full h-full object-cover" />
         </div>
 
@@ -340,13 +330,13 @@
           <h2 id="drawer-title" class="text-2xl font-bold text-[#4a2e16] leading-snug"></h2>
           <p id="drawer-meta" class="text-xs font-bold text-[#7c5836] mt-1"></p>
           <p class="text-sm text-[#5c3c20] mt-3 leading-relaxed">
-            Tap below to open Olivia's illustrated first page in the reader or jump into the matching adventure game.
+            Tap below to open Olivia's illustrated book with audiobook support or jump into the matching adventure game.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <button id="drawer-open-btn" type="button" class="px-4 py-3 rounded-2xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-sm font-extrabold transition shadow-md">
-            📖 Open First Page →
+            📖 Open Book →
           </button>
           <button id="drawer-game-btn" type="button" class="px-4 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-extrabold transition shadow-md">
             🎮 Play Adventure
@@ -360,7 +350,7 @@
   <main id="shelf-view" class="hidden fixed inset-0 overflow-y-auto pt-20 pb-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-6">
       <section class="glass-panel rounded-3xl p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <div class="md:col-span-5 rounded-2xl overflow-hidden border-2 border-pink-300/80 bg-white shadow-md">
+        <div class="md:col-span-5 rounded-2xl overflow-hidden border-2 border-pink-300/80 bg-white shadow-sm">
           <img
             src="./snow_monster_pages_page-25.jpg"
             alt="Author Olivia Chen hand-drawn introduction"
@@ -418,7 +408,6 @@
           </div>
         </div>
       </div>
-
       <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </main>
@@ -436,14 +425,12 @@
           <p id="g-step-label" class="text-xs text-[#7c5836] font-semibold truncate"></p>
         </div>
       </div>
-
       <div class="flex items-center gap-2">
         <span id="g-stage-pill-1" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#6e4726] text-white">1. 4×4 Puzzle</span>
         <span id="g-stage-pill-2" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#efe2d0] text-[#7c5836]">2. Find 3 Items</span>
         <span id="g-stage-pill-3" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#efe2d0] text-[#7c5836]">3. Crown</span>
       </div>
     </div>
-
     <div id="g-body" class="flex-1 overflow-auto p-4 sm:p-6 flex flex-col items-center justify-start bg-[#efe5d5]/70"></div>
   </section>
 
@@ -460,7 +447,6 @@
           <p id="m-meta" class="text-xs text-[#7c5836] font-semibold truncate"></p>
         </div>
       </div>
-
       <div class="flex flex-wrap items-center gap-2">
         <button id="reader-play-game-btn" onclick="launchGameFromReader()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition shadow-xs">
           🎮 Play Story Game
@@ -472,14 +458,11 @@
         </label>
       </div>
     </div>
-
     <div id="m-audio-wrap" class="hidden px-4 sm:px-6 py-2 bg-[#fbf6ee] border-b border-[#e6d5be] flex items-center gap-3 shrink-0">
       <span class="text-xs font-extrabold text-emerald-800 shrink-0">🎧 Audiobook:</span>
       <audio id="m-audio" controls class="h-8 flex-1 min-w-[180px]"></audio>
     </div>
-
     <div id="m-body" class="flex-1 overflow-auto p-1.5 sm:p-3 flex items-start justify-center select-none bg-[#efe5d5]/70"></div>
-
     <div id="m-footer" class="px-3 sm:px-6 py-2.5 bg-white border-t border-[#e6d5be] flex items-center justify-between gap-3 shrink-0">
       <button id="prev-page-btn" onclick="turnPage(-1)" class="px-4 py-2 rounded-xl bg-[#f4eadc] hover:bg-[#e7d6be] disabled:opacity-40 disabled:cursor-not-allowed text-[#4a2e16] text-xs sm:text-sm font-extrabold transition">
         ← Prev Page
@@ -513,19 +496,13 @@
 
     /* ===== Embedded VampireCoinGame + Web Audio Sfx ===== */
     const VampireCoinGame = (() => {
-      const TARGET_SCORE = 50;
-
+      const TARGET_SCORE = 20;
       const CHARACTERS = [
         { id: "olivia", label: "Olivia", fallbackIcon: "👧", spriteUrl: "./games/sprites/olivia.png" },
         { id: "ivy", label: "Ivy", fallbackIcon: "👧", spriteUrl: "./games/sprites/ivy.png" },
         { id: "mr-kitty", label: "Mr. Kitty Cat", fallbackIcon: "🐱", spriteUrl: "./games/sprites/mr-kitty.png" }
       ];
-
-      const VAMPIRE_SPRITE = {
-        url: "./games/sprites/vampire-queen.png",
-        fallbackIcon: "🧛‍♀️"
-      };
-
+      const VAMPIRE_SPRITE = { url: "./games/sprites/vampire-queen.png", fallbackIcon: "🧛‍♀️" };
       const COINS = [
         { kind: "gold", points: 5, radius: 20, speed: 2.3, outer: "#f59e0b", inner: "#fde047", rim: "#fef9c3", text: "#78350f", label: "5" },
         { kind: "silver", points: 3, radius: 18, speed: 2.6, outer: "#94a3b8", inner: "#f1f5f9", rim: "#ffffff", text: "#334155", label: "3" },
@@ -533,8 +510,7 @@
       ];
 
       const Sfx = (() => {
-        let ctx = null;
-        let muted = false;
+        let ctx = null, muted = false;
         function ensureCtx() {
           if (muted) return null;
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -543,120 +519,60 @@
           if (ctx.state === "suspended") ctx.resume().catch(() => {});
           return ctx;
         }
-        function playCoin(kind = "copper") {
-          const c = ensureCtx();
-          if (!c) return;
-          const now = c.currentTime;
-          const baseFreq = kind === "gold" ? 987.77 : kind === "silver" ? 783.99 : 659.25;
-          const overtone = kind === "gold" ? 1318.51 : 1046.5;
-          [baseFreq, overtone].forEach((freq, idx) => {
-            const osc = c.createOscillator();
-            const gain = c.createGain();
-            osc.type = idx === 0 ? "triangle" : "sine";
-            const t0 = now + idx * 0.055;
-            osc.frequency.setValueAtTime(freq, t0);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.12, t0 + 0.09);
-            gain.gain.setValueAtTime(0.001, t0);
-            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.09, t0 + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.22);
-            osc.connect(gain);
-            gain.connect(c.destination);
-            osc.start(t0);
-            osc.stop(t0 + 0.24);
-          });
-        }
-        function playHitVampire() {
-          const c = ensureCtx();
-          if (!c) return;
-          const now = c.currentTime;
-          const osc = c.createOscillator();
-          const gain = c.createGain();
-          const filter = c.createBiquadFilter();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(210, now);
-          osc.frequency.exponentialRampToValueAtTime(68, now + 0.28);
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(620, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(c.destination);
-          osc.start(now);
-          osc.stop(now + 0.34);
-        }
         return {
-          playCoin,
-          playHitVampire,
-          toggleMute() { muted = !muted; return muted; },
-          isMuted() { return muted; }
+          playCoin(kind = "copper") {
+            const c = ensureCtx(); if (!c) return;
+            const now = c.currentTime;
+            const base = kind === "gold" ? 987.77 : kind === "silver" ? 783.99 : 659.25;
+            [base, base * 1.33].forEach((freq, idx) => {
+              const osc = c.createOscillator(), gain = c.createGain();
+              osc.type = idx === 0 ? "triangle" : "sine";
+              const t0 = now + idx * 0.055;
+              osc.frequency.setValueAtTime(freq, t0);
+              osc.frequency.exponentialRampToValueAtTime(freq * 1.12, t0 + 0.09);
+              gain.gain.setValueAtTime(0.001, t0);
+              gain.gain.linearRampToValueAtTime(0.12, t0 + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.22);
+              osc.connect(gain); gain.connect(c.destination);
+              osc.start(t0); osc.stop(t0 + 0.24);
+            });
+          },
+          playHitVampire() {
+            const c = ensureCtx(); if (!c) return;
+            const now = c.currentTime;
+            const osc = c.createOscillator(), gain = c.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(68, now + 0.28);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.connect(gain); gain.connect(c.destination);
+            osc.start(now); osc.stop(now + 0.34);
+          },
+          toggleMute() { muted = !muted; return muted; }
         };
       })();
 
-      let state = null;
-      let rafId = null;
-      let keys = { left: false, right: false };
-      let onCrownEarned = null;
-      let sprites = {};
-      let spritesLoaded = false;
-      let bgImg = null;
+      let state = null, rafId = null, keys = { left: false, right: false }, onCrownEarned = null, sprites = {}, spritesLoaded = false, bgImg = null;
 
       function preloadSprites() {
         if (spritesLoaded) return;
         spritesLoaded = true;
-        CHARACTERS.forEach(c => {
-          const img = new Image();
-          img.src = c.spriteUrl;
-          sprites[c.id] = img;
-        });
-        const queenImg = new Image();
-        queenImg.src = VAMPIRE_SPRITE.url;
-        sprites.vampire = queenImg;
-        bgImg = new Image();
-        bgImg.src = "./games/yellowstone-coin-bg.jpg";
+        CHARACTERS.forEach(c => { const img = new Image(); img.src = c.spriteUrl; sprites[c.id] = img; });
+        const q = new Image(); q.src = VAMPIRE_SPRITE.url; sprites.vampire = q;
+        bgImg = new Image(); bgImg.src = "./games/yellowstone-coin-bg.jpg";
       }
 
       function drawCoin(ctx, ent, frame) {
         const wobble = 0.82 + 0.18 * Math.abs(Math.cos(frame * 0.08 + ent.x * 0.03));
-        ctx.save();
-        ctx.translate(ent.x, ent.y);
-        ctx.scale(wobble, 1);
-
-        ctx.beginPath();
-        ctx.arc(0, 0, ent.radius + 5, 0, Math.PI * 2);
-        ctx.fillStyle = ent.kind === "gold"
-          ? "rgba(250, 204, 21, 0.24)"
-          : ent.kind === "silver"
-            ? "rgba(226, 232, 240, 0.18)"
-            : "rgba(251, 146, 60, 0.18)";
-        ctx.fill();
-
+        ctx.save(); ctx.translate(ent.x, ent.y); ctx.scale(wobble, 1);
         const grad = ctx.createRadialGradient(-ent.radius * 0.3, -ent.radius * 0.3, 2, 0, 0, ent.radius);
-        grad.addColorStop(0, ent.rim);
-        grad.addColorStop(0.45, ent.inner);
-        grad.addColorStop(1, ent.outer);
-
-        ctx.beginPath();
-        ctx.arc(0, 0, ent.radius, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "#3b2618";
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 0, ent.radius * 0.72, 0, Math.PI * 2);
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = ent.text;
-        ctx.globalAlpha = 0.55;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-
+        grad.addColorStop(0, ent.rim); grad.addColorStop(0.45, ent.inner); grad.addColorStop(1, ent.outer);
+        ctx.beginPath(); ctx.arc(0, 0, ent.radius, 0, Math.PI * 2);
+        ctx.fillStyle = grad; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#3b2618"; ctx.stroke();
         ctx.fillStyle = ent.text;
         ctx.font = `800 ${Math.round(ent.radius * 0.85)}px Fredoka, Nunito, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(ent.label, 0, 1);
         ctx.restore();
       }
@@ -664,14 +580,11 @@
       function mount(container, options = {}) {
         preloadSprites();
         onCrownEarned = options.onCrownEarned || null;
-
         container.innerHTML = `
           <div class="w-full max-w-4xl mx-auto flex flex-col gap-3">
             <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-4">
-                <div class="text-sm font-extrabold text-[#4a2e16]">
-                  Points: <span id="vc-score" class="text-amber-600 text-lg">0</span> / ${TARGET_SCORE}
-                </div>
+                <div class="text-sm font-extrabold text-[#4a2e16]">Points: <span id="vc-score" class="text-amber-600 text-lg">0</span> / ${TARGET_SCORE}</div>
                 <div id="vc-lives" class="text-sm font-extrabold text-rose-600">❤️❤️❤️</div>
               </div>
               <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#6d4c30]">
@@ -681,64 +594,44 @@
                 <button id="vc-mute-btn" type="button" class="px-2.5 py-1 rounded-full bg-white border border-[#dfc9ac] text-[#4a2e16] font-extrabold">🔊 SFX</button>
               </div>
             </div>
-
             <div id="vc-picker" class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-extrabold uppercase tracking-wide text-[#7c5836]">Choose your character:</span>
                 ${CHARACTERS.map((c, i) => `
-                  <button type="button" data-char="${c.id}"
-                    class="vc-char-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-                      i === 0 ? "bg-[#4a2e16] text-white border-[#4a2e16]" : "bg-white text-[#4a2e16] border-[#dfc9ac]"
-                    }">
-                    <img src="${c.spriteUrl}" alt="${c.label}" class="w-6 h-6 object-contain rounded-sm"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                  <button type="button" data-char="${c.id}" class="vc-char-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${i === 0 ? "bg-[#4a2e16] text-white border-[#4a2e16]" : "bg-white text-[#4a2e16] border-[#dfc9ac]"}">
+                    <img src="${c.spriteUrl}" alt="${c.label}" class="w-6 h-6 object-contain rounded-sm" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
                     <span style="display:none;">${c.fallbackIcon}</span>
                     <span>${c.label}</span>
-                  </button>
-                `).join("")}
+                  </button>`).join("")}
               </div>
-              <button id="vc-start-btn" type="button"
-                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs">
-                Start Catching →
-              </button>
+              <button id="vc-start-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs">Start Catching →</button>
             </div>
-
             <div class="relative rounded-3xl overflow-hidden border-4 border-[#8c6440] shadow-2xl bg-[#120b1d]">
               <canvas id="vc-canvas" width="900" height="520" class="w-full h-auto block touch-none"></canvas>
               <div id="vc-overlay" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs flex flex-col items-center justify-center text-white p-6 text-center gap-3">
                 <div id="vc-end-icon" class="text-6xl">👑</div>
                 <h3 id="vc-end-title" class="brand-font text-3xl font-bold"></h3>
                 <p id="vc-end-sub" class="text-sm font-semibold text-white/90"></p>
-                <button id="vc-retry-btn" type="button"
-                  class="mt-1 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-sm font-extrabold">
-                  Play Again
-                </button>
+                <button id="vc-retry-btn" type="button" class="mt-1 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-sm font-extrabold">Play Again</button>
               </div>
             </div>
-
             <div class="flex sm:hidden justify-center gap-4">
               <button id="vc-left" type="button" class="flex-1 py-3 rounded-2xl bg-white border border-[#dfc9ac] font-extrabold text-[#4a2e16]">← Left</button>
               <button id="vc-right" type="button" class="flex-1 py-3 rounded-2xl bg-white border border-[#dfc9ac] font-extrabold text-[#4a2e16]">Right →</button>
             </div>
-          </div>
-        `;
+          </div>`;
 
         const canvas = container.querySelector("#vc-canvas");
         let selectedChar = CHARACTERS[0];
-
-        container.querySelector("#vc-mute-btn").addEventListener("click", (e) => {
-          const isMuted = Sfx.toggleMute();
-          e.currentTarget.textContent = isMuted ? "🔇 Muted" : "🔊 SFX";
+        container.querySelector("#vc-mute-btn").addEventListener("click", e => {
+          e.currentTarget.textContent = Sfx.toggleMute() ? "🔇 Muted" : "🔊 SFX";
         });
-
         container.querySelectorAll(".vc-char-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             selectedChar = CHARACTERS.find(c => c.id === btn.dataset.char) || CHARACTERS[0];
             container.querySelectorAll(".vc-char-btn").forEach(b => {
               const active = b === btn;
-              b.className = `vc-char-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-                active ? "bg-[#4a2e16] text-white border-[#4a2e16]" : "bg-white text-[#4a2e16] border-[#dfc9ac]"
-              }`;
+              b.className = `vc-char-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${active ? "bg-[#4a2e16] text-white border-[#4a2e16]" : "bg-white text-[#4a2e16] border-[#dfc9ac]"}`;
             });
           });
         });
@@ -747,63 +640,34 @@
           cancelAnimationFrame(rafId);
           container.querySelector("#vc-overlay").classList.add("hidden");
           Sfx.playCoin("copper");
-          state = {
-            character: selectedChar,
-            playerX: canvas.width / 2,
-            playerY: canvas.height - 68,
-            playerRadius: 34,
-            facing: "right",
-            score: 0,
-            lives: 3,
-            entities: [],
-            frame: 0,
-            ended: false
-          };
+          state = { character: selectedChar, playerX: canvas.width / 2, playerY: canvas.height - 68, playerRadius: 34, facing: "right", score: 0, lives: 3, entities: [], frame: 0, ended: false };
           updateHud(container);
           loop(container, canvas);
         };
-
         container.querySelector("#vc-start-btn").addEventListener("click", startRound);
         container.querySelector("#vc-retry-btn").addEventListener("click", startRound);
 
-        const onKeyDown = e => {
-          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
-          if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
-        };
-        const onKeyUp = e => {
-          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
-          if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
-        };
-        window.addEventListener("keydown", onKeyDown);
-        window.addEventListener("keyup", onKeyUp);
+        const onKeyDown = e => { if (e.key === "ArrowLeft" || e.key === "a") keys.left = true; if (e.key === "ArrowRight" || e.key === "d") keys.right = true; };
+        const onKeyUp = e => { if (e.key === "ArrowLeft" || e.key === "a") keys.left = false; if (e.key === "ArrowRight" || e.key === "d") keys.right = false; };
+        window.addEventListener("keydown", onKeyDown); window.addEventListener("keyup", onKeyUp);
 
         const moveByPointer = e => {
           if (!state || state.ended) return;
           const rect = canvas.getBoundingClientRect();
           const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
-          if (relX < state.playerX - 2) state.facing = "left";
-          else if (relX > state.playerX + 2) state.facing = "right";
+          if (relX < state.playerX - 2) state.facing = "left"; else if (relX > state.playerX + 2) state.facing = "right";
           state.playerX = Math.max(46, Math.min(canvas.width - 46, relX));
         };
-        canvas.addEventListener("pointermove", e => {
-          if (e.buttons || e.pointerType === "touch") moveByPointer(e);
-        });
+        canvas.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") moveByPointer(e); });
         canvas.addEventListener("pointerdown", moveByPointer);
 
-        const leftBtn = container.querySelector("#vc-left");
-        const rightBtn = container.querySelector("#vc-right");
+        const leftBtn = container.querySelector("#vc-left"), rightBtn = container.querySelector("#vc-right");
         leftBtn?.addEventListener("pointerdown", () => (keys.left = true));
         leftBtn?.addEventListener("pointerup", () => (keys.left = false));
-        leftBtn?.addEventListener("pointerleave", () => (keys.left = false));
         rightBtn?.addEventListener("pointerdown", () => (keys.right = true));
         rightBtn?.addEventListener("pointerup", () => (keys.right = false));
-        rightBtn?.addEventListener("pointerleave", () => (keys.right = false));
 
-        return () => {
-          cancelAnimationFrame(rafId);
-          window.removeEventListener("keydown", onKeyDown);
-          window.removeEventListener("keyup", onKeyUp);
-        };
+        return () => { cancelAnimationFrame(rafId); window.removeEventListener("keydown", onKeyDown); window.removeEventListener("keyup", onKeyUp); };
       }
 
       function updateHud(container) {
@@ -812,13 +676,10 @@
       }
 
       function spawnEntity(canvas) {
-        const roll = Math.random();
-        const x = 55 + Math.random() * (canvas.width - 110);
-        if (roll < 0.28) {
-          state.entities.push({ type: "vampire", x, y: -44, radius: 26, speed: 2.7 + Math.random() * 1.4 });
-        } else {
-          const coinRoll = Math.random();
-          const spec = coinRoll < 0.25 ? COINS[0] : coinRoll < 0.6 ? COINS[1] : COINS[2];
+        const roll = Math.random(), x = 55 + Math.random() * (canvas.width - 110);
+        if (roll < 0.28) state.entities.push({ type: "vampire", x, y: -44, radius: 26, speed: 2.7 + Math.random() * 1.4 });
+        else {
+          const coinRoll = Math.random(), spec = coinRoll < 0.25 ? COINS[0] : coinRoll < 0.6 ? COINS[1] : COINS[2];
           state.entities.push({ type: "coin", ...spec, x, y: -28, speed: spec.speed + Math.random() * 0.8 });
         }
       }
@@ -831,90 +692,54 @@
           if (keys.left) { state.playerX -= 7.5; state.facing = "left"; }
           if (keys.right) { state.playerX += 7.5; state.facing = "right"; }
           state.playerX = Math.max(46, Math.min(canvas.width - 46, state.playerX));
-
           if (state.frame % 34 === 0) spawnEntity(canvas);
 
-          if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-            ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-          } else {
+          if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+          else {
             const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            grad.addColorStop(0, "#150d24");
-            grad.addColorStop(0.65, "#2a1b3d");
-            grad.addColorStop(1, "#0d2b26");
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, "#150d24"); grad.addColorStop(0.65, "#2a1b3d"); grad.addColorStop(1, "#0d2b26");
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
           }
 
           for (let i = state.entities.length - 1; i >= 0; i--) {
-            const ent = state.entities[i];
-            ent.y += ent.speed;
-            const dist = Math.hypot(ent.x - state.playerX, ent.y - state.playerY);
-            if (dist < ent.radius + state.playerRadius) {
+            const ent = state.entities[i]; ent.y += ent.speed;
+            if (Math.hypot(ent.x - state.playerX, ent.y - state.playerY) < ent.radius + state.playerRadius) {
               if (ent.type === "coin") {
-                Sfx.playCoin(ent.kind);
-                state.score += ent.points;
-                updateHud(container);
-                state.entities.splice(i, 1);
+                Sfx.playCoin(ent.kind); state.score += ent.points; updateHud(container); state.entities.splice(i, 1);
                 if (state.score >= TARGET_SCORE) { finish(container, true); return; }
                 continue;
               } else {
-                Sfx.playHitVampire();
-                state.lives -= 1;
-                updateHud(container);
-                state.entities.splice(i, 1);
+                Sfx.playHitVampire(); state.lives -= 1; updateHud(container); state.entities.splice(i, 1);
                 if (state.lives <= 0) { finish(container, false); return; }
                 continue;
               }
             }
             if (ent.y > canvas.height + 56) { state.entities.splice(i, 1); continue; }
-            if (ent.type === "coin") {
-              drawCoin(ctx, ent, state.frame);
-            } else {
-              const queenImg = sprites.vampire;
-              if (queenImg && queenImg.complete && queenImg.naturalWidth > 0) {
-                ctx.drawImage(queenImg, ent.x - 36, ent.y - 36, 72, 72);
-              } else {
-                ctx.font = "42px serif";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-                ctx.fillText(VAMPIRE_SPRITE.fallbackIcon, ent.x, ent.y);
-              }
+            if (ent.type === "coin") drawCoin(ctx, ent, state.frame);
+            else {
+              const q = sprites.vampire;
+              if (q && q.complete && q.naturalWidth > 0) ctx.drawImage(q, ent.x - 36, ent.y - 36, 72, 72);
+              else { ctx.font = "42px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(VAMPIRE_SPRITE.fallbackIcon, ent.x, ent.y); }
             }
           }
 
-          ctx.beginPath();
-          ctx.arc(state.playerX, state.playerY, state.playerRadius + 10, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(253, 230, 138, 0.20)";
-          ctx.fill();
-
-          const playerImg = sprites[state.character.id];
-          if (playerImg && playerImg.complete && playerImg.naturalWidth > 0) {
-            ctx.save();
-            ctx.translate(state.playerX, state.playerY);
+          const p = sprites[state.character.id];
+          if (p && p.complete && p.naturalWidth > 0) {
+            ctx.save(); ctx.translate(state.playerX, state.playerY);
             if (state.facing === "left") ctx.scale(-1, 1);
-            ctx.drawImage(playerImg, -48, -48, 96, 96);
-            ctx.restore();
-          } else {
-            ctx.font = "52px serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(state.character.fallbackIcon, state.playerX, state.playerY);
-          }
+            ctx.drawImage(p, -48, -48, 96, 96); ctx.restore();
+          } else { ctx.font = "52px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(state.character.fallbackIcon, state.playerX, state.playerY); }
           rafId = requestAnimationFrame(step);
         };
         rafId = requestAnimationFrame(step);
       }
 
       function finish(container, won) {
-        state.ended = true;
-        cancelAnimationFrame(rafId);
-        const overlay = container.querySelector("#vc-overlay");
-        overlay.classList.remove("hidden");
+        state.ended = true; cancelAnimationFrame(rafId);
+        const overlay = container.querySelector("#vc-overlay"); overlay.classList.remove("hidden");
         container.querySelector("#vc-end-icon").textContent = won ? "👑" : "🦇";
         container.querySelector("#vc-end-title").textContent = won ? "Crown Earned!" : "Caught by a Vampire Queen!";
-        container.querySelector("#vc-end-sub").textContent = won
-          ? `${state.character.label} collected ${state.score} points!`
-          : `${state.character.label} reached ${state.score} / ${TARGET_SCORE} points.`;
+        container.querySelector("#vc-end-sub").textContent = won ? `${state.character.label} collected ${state.score} points!` : `${state.character.label} reached ${state.score} / ${TARGET_SCORE} points.`;
         if (won && typeof onCrownEarned === "function") onCrownEarned();
       }
 
@@ -923,12 +748,7 @@
 
     const GAME_CONFIGS = [
       {
-        id: "mariana",
-        title: "Mariana Trench",
-        subtitle: "Deep Ocean Explorer",
-        icon: "🫧",
-        match: /mariana|trench|ocean|sea/i,
-        accent: "from-cyan-700 to-indigo-950",
+        id: "mariana", title: "Mariana Trench", subtitle: "Deep Ocean Explorer", icon: "🫧", match: /mariana|trench|ocean|sea/i,
         bgUrl: "./games/mariana-bg.jpg",
         puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#05233b"/><text x="200" y="205" font-family="Fredoka,sans-serif" font-size="24" fill="#fef08a" text-anchor="middle">Mariana Trench Clues</text></svg>`),
         items: [
@@ -938,12 +758,7 @@
         ]
       },
       {
-        id: "sahara",
-        title: "Sahara Desert",
-        subtitle: "The Secret King Skull",
-        icon: "🗝️",
-        match: /skull|king|sahara|desert|ruin/i,
-        accent: "from-amber-600 to-orange-900",
+        id: "sahara", title: "Sahara Desert", subtitle: "The Secret King Skull", icon: "🗝️", match: /skull|king|sahara|desert|ruin/i,
         bgUrl: "./games/sahara-bg.jpg",
         puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#78350f"/><text x="200" y="205" font-family="Fredoka,sans-serif" font-size="24" fill="#fde68a" text-anchor="middle">Sahara Desert Clues</text></svg>`),
         items: [
@@ -953,150 +768,66 @@
         ]
       },
       {
-        id: "wellesley",
-        title: "Wellesley Magic Book",
-        subtitle: "Sunday Enchanted Library",
-        icon: "✨",
-        match: /magic|book|sunday|wellesley/i,
-        accent: "from-violet-600 to-fuchsia-900",
-        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#2e1065"/><circle cx="600" cy="260" r="240" fill="#7c3aed" opacity="0.28"/></svg>`),
-        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#3b0764"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#f3e8ff" text-anchor="middle">Magic Clues</text></svg>`),
-        items: [
-          { id: "wand", name: "Star Wand", x: 26, y: 36 },
-          { id: "scroll", name: "Spell Scroll", x: 66, y: 58 },
-          { id: "owl", name: "Tiny Owl", x: 81, y: 26 }
-        ]
+        id: "wellesley", title: "Wellesley Magic Book", subtitle: "Sunday Enchanted Library", icon: "✨", match: /magic|book|sunday|wellesley/i,
+        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#2e1065"/></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#3b0764"/></svg>`),
+        items: [{ id: "wand", name: "Star Wand", x: 26, y: 36 }, { id: "scroll", name: "Spell Scroll", x: 66, y: 58 }, { id: "owl", name: "Tiny Owl", x: 81, y: 26 }]
       },
       {
-        id: "yellowstone",
-        title: "Yellowstone",
-        subtitle: "Vampire Queen Coin Catch",
-        icon: "🌋",
-        match: /vampire|forest|spooky|queen|yellowstone/i,
-        accent: "from-emerald-800 to-slate-950",
+        id: "yellowstone", title: "Yellowstone", subtitle: "Vampire Queen Coin Catch", icon: "🌋", match: /vampire|forest|spooky|queen|yellowstone/i,
         bgUrl: "./games/yellowstone-coin-bg.jpg",
-        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#dcfce7" text-anchor="middle">Yellowstone Coin Catch</text></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f172a"/></svg>`),
         items: []
       },
       {
-        id: "canada",
-        title: "Canada Snow",
-        subtitle: "Northern Winter Adventure",
-        icon: "❄️",
-        match: /snow|christmas|canada|north|ice/i,
-        accent: "from-sky-500 to-blue-900",
-        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#1e3a8a"/><path d="M0 510 Q320 460 660 520 T1200 490 V700 H0 Z" fill="#f8fafc"/></svg>`),
-        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#1e3a8a"/><text x="200" y="210" font-family="Fredoka,sans-serif" font-size="26" fill="#eff6ff" text-anchor="middle">Winter Relics</text></svg>`),
-        items: [
-          { id: "snowman", name: "Snowman", x: 24, y: 72 },
-          { id: "scarf", name: "Warm Scarf", x: 60, y: 46 },
-          { id: "reindeer", name: "Reindeer", x: 82, y: 68 }
-        ]
+        id: "canada", title: "Canada Snow", subtitle: "Northern Winter Adventure", icon: "❄️", match: /snow|christmas|canada|north|ice/i,
+        bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#1e3a8a"/></svg>`),
+        puzzleUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#1e3a8a"/></svg>`),
+        items: [{ id: "snowman", name: "Snowman", x: 24, y: 72 }, { id: "scarf", name: "Warm Scarf", x: 60, y: 46 }, { id: "reindeer", name: "Reindeer", x: 82, y: 68 }]
       }
     ];
 
     const SEASON_THEMES = {
-      spring: { overlay: "radial-gradient(circle at 50% 45%, rgba(28, 70, 58, 0.42), rgba(7, 18, 28, 0.88))", glyphs: ["🌸", "🍃", "🌱"] },
-      summer: { overlay: "radial-gradient(circle at 50% 45%, rgba(30, 68, 108, 0.36), rgba(7, 16, 32, 0.86))", glyphs: ["☀️", "✨", "🫧"] },
-      autumn: { overlay: "radial-gradient(circle at 50% 45%, rgba(84, 48, 22, 0.46), rgba(14, 10, 18, 0.90))", glyphs: ["🍂", "🍁", "🌾"] },
-      winter: { overlay: "radial-gradient(circle at 50% 45%, rgba(24, 48, 84, 0.55), rgba(6, 12, 24, 0.92))", glyphs: ["❄️", "❅", "✧"] }
+      spring: { overlay: "rgba(236, 247, 240, 0.56)", glyphs: ["🌸", "🍃", "🌱"] },
+      summer: { overlay: "rgba(255, 248, 226, 0.44)", glyphs: ["☀️", "✨", "🫧"] },
+      autumn: { overlay: "rgba(249, 233, 214, 0.60)", glyphs: ["🍂", "🍁", "🌾"] },
+      winter: { overlay: "rgba(220, 232, 246, 0.70)", glyphs: ["❄️", "❅", "✧"] }
     };
 
     const CROWN_STORAGE_KEY = "olivia_story_world_crowns_v1";
+    let allBooks = [], currentLang = "ALL", currentSeries = "ALL", currentMainView = "globe", currentSeasonMode = "auto", seasonTimer = null, globeInstance = null;
+    let activeBook = null, currentPageIndex = 0, turnDirection = "next", zoomMult = 1, baseFitWidth = 0, baseFitHeight = 0, fitCapturedForPage = false, loupeEnabled = false;
+    let activeGame = null, activeGameCleanup = null, gameStage = "puzzle", puzzleOrder = [], selectedTilePos = null, peekPuzzle = false, foundItemIds = new Set(), searchFeedback = "";
+    let swipeStartX = 0, isPanning = false, panStartX = 0, panStartY = 0, scrollStartLeft = 0, scrollStartTop = 0, didDrag = false;
 
-    let allBooks = [];
-    let currentLang = "ALL";
-    let currentSeries = "ALL";
-    let currentMainView = "globe";
-    let currentSeasonMode = "auto";
-    let seasonTimer = null;
-    let globeInstance = null;
-
-    let activeBook = null;
-    let currentPageIndex = 0;
-    let turnDirection = "next";
-    let zoomMult = 1;
-    let baseFitWidth = 0;
-    let baseFitHeight = 0;
-    let fitCapturedForPage = false;
-    let loupeEnabled = false;
-
-    let activeGame = null;
-    let activeGameCleanup = null;
-    let gameStage = "puzzle";
-    let puzzleOrder = [];
-    let selectedTilePos = null;
-    let peekPuzzle = false;
-    let foundItemIds = new Set();
-    let searchFeedback = "";
-
-    let swipeStartX = 0;
-    let isPanning = false;
-    let panStartX = 0;
-    let panStartY = 0;
-    let scrollStartLeft = 0;
-    let scrollStartTop = 0;
-    let didDrag = false;
-
-    function cleanupActiveGame() {
-      if (typeof activeGameCleanup === "function") { activeGameCleanup(); activeGameCleanup = null; }
-    }
-    function getEarnedCrowns() {
-      try { return new Set(JSON.parse(localStorage.getItem(CROWN_STORAGE_KEY) || "[]")); } catch (e) { return new Set(); }
-    }
-    function saveEarnedCrown(gameId) {
-      const crowns = getEarnedCrowns(); crowns.add(gameId);
-      localStorage.setItem(CROWN_STORAGE_KEY, JSON.stringify(Array.from(crowns)));
-      updateCrownCounters();
-    }
+    function cleanupActiveGame() { if (typeof activeGameCleanup === "function") { activeGameCleanup(); activeGameCleanup = null; } }
+    function getEarnedCrowns() { try { return new Set(JSON.parse(localStorage.getItem(CROWN_STORAGE_KEY) || "[]")); } catch (e) { return new Set(); } }
+    function saveEarnedCrown(id) { const c = getEarnedCrowns(); c.add(id); localStorage.setItem(CROWN_STORAGE_KEY, JSON.stringify(Array.from(c))); updateCrownCounters(); }
     function updateCrownCounters() {
-      const count = getEarnedCrowns().size;
-      const headerBadge = document.getElementById("header-crown-count");
-      const hubSummary = document.getElementById("hub-crown-summary");
-      if (headerBadge) headerBadge.textContent = count;
-      if (hubSummary) hubSummary.textContent = `${count} / ${GAME_CONFIGS.length}`;
+      const n = getEarnedCrowns().size;
+      document.getElementById("header-crown-count").textContent = n;
+      document.getElementById("hub-crown-summary").textContent = `${n} / ${GAME_CONFIGS.length}`;
     }
-    function resolveGameForBook(book) {
-      const title = (book && book.title) || "";
-      return GAME_CONFIGS.find(g => g.match.test(title)) || GAME_CONFIGS[0];
-    }
+    function resolveGameForBook(book) { const t = (book && book.title) || ""; return GAME_CONFIGS.find(g => g.match.test(t)) || GAME_CONFIGS[0]; }
     function playChime(type = "good") {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const notes = type === "win" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator(); const gain = ctx.createGain();
-          osc.type = "triangle"; osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.35);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.11); osc.stop(ctx.currentTime + i * 0.11 + 0.36);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
+        const ctx = new AudioCtx(), notes = type === "win" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle"; o.frequency.value = f;
+          g.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.11); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.35);
+          o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + i * 0.11); o.stop(ctx.currentTime + i * 0.11 + 0.36);
         });
       } catch (e) {}
     }
-    function detectSeasonByHour() {
-      const h = new Date().getHours();
-      if (h >= 5 && h < 11) return "spring";
-      if (h >= 11 && h < 16) return "summer";
-      if (h >= 16 && h < 20) return "autumn";
-      return "winter";
-    }
-    function stopSeasonAmbient() {
-      clearInterval(seasonTimer); seasonTimer = null;
-      const layer = document.getElementById("season-particles");
-      if (layer) layer.innerHTML = "";
-    }
+    function detectSeasonByHour() { const h = new Date().getHours(); return h >= 5 && h < 11 ? "spring" : h >= 11 && h < 16 ? "summer" : h >= 16 && h < 20 ? "autumn" : "winter"; }
+    function stopSeasonAmbient() { clearInterval(seasonTimer); seasonTimer = null; const l = document.getElementById("season-particles"); if (l) l.innerHTML = ""; }
     function applySeasonAmbient(mode = currentSeasonMode) {
-      const active = mode === "auto" ? detectSeasonByHour() : mode;
-      const theme = SEASON_THEMES[active] || SEASON_THEMES.spring;
-      const overlay = document.getElementById("world-overlay");
-      const layer = document.getElementById("season-particles");
+      const active = mode === "auto" ? detectSeasonByHour() : mode, theme = SEASON_THEMES[active] || SEASON_THEMES.spring;
+      const overlay = document.getElementById("world-overlay"), layer = document.getElementById("season-particles");
       if (overlay && currentMainView === "globe") overlay.style.background = theme.overlay;
       stopSeasonAmbient();
-      if (!layer || currentMainView !== "globe") return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!layer || currentMainView !== "globe" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const spawn = () => {
         if (layer.childElementCount > 18) return;
         const el = document.createElement("span");
@@ -1116,7 +847,7 @@
     }
     function switchMainView(view) {
       closeStoryDrawer(); currentMainView = view;
-      const activeCls = "px-3 py-1.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#7c4d25] to-[#563316] text-white shadow-xs transition";
+      const activeCls = "px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition";
       const idleCls = "px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition";
       document.getElementById("globe-view").classList.toggle("hidden", view !== "globe");
       document.getElementById("shelf-view").classList.toggle("hidden", view !== "shelf");
@@ -1130,44 +861,34 @@
     function renderGamesHub() {
       updateCrownCounters(); const crowns = getEarnedCrowns();
       document.getElementById("games-grid").innerHTML = GAME_CONFIGS.map(g => {
-        const won = crowns.has(g.id); const modeLabel = g.id === "yellowstone" ? "Coin Catch" : "4×4 Puzzle";
+        const won = crowns.has(g.id), modeLabel = g.id === "yellowstone" ? "Coin Catch" : "4×4 Puzzle";
         return `<div class="glass-panel rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col"><div class="h-44 relative bg-cover bg-center flex items-center justify-center" style="background-image:url('${g.bgUrl}')"><div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div><div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold ${won ? "bg-amber-400 text-amber-950" : "bg-white/90 text-[#5c3c20]"}">${won ? "👑 Crown Earned" : modeLabel}</div><div class="relative z-10 mt-auto w-full p-4 flex items-center gap-2 text-white"><span class="text-2xl">${g.icon}</span><div><div class="brand-font text-lg font-bold leading-tight">${escapeHtml(g.title)}</div><div class="text-xs text-white/90 font-semibold">${escapeHtml(g.subtitle)}</div></div></div></div><div class="p-4 flex items-center justify-between gap-3"><div class="text-xs font-bold text-[#6d4c30]">${g.id === "yellowstone" ? "Catch 20 pts · Dodge Queen" : "3 hidden items to discover"}</div><button onclick="openStoryGame('${g.id}')" class="px-4 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition">${won ? "Play Again" : "Start Game →"}</button></div></div>`;
       }).join("");
     }
     function openStoryGame(gameId) {
-      cleanupActiveGame(); closeStoryDrawer();
-      activeGame = GAME_CONFIGS.find(g => g.id === gameId); if (!activeGame) return;
+      cleanupActiveGame(); closeStoryDrawer(); activeGame = GAME_CONFIGS.find(g => g.id === gameId); if (!activeGame) return;
       gameStage = "puzzle"; puzzleOrder = shuffleSolvable(Array.from({ length: 16 }, (_, i) => i));
       selectedTilePos = null; peekPuzzle = false; foundItemIds = new Set(); searchFeedback = "";
       stopSeasonAmbient(); setWorldBackdrop(null);
       ["shelf-header","globe-view","shelf-view","games-view","reader-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      document.getElementById("game-stage").classList.remove("hidden");
-      renderGameStage();
+      document.getElementById("game-stage").classList.remove("hidden"); renderGameStage();
     }
     function closeStoryGame() {
       cleanupActiveGame(); activeGame = null;
-      document.getElementById("game-stage").classList.add("hidden");
-      document.getElementById("shelf-header").classList.remove("hidden");
-      switchMainView(currentMainView);
-      if (currentMainView === "games") renderGamesHub();
+      document.getElementById("game-stage").classList.add("hidden"); document.getElementById("shelf-header").classList.remove("hidden");
+      switchMainView(currentMainView); if (currentMainView === "games") renderGamesHub();
     }
     function launchGameFromReader() { if (!activeBook) return; const g = resolveGameForBook(activeBook); closeReader(); openStoryGame(g.id); }
     function shuffleSolvable(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      if (a.every((v, i) => v === i)) [a[0], a[1]] = [a[1], a[0]];
-      return a;
+      const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      if (a.every((v, i) => v === i)) [a[0], a[1]] = [a[1], a[0]]; return a;
     }
     function updateGamePills() {
-      const done = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white";
-      const curr = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#6e4726] text-white";
-      const wait = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#efe2d0] text-[#7c5836]";
+      const done = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white", curr = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#6e4726] text-white", wait = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#efe2d0] text-[#7c5836]";
       const p1 = document.getElementById("g-stage-pill-1"), p2 = document.getElementById("g-stage-pill-2"), p3 = document.getElementById("g-stage-pill-3");
       if (activeGame && activeGame.id === "yellowstone") {
         p1.textContent = "1. Pick Character"; p2.textContent = "2. Catch 20 Pts"; p3.textContent = "3. Crown";
-        p1.className = done; p2.className = curr;
-        p3.className = getEarnedCrowns().has("yellowstone") ? "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white" : wait;
-        return;
+        p1.className = done; p2.className = curr; p3.className = getEarnedCrowns().has("yellowstone") ? "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white" : wait; return;
       }
       p1.textContent = "1. 4×4 Puzzle"; p2.textContent = "2. Find 3 Items"; p3.textContent = "3. Crown";
       if (gameStage === "puzzle") { p1.className = curr; p2.className = wait; p3.className = wait; }
@@ -1175,10 +896,9 @@
       else { p1.className = done; p2.className = done; p3.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white"; }
     }
     function renderGameStage() {
-      if (!activeGame) return; updateGamePills();
-      document.getElementById("g-title").textContent = `${activeGame.icon} ${activeGame.title}`;
+      if (!activeGame) return; updateGamePills(); document.getElementById("g-title").textContent = `${activeGame.icon} ${activeGame.title}`;
       const body = document.getElementById("g-body");
-      if (activeGame.id === "yellowstone" && window.VampireCoinGame) {
+      if (activeGame.id === "yellowstone") {
         document.getElementById("g-step-label").textContent = "Use ← / → (or drag) to catch coins for 20 points and dodge Vampire Queen!";
         cleanupActiveGame();
         activeGameCleanup = VampireCoinGame.mount(body, { onCrownEarned: () => { playChime("win"); saveEarnedCrown("yellowstone"); updateGamePills(); } });
@@ -1194,11 +914,8 @@
         body.innerHTML = `<div class="w-full max-w-xl flex flex-col items-center gap-4"><div class="puzzle-grid">${tilesHtml}</div><div class="flex flex-wrap justify-center gap-2"><button onclick="togglePeekPuzzle()" class="px-4 py-2 rounded-xl bg-white border border-[#dfc9ac] text-[#4a2e16] text-xs font-extrabold">${peekPuzzle?"🙈 Hide Answer":"👀 Peek Picture"}</button><button onclick="shufflePuzzleAgain()" class="px-4 py-2 rounded-xl bg-white border border-[#dfc9ac] text-[#4a2e16] text-xs font-extrabold">🔀 Shuffle</button><button onclick="skipToSearchStage()" class="px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">Reveal Clues →</button></div></div>`;
       } else if (gameStage === "search") {
         const remaining = activeGame.items.length - foundItemIds.size;
-        document.getElementById("g-step-label").textContent = `Find the ${remaining} hidden item${remaining===1?"":"s"} by tapping directly on the ${activeGame.title} picture!`;
-        const clueChips = activeGame.items.map(item => {
-          const isFound = foundItemIds.has(item.id);
-          return `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold border ${isFound?"bg-emerald-100 border-emerald-300 text-emerald-900 line-through opacity-75":"bg-white border-[#dfc9ac] text-[#4a2e16]"}"><span>${escapeHtml(item.name)}</span>${isFound?"<span>✓</span>":""}</div>`;
-        }).join("");
+        document.getElementById("g-step-label").textContent = `Find the ${remaining} hidden item${remaining===1?"":"s"} in ${activeGame.title}!`;
+        const clueChips = activeGame.items.map(item => `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold border ${foundItemIds.has(item.id)?"bg-emerald-100 border-emerald-300 text-emerald-900 line-through opacity-75":"bg-white border-[#dfc9ac] text-[#4a2e16]"}"><span>${escapeHtml(item.name)}</span>${foundItemIds.has(item.id)?"<span>✓</span>":""}</div>`).join("");
         const hiddenButtons = activeGame.items.map(item => {
           const isFound = foundItemIds.has(item.id);
           const style = item.box ? `left:${item.box.x}%;top:${item.box.y}%;width:${item.box.w}%;height:${item.box.h}%;border-radius:8px;` : `left:${item.x}%;top:${item.y}%;width:68px;height:68px;transform:translate(-50%,-50%);border-radius:9999px;`;
@@ -1214,73 +931,77 @@
       if (peekPuzzle) return;
       if (selectedTilePos === null) { selectedTilePos = pos; renderGameStage(); return; }
       if (selectedTilePos === pos) { selectedTilePos = null; renderGameStage(); return; }
-      [puzzleOrder[selectedTilePos], puzzleOrder[pos]] = [puzzleOrder[pos], puzzleOrder[selectedTilePos]];
-      selectedTilePos = null;
+      [puzzleOrder[selectedTilePos], puzzleOrder[pos]] = [puzzleOrder[pos], puzzleOrder[selectedTilePos]]; selectedTilePos = null;
       if (puzzleOrder.every((v, i) => v === i)) { playChime("good"); gameStage = "search"; searchFeedback = "Puzzle solved! Now find all 3 items."; }
       renderGameStage();
     }
     function togglePeekPuzzle() { peekPuzzle = !peekPuzzle; renderGameStage(); }
     function shufflePuzzleAgain() { peekPuzzle = false; selectedTilePos = null; puzzleOrder = shuffleSolvable(Array.from({length:16},(_,i)=>i)); renderGameStage(); }
     function skipToSearchStage() { gameStage = "search"; searchFeedback = "Clues revealed! Tap the picture to search."; renderGameStage(); }
-    function onFindHiddenItem(event, itemId) {
-      if (event) event.stopPropagation(); if (foundItemIds.has(itemId)) return; foundItemIds.add(itemId);
-      const item = activeGame.items.find(i => i.id === itemId);
+    function onFindHiddenItem(event, id) {
+      if (event) event.stopPropagation(); if (foundItemIds.has(id)) return; foundItemIds.add(id);
+      const item = activeGame.items.find(i => i.id === id);
       if (foundItemIds.size >= activeGame.items.length) { playChime("win"); saveEarnedCrown(activeGame.id); gameStage = "crown"; searchFeedback = ""; }
       else { playChime("good"); searchFeedback = `Found ${item ? item.name : "item"}!`; }
       renderGameStage();
     }
-    function onMissedSceneClick() { searchFeedback = "Not there — keep looking!"; const fbEl = document.getElementById("search-feedback-text"); if (fbEl) fbEl.textContent = searchFeedback; }
-    function setWorldBackdrop(imgUrl, tintRgba = "rgba(12, 24, 42, 0.82)") {
+    function onMissedSceneClick() { searchFeedback = "Not there — keep looking!"; const el = document.getElementById("search-feedback-text"); if (el) el.textContent = searchFeedback; }
+
+    function setWorldBackdrop(imgUrl, tintRgba = "rgba(246, 239, 228, 0.86)") {
       const bg = document.getElementById("world-bg"), overlay = document.getElementById("world-overlay");
       if (!bg || !overlay) return;
-      if (!imgUrl) { bg.style.opacity = "0"; if (currentMainView === "globe") { const active = currentSeasonMode === "auto" ? detectSeasonByHour() : currentSeasonMode; overlay.style.background = (SEASON_THEMES[active] || SEASON_THEMES.spring).overlay; } else overlay.style.background = "rgba(246, 239, 228, 0.92)"; return; }
+      if (!imgUrl) {
+        bg.style.opacity = "0";
+        if (currentMainView === "globe") { const active = currentSeasonMode === "auto" ? detectSeasonByHour() : currentSeasonMode; overlay.style.background = (SEASON_THEMES[active] || SEASON_THEMES.spring).overlay; }
+        else overlay.style.background = "rgba(246, 239, 228, 0.92)";
+        return;
+      }
       bg.style.backgroundImage = `url("${imgUrl}")`; bg.style.opacity = "1"; overlay.style.background = tintRgba;
     }
+
     function resolveBookLocation(book, index) {
-      const title = book.title || "";
-      const matched = BOOK_LOCATIONS.find(loc => loc.match.test(title));
+      const matched = BOOK_LOCATIONS.find(loc => loc.match.test(book.title || ""));
       const base = matched || { lat: -10 + ((index * 23) % 60), lng: -120 + ((index * 57) % 240), icon: "📖", place: book.series || "Adventure Spot" };
-      const jitterLat = ((index % 3) - 1) * 0.6;
-      const jitterLng = (Math.floor(index / 3) % 2 === 0 ? 1 : -1) * 0.8;
+      const jitterLat = ((index % 3) - 1) * 0.6, jitterLng = (Math.floor(index / 3) % 2 === 0 ? 1 : -1) * 0.8;
       return { ...base, lat: base.lat + (matched ? 0 : jitterLat), lng: base.lng + (matched ? 0 : jitterLng) };
     }
+
     function initStoryGlobe(books) {
-      const container = document.getElementById("globe-container");
-      if (!container || typeof Globe !== "function") return;
+      const container = document.getElementById("globe-container"); if (!container || typeof Globe !== "function") return;
       const pins = books.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }));
       if (!globeInstance) {
-        globeInstance = Globe()(container).globeImageUrl("./globe-texture.jpeg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#dcebf2").atmosphereAltitude(0.16);
+        globeInstance = Globe()(container).globeImageUrl("./globe-texture.jpeg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#dcebf2").atmosphereAltitude(0.14);
         globeInstance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        globeInstance.controls().autoRotateSpeed = 0.45;
-        globeInstance.controls().enableZoom = true;
-        globeInstance.controls().minDistance = 210;
-        globeInstance.controls().maxDistance = 420;
+        globeInstance.controls().autoRotateSpeed = 0.45; globeInstance.controls().enableZoom = true;
+        globeInstance.controls().minDistance = 210; globeInstance.controls().maxDistance = 420;
         globeInstance.pointOfView({ lat: 32, lng: -35, altitude: 2.35 });
       }
       const arcs = pins.slice(0, -1).map((pin, i) => ({ startLat: pin.lat, startLng: pin.lng, endLat: pins[i + 1].lat, endLng: pins[i + 1].lng }));
-      globeInstance.arcsData(arcs).arcColor(() => ["#fde047", "#38bdf8"]).arcDashLength(0.45).arcDashGap(0.25).arcDashAnimateTime(2600).arcStroke(0.95);
+      globeInstance.arcsData(arcs).arcColor(() => ["#f59e0b", "#0284c7"]).arcDashLength(0.45).arcDashGap(0.25).arcDashAnimateTime(2600).arcStroke(0.95);
       globeInstance.htmlElementsData(pins).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.06).htmlElement(d => {
         const btn = document.createElement("button");
         btn.className = "globe-pin"; btn.textContent = `${d.icon} ${d.place}`; btn.title = d.book.title || "Open story";
-        btn.onmouseenter = () => { if (globeInstance) globeInstance.controls().autoRotate = false; setWorldBackdrop(d.book.coverUrl, "rgba(10, 20, 38, 0.72)"); };
+        btn.onmouseenter = () => { if (globeInstance) globeInstance.controls().autoRotate = false; setWorldBackdrop(d.book.coverUrl, "rgba(246, 239, 228, 0.78)"); };
         btn.onmouseleave = () => { if (globeInstance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) globeInstance.controls().autoRotate = true; setWorldBackdrop(null); };
         btn.onclick = (e) => { e.stopPropagation(); openStoryDrawer(d); };
         return btn;
       });
       resizeGlobe();
     }
+
     function resizeGlobe() {
-      const container = document.getElementById("globe-container");
-      if (!globeInstance || !container) return;
-      if (container.clientWidth > 0 && container.clientHeight > 0) globeInstance.width(container.clientWidth).height(container.clientHeight);
+      const c = document.getElementById("globe-container");
+      if (globeInstance && c && c.clientWidth > 0 && c.clientHeight > 0) globeInstance.width(c.clientWidth).height(c.clientHeight);
     }
     window.addEventListener("resize", () => { if (currentMainView === "globe") resizeGlobe(); if (activeBook) { zoomMult = 1; fitCapturedForPage = false; captureFitSizeAndApplyZoom(); } });
+
     function openStoryDrawer(pin) {
       const book = pin.book || {}, game = resolveGameForBook(book);
       const pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
-      const firstPageImg = pageCount > 0 && book.pages[0]?.imageUrl ? book.pages[0].imageUrl : (book.coverUrl || "./globe-texture.jpeg");
+      // Cover-first fallback so drawer displays the book cover rather than page 1
+      const coverImg = book.coverUrl || (pageCount > 0 && book.pages[0]?.imageUrl) || "./globe-texture.jpeg";
       document.getElementById("drawer-place").textContent = `${pin.icon} ${pin.place}`;
-      document.getElementById("drawer-cover").src = firstPageImg;
+      document.getElementById("drawer-cover").src = coverImg;
       document.getElementById("drawer-title").textContent = book.title || "Untitled Story";
       document.getElementById("drawer-meta").textContent = `${book.language || "EN"} · ${pageCount > 0 ? pageCount + " pages" : (book.pdfUrl ? "PDF" : "Folder")}${book.audioUrl ? " · 🎧 Audio" : ""}`;
       document.getElementById("drawer-open-btn").onclick = () => { closeStoryDrawer(); openBookReader(pin.index); };
@@ -1288,19 +1009,14 @@
       const drawer = document.getElementById("story-drawer");
       drawer.classList.remove("drawer-closed"); drawer.classList.add("drawer-open");
     }
-    function closeStoryDrawer() {
-      const drawer = document.getElementById("story-drawer");
-      if (!drawer) return;
-      drawer.classList.remove("drawer-open"); drawer.classList.add("drawer-closed");
-    }
+    function closeStoryDrawer() { const d = document.getElementById("story-drawer"); if (d) { d.classList.remove("drawer-open"); d.classList.add("drawer-closed"); } }
+
     function loadBooksFromDrive() {
-      const banner = document.getElementById("status-banner");
-      if (banner) banner.textContent = "Syncing bookshelf from Google Drive...";
-      const cbName = "onDriveBooksLoaded_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-      const script = document.createElement("script");
+      const banner = document.getElementById("status-banner"); if (banner) banner.textContent = "Syncing bookshelf from Google Drive...";
+      const cbName = "onDriveBooksLoaded_" + Date.now() + "_" + Math.floor(Math.random() * 10000), script = document.createElement("script");
       let finished = false;
       const timer = setTimeout(() => { if (!finished) { finished = true; cleanup(); if (banner) banner.textContent = "Sync timeout."; } }, 25000);
-      function cleanup() { clearTimeout(timer); try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } if (script.parentNode) script.parentNode.removeChild(script); }
+      function cleanup() { clearTimeout(timer); try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } script.parentNode?.removeChild(script); }
       window[cbName] = function (data) {
         if (finished) return; finished = true; cleanup();
         if (!data || !data.ok) { if (banner) banner.textContent = "Sync error."; return; }
@@ -1310,9 +1026,9 @@
       };
       script.onerror = function () { if (!finished) { finished = true; cleanup(); if (banner) banner.textContent = "Sync error."; } };
       const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
-      script.src = `${APPS_SCRIPT_URL}${sep}callback=${encodeURIComponent(cbName)}&_t=${Date.now()}`;
-      document.body.appendChild(script);
+      script.src = `${APPS_SCRIPT_URL}${sep}callback=${encodeURIComponent(cbName)}&_t=${Date.now()}`; document.body.appendChild(script);
     }
+
     function setLanguageFilter(lang) {
       currentLang = lang;
       ["ALL","EN","ZH"].forEach(l => { document.getElementById("lang-"+l).className = l===lang ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs" : "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60"; });
@@ -1326,12 +1042,12 @@
     function renderBookshelf() {
       const filtered = allBooks.filter(b => (currentLang==="ALL"||(b.language||"EN")===currentLang) && (currentSeries==="ALL"||(b.series||"Stories")===currentSeries));
       document.getElementById("books-grid").innerHTML = filtered.map(book => {
-        const realIdx = allBooks.indexOf(book);
-        const pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
+        const realIdx = allBooks.indexOf(book), pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
         const coverContent = book.coverUrl ? `<img src="${book.coverUrl}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full bg-sky-800 flex items-center justify-center text-white text-sm font-bold p-3 text-center">${escapeHtml(book.title)}</div>`;
         return `<div class="book-card flex flex-col items-center" onclick="openBookReader(${realIdx})" onmouseenter="setWorldBackdrop('${book.coverUrl||""}')" onmouseleave="setWorldBackdrop(null)"><div class="book-cover-box w-full">${coverContent}</div><div class="mt-3 text-center px-1"><div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${escapeHtml(book.title)}</div><div class="text-[11px] font-semibold text-amber-200/90 mt-0.5">${escapeHtml(book.language||"EN")} · ${pageCount>0?pageCount+" pages":"Book"}</div></div></div>`;
       }).join("");
     }
+
     function openBookReader(index) {
       activeBook = allBooks[index]; if (!activeBook) return; closeStoryDrawer();
       currentPageIndex = 0; turnDirection = "next"; zoomMult = 1; baseFitWidth = 0; baseFitHeight = 0; fitCapturedForPage = false; loupeEnabled = false; hideLoupe(); stopSeasonAmbient(); setWorldBackdrop(null);
@@ -1340,33 +1056,24 @@
       const audioWrap = document.getElementById("m-audio-wrap"), audioEl = document.getElementById("m-audio");
       if (activeBook.audioUrl) { audioEl.src = activeBook.audioUrl; audioWrap.classList.remove("hidden"); } else { audioEl.pause(); audioEl.removeAttribute("src"); audioWrap.classList.add("hidden"); }
       ["shelf-header","globe-view","shelf-view","games-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      document.getElementById("reader-view").classList.remove("hidden");
-      renderCurrentPage();
+      document.getElementById("reader-view").classList.remove("hidden"); renderCurrentPage();
     }
     function renderCurrentPage() {
       const body = document.getElementById("m-body"), footer = document.getElementById("m-footer"), pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [];
       if (pages.length > 0) {
         footer.classList.remove("hidden"); const page = pages[currentPageIndex], total = pages.length;
         document.getElementById("page-indicator").textContent = `Page ${currentPageIndex + 1} of ${total}`;
-        document.getElementById("prev-page-btn").disabled = currentPageIndex <= 0;
-        document.getElementById("next-page-btn").disabled = currentPageIndex >= total - 1;
+        document.getElementById("prev-page-btn").disabled = currentPageIndex <= 0; document.getElementById("next-page-btn").disabled = currentPageIndex >= total - 1;
         body.innerHTML = `<div class="paper-sheet ${turnDirection==="prev"?"anim-prev":"anim-next"} w-full max-w-[1400px] p-3 flex flex-col items-center"><div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] text-center p-2" style="max-height:78vh;"><div id="img-zoom-wrapper" class="inline-block relative align-top"><img id="current-page-img" src="${page.imageUrl}" alt="Page ${currentPageIndex+1}" draggable="false" onload="captureFitSizeAndApplyZoom()" onclick="handleImageClick()" onmousemove="handleLoupeMove(event)" onmouseleave="hideLoupe()" style="max-width:100%;max-height:78vh;width:auto;height:auto;" class="block object-contain rounded-lg shadow-sm" /></div></div></div>`;
         applyClarity(document.getElementById("clarity-slider").value);
-      } else if (activeBook?.pdfUrl) {
-        footer.classList.add("hidden");
-        body.innerHTML = `<iframe src="${activeBook.pdfUrl}" class="w-full max-w-[1400px] h-[78vh] rounded-2xl border border-[#decbb2] bg-white" allow="autoplay"></iframe>`;
-      }
+      } else if (activeBook?.pdfUrl) { footer.classList.add("hidden"); body.innerHTML = `<iframe src="${activeBook.pdfUrl}" class="w-full max-w-[1400px] h-[78vh] rounded-2xl border border-[#decbb2] bg-white" allow="autoplay"></iframe>`; }
     }
     function captureFitSizeAndApplyZoom() {
       const img = document.getElementById("current-page-img"), wrap = document.getElementById("img-zoom-wrapper"), vp = document.getElementById("img-viewport");
       if (!img || !wrap || !vp) return;
       if (!fitCapturedForPage) {
         const rect = img.getBoundingClientRect(), maxW = Math.max(200, vp.clientWidth - 24);
-        if (rect.width > 0 && rect.height > 0) {
-          if (rect.width > maxW) { baseFitWidth = maxW; baseFitHeight = rect.height * (maxW / rect.width); }
-          else { baseFitWidth = rect.width; baseFitHeight = rect.height; }
-          fitCapturedForPage = true;
-        }
+        if (rect.width > 0 && rect.height > 0) { baseFitWidth = rect.width > maxW ? maxW : rect.width; baseFitHeight = rect.width > maxW ? rect.height * (maxW / rect.width) : rect.height; fitCapturedForPage = true; }
       }
       applyZoomToImg();
     }
@@ -1387,22 +1094,11 @@
       loupe.style.backgroundPosition = `${-(relX*rect.width*mag-loupe.offsetWidth/2)}px ${-(relY*rect.height*mag-loupe.offsetHeight/2)}px`;
     }
     function hideLoupe() { const l = document.getElementById("loupe-box"); if (l) l.style.display = "none"; }
-    function turnPage(delta) {
-      const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [], next = currentPageIndex + delta;
-      if (next >= 0 && next < pages.length) { turnDirection = delta > 0 ? "next" : "prev"; currentPageIndex = next; zoomMult = 1; fitCapturedForPage = false; hideLoupe(); renderCurrentPage(); }
-    }
-    function applyClarity(val) {
-      const pct = Number(val) || 118, label = document.getElementById("clarity-label"), img = document.getElementById("current-page-img");
-      if (label) label.textContent = pct + "%";
-      if (img) img.style.filter = `contrast(${pct}%) brightness(${Math.min(128,Math.max(92,95+(pct-100)*0.35))}%)`;
-    }
-    function closeReader() {
-      hideLoupe(); loupeEnabled = false;
-      const audioEl = document.getElementById("m-audio"); audioEl.pause(); audioEl.removeAttribute("src");
-      document.getElementById("reader-view").classList.add("hidden"); document.getElementById("shelf-header").classList.remove("hidden");
-      switchMainView(currentMainView); activeBook = null;
-    }
+    function turnPage(delta) { const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [], next = currentPageIndex + delta; if (next >= 0 && next < pages.length) { turnDirection = delta > 0 ? "next" : "prev"; currentPageIndex = next; zoomMult = 1; fitCapturedForPage = false; hideLoupe(); renderCurrentPage(); } }
+    function applyClarity(val) { const pct = Number(val) || 118, label = document.getElementById("clarity-label"), img = document.getElementById("current-page-img"); if (label) label.textContent = pct + "%"; if (img) img.style.filter = `contrast(${pct}%) brightness(${Math.min(128,Math.max(92,95+(pct-100)*0.35))}%)`; }
+    function closeReader() { hideLoupe(); loupeEnabled = false; const a = document.getElementById("m-audio"); a.pause(); a.removeAttribute("src"); document.getElementById("reader-view").classList.add("hidden"); document.getElementById("shelf-header").classList.remove("hidden"); switchMainView(currentMainView); activeBook = null; }
     function escapeHtml(str) { return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { if (activeGame) { closeStoryGame(); return; } if (activeBook) { closeReader(); return; } closeStoryDrawer(); }
       if (!activeBook) return;
@@ -1414,6 +1110,7 @@
     document.addEventListener("mouseup", () => { isPanning = false; });
     readerBody.addEventListener("touchstart", (e) => { swipeStartX = e.changedTouches[0].screenX; }, {passive:true});
     readerBody.addEventListener("touchend", (e) => { if (zoomMult>1) return; const diff = swipeStartX - e.changedTouches[0].screenX; if (Math.abs(diff)>45) turnPage(diff>0?1:-1); }, {passive:true});
+
     updateCrownCounters(); applySeasonAmbient("auto"); loadBooksFromDrive();
   </script>
 </body>
