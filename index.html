@@ -59,14 +59,13 @@
       transition: background 0.65s ease;
       pointer-events: none;
     }
-
-    /* Subtle vignette for globe immersion */
     #globe-vignette {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 5;
       background: radial-gradient(circle at 50% 52%, transparent 46%, rgba(59, 38, 24, 0.16) 100%);
+      transition: background 0.6s ease;
     }
 
     /* Right Slide-Over Drawer */
@@ -166,7 +165,7 @@
         gap: 5px;
       }
       #shelf-header .brand-font {
-        font-size: 12.5px;
+        font-size: 11.5px;
         white-space: nowrap;
       }
       #shelf-header .nav-pill {
@@ -178,15 +177,16 @@
         font-size: 11px;
         white-space: nowrap;
       }
-      #season-switcher {
-        top: calc(env(safe-area-inset-top, 0px) + 56px);
+      #globe-controls {
+        top: calc(env(safe-area-inset-top, 0px) + 54px);
         left: 8px;
-        max-width: calc(100vw - 16px);
-        overflow-x: auto;
-        padding: 4px 6px;
+        right: 8px;
+      }
+      #season-switcher, #daynight-switcher {
+        padding: 3px 6px;
         gap: 2px;
       }
-      #season-switcher button {
+      #season-switcher button, #daynight-switcher button {
         padding: 3px 7px;
         font-size: 11px;
         white-space: nowrap;
@@ -232,23 +232,23 @@
   <div id="loupe-box"></div>
 
   <!-- Floating Minimal Top HUD -->
-  <header id="shelf-header" class="fixed top-3 left-3 right-3 sm:top-4 sm:left-6 sm:right-6 z-40 pointer-events-none">
+  <header id="shelf-header" class="fixed top-3 left-2.5 right-2.5 sm:top-4 sm:left-6 sm:right-6 z-40 pointer-events-none">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <button type="button" onclick="switchMainView('globe')" class="brand-badge pointer-events-auto glass-panel rounded-full px-3 sm:px-3.5 py-2 flex items-center gap-2 text-left hover:bg-[#fff9f0] transition shrink-0">
-        <span class="text-lg sm:text-xl leading-none">🌍</span>
-        <span class="brand-font text-sm sm:text-lg font-bold text-[#4a2e16] leading-none whitespace-nowrap">
-          <span class="hidden sm:inline">Olivia's Story World</span>
-          <span class="sm:hidden">Story World</span>
+      <button type="button" onclick="switchMainView('globe')" class="brand-badge pointer-events-auto glass-panel rounded-full px-2.5 sm:px-3.5 py-2 flex items-center gap-1.5 sm:gap-2 text-left hover:bg-[#fff9f0] transition shrink-0">
+        <span class="text-base sm:text-xl leading-none">🌍</span>
+        <span class="brand-font text-[11.5px] sm:text-lg font-bold text-[#4a2e16] leading-none whitespace-nowrap">
+          Olivia's Story World
         </span>
       </button>
 
       <div class="nav-pill pointer-events-auto glass-panel rounded-full p-1 flex items-center gap-0.5 sm:gap-1 shrink-0">
-        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap">🌍 Globe</button>
-        <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap">
-          <span class="hidden sm:inline">📚 Shelf &amp; Author</span>
-          <span class="sm:hidden">📚 Shelf</span>
+        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap" aria-label="Globe">
+          🌍<span class="hidden sm:inline ml-1">Globe</span>
         </button>
-        <button id="btn-view-games" onclick="switchMainView('games')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap">
+        <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap" aria-label="Shelf & Author">
+          📚<span class="hidden sm:inline ml-1">Shelf &amp; Author</span>
+        </button>
+        <button id="btn-view-games" onclick="switchMainView('games')" class="px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap" aria-label="Games">
           🎮 <span id="header-crown-count" class="px-1.5 py-0.5 rounded-full bg-amber-300/90 text-amber-950 text-[10px]">0</span>
         </button>
         <button type="button" onclick="loadBooksFromDrive()" title="Sync Google Drive" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16] hover:bg-amber-100/70 transition">🔄</button>
@@ -256,17 +256,25 @@
     </div>
   </header>
 
-  <!-- Full-Screen Globe with Soft Routes + Right Slide-Over Drawer -->
+  <!-- Full-Screen Globe with Soft Routes + Day/Night + Right Slide-Over Drawer -->
   <section id="globe-view" class="relative w-screen h-screen overflow-hidden">
     <div id="globe-vignette"></div>
     <div id="season-particles" class="pointer-events-none absolute inset-0 z-10 overflow-hidden"></div>
 
-    <div id="season-switcher" class="absolute top-20 left-4 sm:left-6 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
-      <button data-season="auto" onclick="setSeason('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
-      <button data-season="spring" onclick="setSeason('spring')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Spring">🌸</button>
-      <button data-season="summer" onclick="setSeason('summer')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Summer">☀️</button>
-      <button data-season="autumn" onclick="setSeason('autumn')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Autumn">🍂</button>
-      <button data-season="winter" onclick="setSeason('winter')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Winter">❄️</button>
+    <div id="globe-controls" class="absolute top-20 left-4 sm:left-6 z-20 flex flex-wrap items-center gap-2">
+      <div id="season-switcher" class="flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
+        <button data-season="auto" onclick="setSeason('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
+        <button data-season="spring" onclick="setSeason('spring')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Spring">🌸</button>
+        <button data-season="summer" onclick="setSeason('summer')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Summer">☀️</button>
+        <button data-season="autumn" onclick="setSeason('autumn')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Autumn">🍂</button>
+        <button data-season="winter" onclick="setSeason('winter')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Winter">❄️</button>
+      </div>
+
+      <div id="daynight-switcher" class="flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
+        <button data-tod="auto" onclick="setGlobeTimeOfDay('auto')" class="px-2 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
+        <button data-tod="day" onclick="setGlobeTimeOfDay('day')" class="px-2 py-1 rounded-full hover:bg-amber-100/70" title="Day">☀️</button>
+        <button data-tod="night" onclick="setGlobeTimeOfDay('night')" class="px-2 py-1 rounded-full hover:bg-amber-100/70" title="Night">🌙</button>
+      </div>
     </div>
 
     <div id="globe-container" class="w-full h-full"></div>
@@ -405,6 +413,8 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzok5MZ95f9KsifR-8b_X8IA6mIb7d_MlXzIs-4cfCWXIF44RRgy3R-zn7U5Rx3e4v32g/exec";
+    const DAY_GLOBE_URL = "./globe-texture.jpeg";
+    const NIGHT_GLOBE_URL = "./globe-texture-night.jpg";
 
     const BOOK_LOCATIONS = [
       { match: /mariana|trench|ocean|sea/i, lat: 11.35, lng: 142.20, icon: "🫧", place: "Mariana Trench" },
@@ -603,7 +613,7 @@
     };
 
     const CROWN_STORAGE_KEY = "olivia_story_world_crowns_v1";
-    let allBooks = [], currentLang = "ALL", currentSeries = "ALL", currentMainView = "globe", currentSeasonMode = "auto", seasonTimer = null, globeInstance = null;
+    let allBooks = [], currentLang = "ALL", currentSeries = "ALL", currentMainView = "globe", currentSeasonMode = "auto", timeOfDayMode = "auto", seasonTimer = null, globeInstance = null;
     let activeBook = null, currentPageIndex = 0, turnDirection = "next", zoomMult = 1, baseFitWidth = 0, baseFitHeight = 0, fitCapturedForPage = false, loupeEnabled = false;
     let activeGame = null, activeGameCleanup = null, gameStage = "puzzle", puzzleOrder = [], selectedTilePos = null, peekPuzzle = false, foundItemIds = new Set(), searchFeedback = "";
     let swipeStartX = 0, isPanning = false, panStartX = 0, panStartY = 0, scrollStartLeft = 0, scrollStartTop = 0, didDrag = false;
@@ -620,17 +630,67 @@
         notes.forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.11); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.35); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + i * 0.11); o.stop(ctx.currentTime + i * 0.11 + 0.36); });
       } catch (e) {}
     }
+
     function detectSeasonByHour() { const h = new Date().getHours(); return h >= 5 && h < 11 ? "spring" : h >= 11 && h < 16 ? "summer" : h >= 16 && h < 20 ? "autumn" : "winter"; }
+    function resolveTimeOfDay() {
+      if (timeOfDayMode !== "auto") return timeOfDayMode;
+      const h = new Date().getHours();
+      return (h >= 7 && h < 19) ? "day" : "night";
+    }
+
+    function setGlobeTimeOfDay(mode) {
+      timeOfDayMode = mode;
+      document.querySelectorAll("#daynight-switcher button").forEach(btn => {
+        btn.className = btn.dataset.tod === mode
+          ? "px-2 py-1 rounded-full bg-[#6e4726] text-white"
+          : "px-2 py-1 rounded-full hover:bg-amber-100/70";
+      });
+      applyGlobeTimeOfDay();
+    }
+
+    function applyGlobeTimeOfDay() {
+      const tod = resolveTimeOfDay();
+      const isNight = tod === "night";
+      const overlay = document.getElementById("world-overlay");
+      const vignette = document.getElementById("globe-vignette");
+
+      if (globeInstance) {
+        globeInstance
+          .globeImageUrl(isNight ? NIGHT_GLOBE_URL : DAY_GLOBE_URL)
+          .atmosphereColor(isNight ? "#93c5fd" : "#fde68a")
+          .atmosphereAltitude(isNight ? 0.18 : 0.14);
+      }
+      if (vignette) {
+        vignette.style.background = isNight
+          ? "radial-gradient(circle at 50% 52%, transparent 44%, rgba(15, 23, 42, 0.36) 100%)"
+          : "radial-gradient(circle at 50% 52%, transparent 46%, rgba(59, 38, 24, 0.16) 100%)";
+      }
+      if (overlay && currentMainView === "globe") {
+        if (isNight) {
+          overlay.style.background = "radial-gradient(circle at 50% 48%, rgba(23, 37, 84, 0.42), rgba(168, 162, 158, 0.76))";
+        } else {
+          const activeSeason = currentSeasonMode === "auto" ? detectSeasonByHour() : currentSeasonMode;
+          overlay.style.background = (SEASON_THEMES[activeSeason] || SEASON_THEMES.spring).overlay;
+        }
+      }
+    }
+
     function stopSeasonAmbient() { clearInterval(seasonTimer); seasonTimer = null; const l = document.getElementById("season-particles"); if (l) l.innerHTML = ""; }
     function applySeasonAmbient(mode = currentSeasonMode) {
       const active = mode === "auto" ? detectSeasonByHour() : mode, theme = SEASON_THEMES[active] || SEASON_THEMES.spring;
+      const isNight = resolveTimeOfDay() === "night";
       const overlay = document.getElementById("world-overlay"), layer = document.getElementById("season-particles");
-      if (overlay && currentMainView === "globe") overlay.style.background = theme.overlay;
+      if (overlay && currentMainView === "globe") {
+        overlay.style.background = isNight
+          ? "radial-gradient(circle at 50% 48%, rgba(23, 37, 84, 0.42), rgba(168, 162, 158, 0.76))"
+          : theme.overlay;
+      }
       stopSeasonAmbient();
       if (!layer || currentMainView !== "globe" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const glyphs = isNight ? ["✨", "✧", ...theme.glyphs.slice(1)] : theme.glyphs;
       const spawn = () => {
         if (layer.childElementCount > 16) return;
-        const el = document.createElement("span"); el.textContent = theme.glyphs[Math.floor(Math.random() * theme.glyphs.length)];
+        const el = document.createElement("span"); el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
         el.style.cssText = `position:absolute;top:-24px;left:${Math.random()*100}%;font-size:${14+Math.random()*11}px;opacity:${0.38+Math.random()*0.32};transition:transform 8s linear,opacity 8s linear;`;
         layer.appendChild(el);
         requestAnimationFrame(() => { el.style.transform = `translate(${(Math.random()-0.5)*120}px,${window.innerHeight+60}px) rotate(${Math.random()*220}deg)`; el.style.opacity = "0"; });
@@ -642,14 +702,14 @@
     function setSeason(mode) { currentSeasonMode = mode; document.querySelectorAll("#season-switcher button").forEach(btn => { btn.className = btn.dataset.season === mode ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white" : "px-2.5 py-1 rounded-full hover:bg-amber-100/70"; }); applySeasonAmbient(mode); }
     function switchMainView(view) {
       closeStoryDrawer(); currentMainView = view;
-      const activeCls = "px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap", idleCls = "px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap";
+      const activeCls = "px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap", idleCls = "px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap";
       document.getElementById("globe-view").classList.toggle("hidden", view !== "globe");
       document.getElementById("shelf-view").classList.toggle("hidden", view !== "shelf");
       document.getElementById("games-view").classList.toggle("hidden", view !== "games");
       document.getElementById("btn-view-globe").className = view === "globe" ? activeCls : idleCls;
       document.getElementById("btn-view-shelf").className = view === "shelf" ? activeCls : idleCls;
       document.getElementById("btn-view-games").className = view === "games" ? activeCls : idleCls;
-      if (view === "globe") { setWorldBackdrop(null); applySeasonAmbient(currentSeasonMode); setTimeout(() => resizeGlobe(), 60); }
+      if (view === "globe") { setWorldBackdrop(null); applyGlobeTimeOfDay(); applySeasonAmbient(currentSeasonMode); setTimeout(() => resizeGlobe(), 60); }
       else { stopSeasonAmbient(); if (view === "games") renderGamesHub(); }
     }
     function renderGamesHub() {
@@ -703,7 +763,7 @@
     function onMissedSceneClick() { searchFeedback = "Not there — keep looking!"; const el = document.getElementById("search-feedback-text"); if (el) el.textContent = searchFeedback; }
     function setWorldBackdrop(imgUrl, tintRgba = "rgba(246, 239, 228, 0.85)") {
       const bg = document.getElementById("world-bg"), overlay = document.getElementById("world-overlay"); if (!bg || !overlay) return;
-      if (!imgUrl) { bg.style.opacity = "0"; if (currentMainView === "globe") { const active = currentSeasonMode === "auto" ? detectSeasonByHour() : currentSeasonMode; overlay.style.background = (SEASON_THEMES[active] || SEASON_THEMES.spring).overlay; } else overlay.style.background = "rgba(246, 239, 228, 0.92)"; return; }
+      if (!imgUrl) { bg.style.opacity = "0"; if (currentMainView === "globe") applyGlobeTimeOfDay(); else overlay.style.background = "rgba(246, 239, 228, 0.92)"; return; }
       bg.style.backgroundImage = `url("${imgUrl}")`; bg.style.opacity = "1"; overlay.style.background = tintRgba;
     }
     function resolveBookLocation(book, index) {
@@ -714,9 +774,15 @@
     function initStoryGlobe(books) {
       const container = document.getElementById("globe-container"); if (!container || typeof Globe !== "function") return;
       const isMobile = window.innerWidth < 640;
+      const isNight = resolveTimeOfDay() === "night";
       const pins = books.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }));
       if (!globeInstance) {
-        globeInstance = Globe()(container).globeImageUrl("./globe-texture.jpeg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#fde68a").atmosphereAltitude(0.14);
+        globeInstance = Globe()(container)
+          .globeImageUrl(isNight ? NIGHT_GLOBE_URL : DAY_GLOBE_URL)
+          .backgroundColor("rgba(0,0,0,0)")
+          .showAtmosphere(true)
+          .atmosphereColor(isNight ? "#93c5fd" : "#fde68a")
+          .atmosphereAltitude(isNight ? 0.18 : 0.14);
         globeInstance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         globeInstance.controls().autoRotateSpeed = 0.35; globeInstance.controls().enableZoom = true; globeInstance.controls().minDistance = 215; globeInstance.controls().maxDistance = 450;
         globeInstance.pointOfView({ lat: 34, lng: -45, altitude: isMobile ? 2.85 : 2.35 });
@@ -736,13 +802,14 @@
         btn.onclick = (e) => { e.stopPropagation(); openStoryDrawer(d); };
         return btn;
       });
+      applyGlobeTimeOfDay();
       resizeGlobe();
     }
     function resizeGlobe() { const c = document.getElementById("globe-container"); if (globeInstance && c && c.clientWidth > 0 && c.clientHeight > 0) globeInstance.width(c.clientWidth).height(c.clientHeight); }
     window.addEventListener("resize", () => { if (currentMainView === "globe") resizeGlobe(); if (activeBook) { zoomMult = 1; fitCapturedForPage = false; captureFitSizeAndApplyZoom(); } });
     function openStoryDrawer(pin) {
       const book = pin.book || {}, game = resolveGameForBook(book), pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
-      const coverImg = book.coverUrl || (pageCount > 0 && book.pages[0]?.imageUrl) || "./globe-texture.jpeg";
+      const coverImg = book.coverUrl || (pageCount > 0 && book.pages[0]?.imageUrl) || DAY_GLOBE_URL;
       document.getElementById("drawer-place").textContent = `${pin.icon} ${pin.place}`;
       document.getElementById("drawer-cover").src = coverImg;
       document.getElementById("drawer-title").textContent = book.title || "Untitled Story";
@@ -808,7 +875,7 @@
     document.addEventListener("mouseup", () => { isPanning = false; });
     readerBody.addEventListener("touchstart", (e) => { swipeStartX = e.changedTouches[0].screenX; }, {passive:true});
     readerBody.addEventListener("touchend", (e) => { if (zoomMult>1) return; const diff = swipeStartX - e.changedTouches[0].screenX; if (Math.abs(diff)>45) turnPage(diff>0?1:-1); }, {passive:true});
-    updateCrownCounters(); applySeasonAmbient("auto"); loadBooksFromDrive();
+    updateCrownCounters(); applyGlobeTimeOfDay(); applySeasonAmbient("auto"); loadBooksFromDrive();
   </script>
 </body>
 </html>
