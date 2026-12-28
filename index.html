@@ -5,14 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Olivia's Story World - Interactive Children's Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://esm.sh/three@0.170.0",
-        "globe.gl": "https://esm.sh/globe.gl@2.45.0?external=three"
-      }
-    }
-  </script>
+  <script src="https://unpkg.com/globe.gl"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -552,7 +545,7 @@
 
     const CROWN_STORAGE_KEY = "olivia_story_world_crowns_v1";
     let allBooks = [], currentLang = "ALL", currentSeries = "ALL", currentMainView = "globe", currentSeasonMode = "auto", seasonTimer = null, globeInstance = null;
-    let voyager3dRaf = null, voyager3dObjects = [], sceneLightAdded = false, pendingGlobeBooks = null;
+    let voyager3dRaf = null, voyager3dObjects = [], sceneLightAdded = false;
     let activeBook = null, currentPageIndex = 0, turnDirection = "next", zoomMult = 1, baseFitWidth = 0, baseFitHeight = 0, fitCapturedForPage = false;
     let activeGame = null, activeGameCleanup = null, gameStage = "puzzle", puzzleOrder = [], selectedTilePos = null, peekPuzzle = false, foundItemIds = new Set(), searchFeedback = "";
     let swipeStartX = 0, isPanning = false, panStartX = 0, panStartY = 0, scrollStartLeft = 0, scrollStartTop = 0, didDrag = false;
@@ -571,7 +564,6 @@
       const fin = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.25, 0.9), new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.5 }));
       fin.position.set(0, 0.78, -1.75);
       g.add(fin);
-      g.scale.set(2.0, 2.0, 2.0);
       return g;
     }
 
@@ -583,7 +575,6 @@
       sail.position.set(0, 2.05, 0.1);
       sail.rotation.y = Math.PI / 4;
       g.add(sail);
-      g.scale.set(2.0, 2.0, 2.0);
       return g;
     }
 
@@ -593,8 +584,8 @@
       if (dLng > 180) dLng -= 360;
       if (dLng < -180) dLng += 360;
       const lng = a.lng + dLng * t;
-      const peak = isSea ? 0.025 : Math.min(0.22, Math.max(0.06, Math.hypot(b.lat - a.lat, dLng) * 0.0018));
-      const alt = (isSea ? 0.02 : 0.035) + Math.sin(Math.PI * t) * peak;
+      const peak = isSea ? 0.02 : Math.min(0.22, Math.max(0.06, Math.hypot(b.lat - a.lat, dLng) * 0.0018));
+      const alt = (isSea ? 0.015 : 0.03) + Math.sin(Math.PI * t) * peak;
       return { lat, lng, alt };
     }
 
@@ -623,18 +614,13 @@
           phase: (i * 0.31) % 1,
           lat: from.lat,
           lng: from.lng,
-          alt: isSea ? 0.02 : 0.035,
+          alt: 0.04,
           mesh: isSea ? createFairyBoatMesh(THREE) : createFairyPlaneMesh(THREE)
         };
       });
 
       voyager3dObjects = routes;
-      globeInstance
-        .objectsData(voyager3dObjects)
-        .objectLat(d => d.lat)
-        .objectLng(d => d.lng)
-        .objectAltitude(d => d.alt)
-        .objectThreeObject(d => d.mesh);
+      globeInstance.objectsData(voyager3dObjects).objectLat(d => d.lat).objectLng(d => d.lng).objectAltitude(d => d.alt).objectThreeObject(d => d.mesh);
 
       const t0 = performance.now();
       let lastUpdate = 0;
@@ -655,6 +641,7 @@
               r.mesh.lookAt(pNxt.x, pNxt.y, pNxt.z);
             }
           });
+          globeInstance.objectsData(voyager3dObjects);
         }
         voyager3dRaf = requestAnimationFrame(update);
       };
@@ -704,7 +691,7 @@
       document.getElementById("btn-view-games").className = view === "games" ? activeCls : idleCls;
       if (view === "globe") {
         setWorldBackdrop(null); applySeasonAmbient(currentSeasonMode);
-        setTimeout(() => { resizeGlobe(); if (allBooks.length) initStoryGlobe(allBooks); }, 60);
+        setTimeout(() => { resizeGlobe(); if (allBooks.length) init3DVoyagers(allBooks.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }))); }, 60);
       } else {
         stopSeasonAmbient(); stop3DVoyagers();
         if (view === "games") renderGamesHub();
@@ -770,7 +757,6 @@
       return { ...base, lat: base.lat + (matched ? 0 : ((index % 3) - 1) * 0.6), lng: base.lng + (matched ? 0 : (Math.floor(index / 3) % 2 === 0 ? 1 : -1) * 0.8) };
     }
     function initStoryGlobe(books) {
-      pendingGlobeBooks = books;
       const container = document.getElementById("globe-container"); if (!container || typeof Globe !== "function") return;
       const pins = books.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }));
       if (!globeInstance) {
@@ -779,7 +765,7 @@
         globeInstance.controls().autoRotateSpeed = 0.45; globeInstance.controls().enableZoom = true; globeInstance.controls().minDistance = 210; globeInstance.controls().maxDistance = 420;
         globeInstance.pointOfView({ lat: 32, lng: -35, altitude: 2.35 });
         if (!sceneLightAdded && window.THREE) {
-          globeInstance.scene().add(new window.THREE.AmbientLight(0xfff7ed, 1.25));
+          globeInstance.scene().add(new window.THREE.AmbientLight(0xfff7ed, 1.15));
           sceneLightAdded = true;
         }
       }
@@ -864,16 +850,6 @@
     readerBody.addEventListener("touchstart", (e) => { swipeStartX = e.changedTouches[0].screenX; }, {passive:true});
     readerBody.addEventListener("touchend", (e) => { if (zoomMult>1) return; const diff = swipeStartX - e.changedTouches[0].screenX; if (Math.abs(diff)>45) turnPage(diff>0?1:-1); }, {passive:true});
     updateCrownCounters(); applySeasonAmbient("auto"); loadBooksFromDrive();
-  </script>
-
-  <script type="module">
-    import * as THREE from "three";
-    import Globe from "globe.gl";
-    window.THREE = THREE;
-    window.Globe = Globe;
-    if (Array.isArray(pendingGlobeBooks) && pendingGlobeBooks.length) {
-      initStoryGlobe(pendingGlobeBooks);
-    }
   </script>
 </body>
 </html>
