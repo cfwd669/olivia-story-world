@@ -59,6 +59,8 @@
       transition: background 0.65s ease;
       pointer-events: none;
     }
+
+    /* Right Slide-Over Drawer (light parchment so text stays crisp) */
     #story-drawer {
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
@@ -76,6 +78,7 @@
       border: 2px dashed rgba(180, 83, 9, 0.55);
       transform: rotate(-3deg);
     }
+
     .bookshelf-cabinet {
       background:
         radial-gradient(circle at 50% 0%, rgba(255, 238, 204, 0.25), transparent 60%),
@@ -123,6 +126,11 @@
       box-shadow: 0 16px 40px rgba(45, 28, 14, 0.14), 0 0 0 1px rgba(138, 102, 66, 0.22), inset 0 0 32px rgba(218, 198, 165, 0.28);
       position: relative;
     }
+    #loupe-box {
+      position: fixed; width: 220px; height: 220px; border-radius: 9999px;
+      border: 4px solid #6e4726; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      pointer-events: none; z-index: 90; background-repeat: no-repeat; display: none;
+    }
     @keyframes turnNext { 0% { opacity: 0.35; transform: translateX(22px) scale(0.985); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
     @keyframes turnPrev { 0% { opacity: 0.35; transform: translateX(-22px) scale(0.985); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
     .anim-next { animation: turnNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -137,6 +145,7 @@
     }
     .globe-pin:hover { transform: scale(1.13); background: #fff4d8; }
 
+    /* Story World Game Styles */
     .puzzle-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; max-width: 420px;
       aspect-ratio: 1 / 1; background: linear-gradient(145deg, #5d3a1d, #3d2410); padding: 7px; border-radius: 20px;
@@ -154,15 +163,6 @@
     .hidden-object-btn.found { pointer-events: none; }
     @keyframes crownBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.08); } }
     .crown-bounce { animation: crownBounce 1.4s ease-in-out infinite; }
-
-    @media (max-width: 640px) {
-      #shelf-header .brand-font { font-size: 13.5px; white-space: nowrap; }
-      #shelf-header .glass-panel { padding: 4px 8px; }
-      #btn-view-globe, #btn-view-shelf, #btn-view-games { padding: 5px 8px; font-size: 11px; white-space: nowrap; }
-      #season-switcher { top: 66px; left: 12px; max-width: calc(100vw - 24px); overflow-x: auto; }
-      .globe-pin { font-size: 10.5px; padding: 3px 8px; border-width: 1.5px; }
-      #globe-hint { left: 12px; bottom: 14px; font-size: 11px; padding: 5px 10px; }
-    }
     @media (prefers-reduced-motion: reduce) {
       #world-bg, #world-overlay, .book-card, .globe-pin, .crown-bounce, #story-drawer { transition: none !important; animation: none !important; }
     }
@@ -171,36 +171,33 @@
 <body class="min-h-screen w-screen overflow-hidden relative">
   <div id="world-bg"></div>
   <div id="world-overlay"></div>
+  <div id="loupe-box"></div>
 
+  <!-- Floating Minimal Top HUD -->
   <header id="shelf-header" class="fixed top-3 left-3 right-3 sm:top-4 sm:left-6 sm:right-6 z-40 pointer-events-none">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <button type="button" onclick="switchMainView('globe')" class="pointer-events-auto glass-panel rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-2 text-left hover:bg-[#fff9f0] transition shrink-0">
-        <span class="text-lg sm:text-xl">🌍</span>
-        <span class="brand-font text-sm sm:text-lg font-bold text-[#4a2e16] leading-none whitespace-nowrap">
-          <span class="hidden sm:inline">Olivia's Story World</span>
-          <span class="sm:hidden">Olivia's World</span>
-        </span>
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <button type="button" onclick="switchMainView('globe')" class="pointer-events-auto glass-panel rounded-full px-3.5 py-2 flex items-center gap-2.5 text-left hover:bg-[#fff9f0] transition">
+        <span class="text-xl">🌍</span>
+        <span class="brand-font text-base sm:text-lg font-bold text-[#4a2e16] leading-none">Olivia's Story World</span>
       </button>
 
-      <div class="pointer-events-auto glass-panel rounded-full p-1 flex items-center gap-0.5 sm:gap-1 shrink-0">
-        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap">🌍 Globe</button>
-        <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap">
-          <span class="hidden sm:inline">📚 Shelf &amp; Author</span>
-          <span class="sm:hidden">📚 Shelf</span>
-        </button>
-        <button id="btn-view-games" onclick="switchMainView('games')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap">
+      <div class="pointer-events-auto glass-panel rounded-full p-1 flex items-center gap-1">
+        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition">🌍 Globe</button>
+        <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition">📚 Shelf &amp; Author</button>
+        <button id="btn-view-games" onclick="switchMainView('games')" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition">
           🎮 <span id="header-crown-count" class="px-1.5 py-0.5 rounded-full bg-amber-300/90 text-amber-950 text-[10px]">0</span>
         </button>
-        <button type="button" onclick="loadBooksFromDrive()" title="Sync Google Drive" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16] hover:bg-amber-100/70 transition">🔄</button>
+        <button type="button" onclick="loadBooksFromDrive()" title="Sync Google Drive" class="px-2.5 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16] hover:bg-amber-100/70 transition">🔄</button>
       </div>
     </div>
   </header>
 
+  <!-- Full-Screen Globe with Glowing Arcs + Right Slide-Over Drawer -->
   <section id="globe-view" class="relative w-screen h-screen overflow-hidden">
     <div id="season-particles" class="pointer-events-none absolute inset-0 z-10 overflow-hidden"></div>
 
-    <div id="season-switcher" class="absolute top-16 sm:top-20 left-3 sm:left-6 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
-      <button data-season="auto" onclick="setSeason('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white whitespace-nowrap">Auto</button>
+    <div id="season-switcher" class="absolute top-20 left-4 sm:left-6 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
+      <button data-season="auto" onclick="setSeason('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
       <button data-season="spring" onclick="setSeason('spring')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Spring">🌸</button>
       <button data-season="summer" onclick="setSeason('summer')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Summer">☀️</button>
       <button data-season="autumn" onclick="setSeason('autumn')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Autumn">🍂</button>
@@ -210,7 +207,7 @@
     <div id="globe-container" class="w-full h-full"></div>
 
     <div id="globe-hint" class="pointer-events-none absolute bottom-5 left-5 z-20 px-3.5 py-1.5 rounded-full glass-panel text-xs font-bold text-[#6d4c30]">
-      Drag to spin · 3D planes &amp; boats follow the routes · Tap a pin
+      Drag to spin · Glowing arcs connect stories · Tap a pin
     </div>
 
     <aside id="story-drawer" class="drawer-closed fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#fbf6ee] border-l border-[#dfc9ac] shadow-2xl flex flex-col overflow-y-auto text-[#3b2618]">
@@ -235,6 +232,7 @@
     </aside>
   </section>
 
+  <!-- Shelf + Author Bio View -->
   <main id="shelf-view" class="hidden fixed inset-0 overflow-y-auto pt-20 pb-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-6">
       <section class="glass-panel rounded-3xl p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
@@ -254,7 +252,6 @@
               <button onclick="setLanguageFilter('EN')" id="lang-EN" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">English</button>
               <button onclick="setLanguageFilter('ZH')" id="lang-ZH" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">中文</button>
             </div>
-            <button type="button" onclick="loadBooksFromDrive()" class="px-3 py-1.5 rounded-xl bg-white border border-[#e2cfb5] text-xs font-extrabold text-[#4a2e16] hover:bg-amber-50">🔄 Sync</button>
           </div>
         </div>
       </section>
@@ -270,6 +267,7 @@
     </div>
   </main>
 
+  <!-- Games Hub -->
   <main id="games-view" class="hidden fixed inset-0 overflow-y-auto pt-20 pb-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-6">
       <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -289,6 +287,7 @@
     </div>
   </main>
 
+  <!-- Game Stage -->
   <section id="game-stage" class="hidden fixed inset-0 z-50 bg-[#f6efe4] w-screen h-screen flex flex-col overflow-hidden">
     <div class="px-3 sm:px-6 py-2.5 glass-panel border-b border-[#e3d2bc] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
@@ -307,6 +306,7 @@
     <div id="g-body" class="flex-1 overflow-auto p-4 sm:p-6 flex flex-col items-center justify-start bg-[#efe5d5]/70"></div>
   </section>
 
+  <!-- Reader -->
   <section id="reader-view" class="hidden fixed inset-0 z-50 bg-[#f6efe4] w-screen h-screen flex flex-col overflow-hidden">
     <div class="px-3 sm:px-6 py-2.5 glass-panel border-b border-[#e3d2bc] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
@@ -444,10 +444,6 @@
                 <button id="vc-retry-btn" type="button" class="mt-1 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-sm font-extrabold">Play Again</button>
               </div>
             </div>
-            <div class="flex sm:hidden justify-center gap-4">
-              <button id="vc-left" type="button" class="flex-1 py-3 rounded-2xl bg-white border border-[#dfc9ac] font-extrabold text-[#4a2e16]">← Left</button>
-              <button id="vc-right" type="button" class="flex-1 py-3 rounded-2xl bg-white border border-[#dfc9ac] font-extrabold text-[#4a2e16]">Right →</button>
-            </div>
           </div>`;
         const canvas = container.querySelector("#vc-canvas");
         let selectedChar = CHARACTERS[0];
@@ -473,9 +469,6 @@
         };
         canvas.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") moveByPointer(e); });
         canvas.addEventListener("pointerdown", moveByPointer);
-        const leftBtn = container.querySelector("#vc-left"), rightBtn = container.querySelector("#vc-right");
-        leftBtn?.addEventListener("pointerdown", () => (keys.left = true)); leftBtn?.addEventListener("pointerup", () => (keys.left = false));
-        rightBtn?.addEventListener("pointerdown", () => (keys.right = true)); rightBtn?.addEventListener("pointerup", () => (keys.right = false));
         return () => { cancelAnimationFrame(rafId); window.removeEventListener("keydown", onKeyDown); window.removeEventListener("keyup", onKeyUp); };
       }
       function updateHud(container) { container.querySelector("#vc-score").textContent = state.score; container.querySelector("#vc-lives").textContent = "❤️".repeat(Math.max(0, state.lives)) || "💔"; }
@@ -545,108 +538,9 @@
 
     const CROWN_STORAGE_KEY = "olivia_story_world_crowns_v1";
     let allBooks = [], currentLang = "ALL", currentSeries = "ALL", currentMainView = "globe", currentSeasonMode = "auto", seasonTimer = null, globeInstance = null;
-    let voyager3dRaf = null, voyager3dObjects = [], sceneLightAdded = false;
-    let activeBook = null, currentPageIndex = 0, turnDirection = "next", zoomMult = 1, baseFitWidth = 0, baseFitHeight = 0, fitCapturedForPage = false;
+    let activeBook = null, currentPageIndex = 0, turnDirection = "next", zoomMult = 1, baseFitWidth = 0, baseFitHeight = 0, fitCapturedForPage = false, loupeEnabled = false;
     let activeGame = null, activeGameCleanup = null, gameStage = "puzzle", puzzleOrder = [], selectedTilePos = null, peekPuzzle = false, foundItemIds = new Set(), searchFeedback = "";
     let swipeStartX = 0, isPanning = false, panStartX = 0, panStartY = 0, scrollStartLeft = 0, scrollStartTop = 0, didDrag = false;
-
-    function createFairyPlaneMesh(THREE) {
-      const g = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.ConeGeometry(0.95, 4.5, 8), new THREE.MeshStandardMaterial({ color: 0xfffbeb, roughness: 0.35, metalness: 0.1 }));
-      body.rotation.x = Math.PI / 2;
-      g.add(body);
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.24, 1.4), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45 }));
-      wing.position.set(0, 0.1, -0.35);
-      g.add(wing);
-      const tail = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.18, 0.85), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 }));
-      tail.position.set(0, 0.25, -1.75);
-      g.add(tail);
-      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.25, 0.9), new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.5 }));
-      fin.position.set(0, 0.78, -1.75);
-      g.add(fin);
-      return g;
-    }
-
-    function createFairyBoatMesh(THREE) {
-      const g = new THREE.Group();
-      const hull = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, 4.4), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.65 }));
-      g.add(hull);
-      const sail = new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.1, 3), new THREE.MeshStandardMaterial({ color: 0xf0f9ff, roughness: 0.45, side: THREE.DoubleSide }));
-      sail.position.set(0, 2.05, 0.1);
-      sail.rotation.y = Math.PI / 4;
-      g.add(sail);
-      return g;
-    }
-
-    function sampleArcLatLngAlt(a, b, t, isSea) {
-      const lat = a.lat + (b.lat - a.lat) * t;
-      let dLng = b.lng - a.lng;
-      if (dLng > 180) dLng -= 360;
-      if (dLng < -180) dLng += 360;
-      const lng = a.lng + dLng * t;
-      const peak = isSea ? 0.02 : Math.min(0.22, Math.max(0.06, Math.hypot(b.lat - a.lat, dLng) * 0.0018));
-      const alt = (isSea ? 0.015 : 0.03) + Math.sin(Math.PI * t) * peak;
-      return { lat, lng, alt };
-    }
-
-    function stop3DVoyagers() {
-      if (voyager3dRaf) {
-        cancelAnimationFrame(voyager3dRaf);
-        voyager3dRaf = null;
-      }
-    }
-
-    function init3DVoyagers(pins) {
-      stop3DVoyagers();
-      if (!globeInstance || pins.length < 2 || !window.THREE) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const THREE = window.THREE;
-
-      const routes = pins.slice(0, -1).map((from, i) => {
-        const to = pins[i + 1];
-        const isSea = /mariana|trench|ocean|sea/i.test(from.book?.title || "") || /mariana|trench|ocean|sea/i.test(to.book?.title || "");
-        return {
-          id: `v3-${i}`,
-          from,
-          to,
-          isSea,
-          durationMs: 18000 + (i % 3) * 4500,
-          phase: (i * 0.31) % 1,
-          lat: from.lat,
-          lng: from.lng,
-          alt: 0.04,
-          mesh: isSea ? createFairyBoatMesh(THREE) : createFairyPlaneMesh(THREE)
-        };
-      });
-
-      voyager3dObjects = routes;
-      globeInstance.objectsData(voyager3dObjects).objectLat(d => d.lat).objectLng(d => d.lng).objectAltitude(d => d.alt).objectThreeObject(d => d.mesh);
-
-      const t0 = performance.now();
-      let lastUpdate = 0;
-      const update = (now) => {
-        if (currentMainView !== "globe") return;
-        if (now - lastUpdate >= 45) {
-          lastUpdate = now;
-          const elapsed = now - t0;
-          routes.forEach(r => {
-            const t = ((elapsed / r.durationMs) + r.phase) % 1;
-            const cur = sampleArcLatLngAlt(r.from, r.to, t, r.isSea);
-            const nxt = sampleArcLatLngAlt(r.from, r.to, Math.min(1, t + 0.015), r.isSea);
-            r.lat = cur.lat; r.lng = cur.lng; r.alt = cur.alt;
-            const pCur = globeInstance.getCoords(cur.lat, cur.lng, cur.alt);
-            const pNxt = globeInstance.getCoords(nxt.lat, nxt.lng, nxt.alt);
-            if (pCur && pNxt && r.mesh) {
-              r.mesh.position.set(pCur.x, pCur.y, pCur.z);
-              r.mesh.lookAt(pNxt.x, pNxt.y, pNxt.z);
-            }
-          });
-          globeInstance.objectsData(voyager3dObjects);
-        }
-        voyager3dRaf = requestAnimationFrame(update);
-      };
-      voyager3dRaf = requestAnimationFrame(update);
-    }
 
     function cleanupActiveGame() { if (typeof activeGameCleanup === "function") { activeGameCleanup(); activeGameCleanup = null; } }
     function getEarnedCrowns() { try { return new Set(JSON.parse(localStorage.getItem(CROWN_STORAGE_KEY) || "[]")); } catch (e) { return new Set(); } }
@@ -679,23 +573,18 @@
       for (let i = 0; i < 6; i++) setTimeout(spawn, i * 350);
       seasonTimer = setInterval(spawn, 1100);
     }
-    function setSeason(mode) { currentSeasonMode = mode; document.querySelectorAll("#season-switcher button").forEach(btn => { btn.className = btn.dataset.season === mode ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white whitespace-nowrap" : "px-2 py-1 rounded-full hover:bg-amber-100/70"; }); applySeasonAmbient(mode); }
+    function setSeason(mode) { currentSeasonMode = mode; document.querySelectorAll("#season-switcher button").forEach(btn => { btn.className = btn.dataset.season === mode ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white" : "px-2.5 py-1 rounded-full hover:bg-amber-100/70"; }); applySeasonAmbient(mode); }
     function switchMainView(view) {
       closeStoryDrawer(); currentMainView = view;
-      const activeCls = "px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap", idleCls = "px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap";
+      const activeCls = "px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition", idleCls = "px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition";
       document.getElementById("globe-view").classList.toggle("hidden", view !== "globe");
       document.getElementById("shelf-view").classList.toggle("hidden", view !== "shelf");
       document.getElementById("games-view").classList.toggle("hidden", view !== "games");
       document.getElementById("btn-view-globe").className = view === "globe" ? activeCls : idleCls;
       document.getElementById("btn-view-shelf").className = view === "shelf" ? activeCls : idleCls;
       document.getElementById("btn-view-games").className = view === "games" ? activeCls : idleCls;
-      if (view === "globe") {
-        setWorldBackdrop(null); applySeasonAmbient(currentSeasonMode);
-        setTimeout(() => { resizeGlobe(); if (allBooks.length) init3DVoyagers(allBooks.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }))); }, 60);
-      } else {
-        stopSeasonAmbient(); stop3DVoyagers();
-        if (view === "games") renderGamesHub();
-      }
+      if (view === "globe") { setWorldBackdrop(null); applySeasonAmbient(currentSeasonMode); setTimeout(() => resizeGlobe(), 60); }
+      else { stopSeasonAmbient(); if (view === "games") renderGamesHub(); }
     }
     function renderGamesHub() {
       updateCrownCounters(); const crowns = getEarnedCrowns();
@@ -705,7 +594,7 @@
       }).join("");
     }
     function openStoryGame(gameId) {
-      cleanupActiveGame(); closeStoryDrawer(); stop3DVoyagers(); activeGame = GAME_CONFIGS.find(g => g.id === gameId); if (!activeGame) return;
+      cleanupActiveGame(); closeStoryDrawer(); activeGame = GAME_CONFIGS.find(g => g.id === gameId); if (!activeGame) return;
       gameStage = "puzzle"; puzzleOrder = shuffleSolvable(Array.from({ length: 16 }, (_, i) => i)); selectedTilePos = null; peekPuzzle = false; foundItemIds = new Set(); searchFeedback = "";
       stopSeasonAmbient(); setWorldBackdrop(null);
       ["shelf-header","globe-view","shelf-view","games-view","reader-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -764,13 +653,9 @@
         globeInstance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         globeInstance.controls().autoRotateSpeed = 0.45; globeInstance.controls().enableZoom = true; globeInstance.controls().minDistance = 210; globeInstance.controls().maxDistance = 420;
         globeInstance.pointOfView({ lat: 32, lng: -35, altitude: 2.35 });
-        if (!sceneLightAdded && window.THREE) {
-          globeInstance.scene().add(new window.THREE.AmbientLight(0xfff7ed, 1.15));
-          sceneLightAdded = true;
-        }
       }
       const arcs = pins.slice(0, -1).map((pin, i) => ({ startLat: pin.lat, startLng: pin.lng, endLat: pins[i + 1].lat, endLng: pins[i + 1].lng }));
-      globeInstance.arcsData(arcs).arcColor(() => ["rgba(217, 119, 6, 0.42)", "rgba(2, 132, 199, 0.42)"]).arcDashLength(0.22).arcDashGap(0.35).arcDashAnimateTime(9500).arcStroke(0.55);
+      globeInstance.arcsData(arcs).arcColor(() => ["#d97706", "#0284c7"]).arcDashLength(0.45).arcDashGap(0.25).arcDashAnimateTime(2600).arcStroke(1.0);
       globeInstance.htmlElementsData(pins).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.06).htmlElement(d => {
         const btn = document.createElement("button"); btn.className = "globe-pin"; btn.textContent = `${d.icon} ${d.place}`; btn.title = d.book.title || "Open story";
         btn.onmouseenter = () => { if (globeInstance) globeInstance.controls().autoRotate = false; setWorldBackdrop(d.book.coverUrl, "rgba(246, 239, 228, 0.78)"); };
@@ -778,7 +663,6 @@
         btn.onclick = (e) => { e.stopPropagation(); openStoryDrawer(d); };
         return btn;
       });
-      init3DVoyagers(pins);
       resizeGlobe();
     }
     function resizeGlobe() { const c = document.getElementById("globe-container"); if (globeInstance && c && c.clientWidth > 0 && c.clientHeight > 0) globeInstance.width(c.clientWidth).height(c.clientHeight); }
@@ -817,8 +701,8 @@
       }).join("");
     }
     function openBookReader(index) {
-      activeBook = allBooks[index]; if (!activeBook) return; closeStoryDrawer(); stop3DVoyagers();
-      currentPageIndex = 0; turnDirection = "next"; zoomMult = 1; baseFitWidth = 0; baseFitHeight = 0; fitCapturedForPage = false; stopSeasonAmbient(); setWorldBackdrop(null);
+      activeBook = allBooks[index]; if (!activeBook) return; closeStoryDrawer();
+      currentPageIndex = 0; turnDirection = "next"; zoomMult = 1; baseFitWidth = 0; baseFitHeight = 0; fitCapturedForPage = false; loupeEnabled = false; hideLoupe(); stopSeasonAmbient(); setWorldBackdrop(null);
       document.getElementById("m-title").textContent = activeBook.title || "Untitled Story"; document.getElementById("m-meta").textContent = `${activeBook.series||"Stories"} · ${activeBook.language||"EN"}`;
       const audioWrap = document.getElementById("m-audio-wrap"), audioEl = document.getElementById("m-audio");
       if (activeBook.audioUrl) { audioEl.src = activeBook.audioUrl; audioWrap.classList.remove("hidden"); } else { audioEl.pause(); audioEl.removeAttribute("src"); audioWrap.classList.add("hidden"); }
@@ -831,20 +715,22 @@
         footer.classList.remove("hidden"); const page = pages[currentPageIndex], total = pages.length;
         document.getElementById("page-indicator").textContent = `Page ${currentPageIndex + 1} of ${total}`;
         document.getElementById("prev-page-btn").disabled = currentPageIndex <= 0; document.getElementById("next-page-btn").disabled = currentPageIndex >= total - 1;
-        body.innerHTML = `<div class="paper-sheet ${turnDirection==="prev"?"anim-prev":"anim-next"} w-full max-w-[1400px] p-3 flex flex-col items-center"><div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] text-center p-2" style="max-height:78vh;"><div id="img-zoom-wrapper" class="inline-block relative align-top"><img id="current-page-img" src="${page.imageUrl}" alt="Page ${currentPageIndex+1}" draggable="false" onload="captureFitSizeAndApplyZoom()" onclick="handleImageClick()" style="max-width:100%;max-height:78vh;width:auto;height:auto;" class="block object-contain rounded-lg shadow-sm" /></div></div></div>`;
+        body.innerHTML = `<div class="paper-sheet ${turnDirection==="prev"?"anim-prev":"anim-next"} w-full max-w-[1400px] p-3 flex flex-col items-center"><div id="img-viewport" class="w-full overflow-auto rounded-xl bg-[#f5eee2] border border-[#e6d5be] text-center p-2" style="max-height:78vh;"><div id="img-zoom-wrapper" class="inline-block relative align-top"><img id="current-page-img" src="${page.imageUrl}" alt="Page ${currentPageIndex+1}" draggable="false" onload="captureFitSizeAndApplyZoom()" onclick="handleImageClick()" onmousemove="handleLoupeMove(event)" onmouseleave="hideLoupe()" style="max-width:100%;max-height:78vh;width:auto;height:auto;" class="block object-contain rounded-lg shadow-sm" /></div></div></div>`;
         applyClarity(document.getElementById("clarity-slider").value);
       } else if (activeBook?.pdfUrl) { footer.classList.add("hidden"); body.innerHTML = `<iframe src="${activeBook.pdfUrl}" class="w-full max-w-[1400px] h-[78vh] rounded-2xl border border-[#decbb2] bg-white" allow="autoplay"></iframe>`; }
     }
     function captureFitSizeAndApplyZoom() { const img = document.getElementById("current-page-img"), wrap = document.getElementById("img-zoom-wrapper"), vp = document.getElementById("img-viewport"); if (!img || !wrap || !vp) return; if (!fitCapturedForPage) { const rect = img.getBoundingClientRect(), maxW = Math.max(200, vp.clientWidth - 24); if (rect.width > 0 && rect.height > 0) { baseFitWidth = rect.width > maxW ? maxW : rect.width; baseFitHeight = rect.width > maxW ? rect.height * (maxW / rect.width) : rect.height; fitCapturedForPage = true; } } applyZoomToImg(); }
     function applyZoomToImg() { const img = document.getElementById("current-page-img"), wrap = document.getElementById("img-zoom-wrapper"); if (!img || !wrap) return; if (Math.abs(zoomMult - 1) < 0.01 || !baseFitWidth) { wrap.style.width = "auto"; wrap.style.height = "auto"; img.style.maxWidth = "100%"; img.style.maxHeight = "78vh"; } else { wrap.style.width = `${Math.round(baseFitWidth*zoomMult)}px`; wrap.style.height = `${Math.round(baseFitHeight*zoomMult)}px`; img.style.maxWidth = "none"; img.style.maxHeight = "none"; img.style.width = "100%"; img.style.height = "100%"; } }
-    function handleImageClick() { if (didDrag) { didDrag = false; return; } zoomMult = Math.abs(zoomMult - 1) < 0.01 ? 1.25 : 1; applyZoomToImg(); }
-    function turnPage(delta) { const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [], next = currentPageIndex + delta; if (next >= 0 && next < pages.length) { turnDirection = delta > 0 ? "next" : "prev"; currentPageIndex = next; zoomMult = 1; fitCapturedForPage = false; renderCurrentPage(); } }
+    function handleImageClick() { if (didDrag) { didDrag = false; return; } if (loupeEnabled) return; zoomMult = Math.abs(zoomMult - 1) < 0.01 ? 1.25 : 1; applyZoomToImg(); }
+    function handleLoupeMove(e) { const loupe = document.getElementById("loupe-box"), img = document.getElementById("current-page-img"); if (!loupeEnabled || !loupe || !img) return; const rect = img.getBoundingClientRect(); if (!rect.width || !rect.height) return; const relX = (e.clientX - rect.left) / rect.width, relY = (e.clientY - rect.top) / rect.height, mag = 2.4; loupe.style.display = "block"; loupe.style.left = (e.clientX + 24) + "px"; loupe.style.top = (e.clientY - 105) + "px"; loupe.style.backgroundImage = `url("${img.src}")`; loupe.style.backgroundSize = `${rect.width*mag}px ${rect.height*mag}px`; loupe.style.backgroundPosition = `${-(relX*rect.width*mag-loupe.offsetWidth/2)}px ${-(relY*rect.height*mag-loupe.offsetHeight/2)}px`; }
+    function hideLoupe() { const l = document.getElementById("loupe-box"); if (l) l.style.display = "none"; }
+    function turnPage(delta) { const pages = Array.isArray(activeBook?.pages) ? activeBook.pages : [], next = currentPageIndex + delta; if (next >= 0 && next < pages.length) { turnDirection = delta > 0 ? "next" : "prev"; currentPageIndex = next; zoomMult = 1; fitCapturedForPage = false; hideLoupe(); renderCurrentPage(); } }
     function applyClarity(val) { const pct = Number(val) || 118, label = document.getElementById("clarity-label"), img = document.getElementById("current-page-img"); if (label) label.textContent = pct + "%"; if (img) img.style.filter = `contrast(${pct}%) brightness(${Math.min(128,Math.max(92,95+(pct-100)*0.35))}%)`; }
-    function closeReader() { const a = document.getElementById("m-audio"); a.pause(); a.removeAttribute("src"); document.getElementById("reader-view").classList.add("hidden"); document.getElementById("shelf-header").classList.remove("hidden"); switchMainView(currentMainView); activeBook = null; }
+    function closeReader() { hideLoupe(); loupeEnabled = false; const a = document.getElementById("m-audio"); a.pause(); a.removeAttribute("src"); document.getElementById("reader-view").classList.add("hidden"); document.getElementById("shelf-header").classList.remove("hidden"); switchMainView(currentMainView); activeBook = null; }
     function escapeHtml(str) { return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (activeGame) { closeStoryGame(); return; } if (activeBook) { closeReader(); return; } closeStoryDrawer(); } if (!activeBook) return; if (e.key === "ArrowRight") turnPage(1); if (e.key === "ArrowLeft") turnPage(-1); });
     const readerBody = document.getElementById("m-body");
-    readerBody.addEventListener("mousedown", (e) => { const vp = document.getElementById("img-viewport"); if (!vp || zoomMult<=1) return; isPanning=true; didDrag=false; panStartX=e.clientX; panStartY=e.clientY; scrollStartLeft=vp.scrollLeft; scrollStartTop=vp.scrollTop; });
+    readerBody.addEventListener("mousedown", (e) => { const vp = document.getElementById("img-viewport"); if (!vp || zoomMult<=1 || loupeEnabled) return; isPanning=true; didDrag=false; panStartX=e.clientX; panStartY=e.clientY; scrollStartLeft=vp.scrollLeft; scrollStartTop=vp.scrollTop; });
     document.addEventListener("mousemove", (e) => { if (!isPanning) return; const vp = document.getElementById("img-viewport"); if (!vp) return; const dx=e.clientX-panStartX, dy=e.clientY-panStartY; if (Math.abs(dx)>4||Math.abs(dy)>4) didDrag=true; vp.scrollLeft=scrollStartLeft-dx; vp.scrollTop=scrollStartTop-dy; });
     document.addEventListener("mouseup", () => { isPanning = false; });
     readerBody.addEventListener("touchstart", (e) => { swipeStartX = e.changedTouches[0].screenX; }, {passive:true});
