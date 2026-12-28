@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Olivia's Story World - Interactive Children's Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/globe.gl"></script>
@@ -16,13 +16,13 @@
     :root {
       --paper-cream: #fdfaf3;
       --ink-espresso: #3b2618;
-      --gold-trim: rgba(217, 167, 96, 0.52);
+      --gold-trim: rgba(217, 167, 96, 0.48);
     }
     body {
       font-family: 'Nunito', sans-serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(254, 215, 170, 0.55), transparent 45%),
-        radial-gradient(circle at 84% 20%, rgba(186, 230, 253, 0.45), transparent 48%),
+        radial-gradient(circle at 18% 12%, rgba(254, 215, 170, 0.52), transparent 45%),
+        radial-gradient(circle at 84% 20%, rgba(186, 230, 253, 0.42), transparent 48%),
         linear-gradient(180deg, #f3e8d8 0%, #e4d4be 100%);
       color: var(--ink-espresso);
       overflow-x: hidden;
@@ -32,11 +32,11 @@
       letter-spacing: 0.01em;
     }
     .glass-panel {
-      background: rgba(253, 250, 243, 0.92);
+      background: rgba(253, 250, 243, 0.90);
       backdrop-filter: blur(14px);
       border: 1px solid var(--gold-trim);
       box-shadow:
-        0 14px 34px rgba(58, 42, 29, 0.16),
+        0 12px 28px rgba(58, 42, 29, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
     #world-bg {
@@ -54,15 +54,24 @@
       position: fixed;
       inset: 0;
       z-index: -10;
-      background: radial-gradient(circle at 50% 45%, rgba(253, 246, 234, 0.55), rgba(214, 198, 177, 0.88));
-      backdrop-filter: blur(10px);
+      background: radial-gradient(circle at 50% 48%, rgba(253, 246, 234, 0.42), rgba(196, 182, 162, 0.78));
+      backdrop-filter: blur(8px);
       transition: background 0.65s ease;
       pointer-events: none;
     }
 
-    /* Right Slide-Over Drawer (light parchment so text stays crisp) */
+    /* Subtle vignette for globe immersion */
+    #globe-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle at 50% 52%, transparent 46%, rgba(59, 38, 24, 0.16) 100%);
+    }
+
+    /* Right Slide-Over Drawer */
     #story-drawer {
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
     }
     #story-drawer.drawer-closed {
       transform: translateX(106%);
@@ -76,7 +85,7 @@
     }
     .stamp-badge {
       border: 2px dashed rgba(180, 83, 9, 0.55);
-      transform: rotate(-3deg);
+      transform: rotate(-2.5deg);
     }
 
     .bookshelf-cabinet {
@@ -136,14 +145,63 @@
     .anim-next { animation: turnNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-prev { animation: turnPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .globe-pin {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 9999px;
-      background: rgba(253, 250, 243, 0.97); border: 2px solid #d97706;
-      box-shadow: 0 8px 20px rgba(58, 42, 29, 0.30);
-      font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 600; color: #4a2e16;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px;
+      background: rgba(253, 250, 243, 0.94); border: 1.5px solid rgba(217, 119, 6, 0.78);
+      box-shadow: 0 6px 16px rgba(58, 42, 29, 0.24);
+      font-family: 'Fredoka', sans-serif; font-size: 11.5px; font-weight: 600; color: #4a2e16;
       white-space: nowrap; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
       pointer-events: auto;
     }
-    .globe-pin:hover { transform: scale(1.13); background: #fff4d8; }
+    .globe-pin:hover { transform: scale(1.1); background: #fff4d8; }
+
+    /* Mobile single-line HUD & safe spacing */
+    @media (max-width: 639px) {
+      #shelf-header {
+        top: calc(env(safe-area-inset-top, 0px) + 8px);
+        left: 8px;
+        right: 8px;
+      }
+      #shelf-header .brand-badge {
+        padding: 6px 9px;
+        gap: 5px;
+      }
+      #shelf-header .brand-font {
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+      #shelf-header .nav-pill {
+        padding: 3px;
+        gap: 2px;
+      }
+      #btn-view-globe, #btn-view-shelf, #btn-view-games {
+        padding: 5px 7px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      #season-switcher {
+        top: calc(env(safe-area-inset-top, 0px) + 56px);
+        left: 8px;
+        max-width: calc(100vw - 16px);
+        overflow-x: auto;
+        padding: 4px 6px;
+        gap: 2px;
+      }
+      #season-switcher button {
+        padding: 3px 7px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .globe-pin {
+        font-size: 10px;
+        padding: 3px 7px;
+      }
+      #globe-hint {
+        left: 10px;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+        font-size: 10.5px;
+        padding: 5px 10px;
+      }
+    }
 
     /* Story World Game Styles */
     .puzzle-grid {
@@ -175,25 +233,32 @@
 
   <!-- Floating Minimal Top HUD -->
   <header id="shelf-header" class="fixed top-3 left-3 right-3 sm:top-4 sm:left-6 sm:right-6 z-40 pointer-events-none">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <button type="button" onclick="switchMainView('globe')" class="pointer-events-auto glass-panel rounded-full px-3.5 py-2 flex items-center gap-2.5 text-left hover:bg-[#fff9f0] transition">
-        <span class="text-xl">🌍</span>
-        <span class="brand-font text-base sm:text-lg font-bold text-[#4a2e16] leading-none">Olivia's Story World</span>
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <button type="button" onclick="switchMainView('globe')" class="brand-badge pointer-events-auto glass-panel rounded-full px-3 sm:px-3.5 py-2 flex items-center gap-2 text-left hover:bg-[#fff9f0] transition shrink-0">
+        <span class="text-lg sm:text-xl leading-none">🌍</span>
+        <span class="brand-font text-sm sm:text-lg font-bold text-[#4a2e16] leading-none whitespace-nowrap">
+          <span class="hidden sm:inline">Olivia's Story World</span>
+          <span class="sm:hidden">Story World</span>
+        </span>
       </button>
 
-      <div class="pointer-events-auto glass-panel rounded-full p-1 flex items-center gap-1">
-        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition">🌍 Globe</button>
-        <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition">📚 Shelf &amp; Author</button>
-        <button id="btn-view-games" onclick="switchMainView('games')" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition">
+      <div class="nav-pill pointer-events-auto glass-panel rounded-full p-1 flex items-center gap-0.5 sm:gap-1 shrink-0">
+        <button id="btn-view-globe" onclick="switchMainView('globe')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap">🌍 Globe</button>
+        <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap">
+          <span class="hidden sm:inline">📚 Shelf &amp; Author</span>
+          <span class="sm:hidden">📚 Shelf</span>
+        </button>
+        <button id="btn-view-games" onclick="switchMainView('games')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap">
           🎮 <span id="header-crown-count" class="px-1.5 py-0.5 rounded-full bg-amber-300/90 text-amber-950 text-[10px]">0</span>
         </button>
-        <button type="button" onclick="loadBooksFromDrive()" title="Sync Google Drive" class="px-2.5 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16] hover:bg-amber-100/70 transition">🔄</button>
+        <button type="button" onclick="loadBooksFromDrive()" title="Sync Google Drive" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16] hover:bg-amber-100/70 transition">🔄</button>
       </div>
     </div>
   </header>
 
-  <!-- Full-Screen Globe with Glowing Arcs + Right Slide-Over Drawer -->
+  <!-- Full-Screen Globe with Soft Routes + Right Slide-Over Drawer -->
   <section id="globe-view" class="relative w-screen h-screen overflow-hidden">
+    <div id="globe-vignette"></div>
     <div id="season-particles" class="pointer-events-none absolute inset-0 z-10 overflow-hidden"></div>
 
     <div id="season-switcher" class="absolute top-20 left-4 sm:left-6 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
@@ -207,7 +272,7 @@
     <div id="globe-container" class="w-full h-full"></div>
 
     <div id="globe-hint" class="pointer-events-none absolute bottom-5 left-5 z-20 px-3.5 py-1.5 rounded-full glass-panel text-xs font-bold text-[#6d4c30]">
-      Drag to spin · Glowing arcs connect stories · Tap a pin
+      Drag to spin · Soft routes connect stories · Tap a pin
     </div>
 
     <aside id="story-drawer" class="drawer-closed fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#fbf6ee] border-l border-[#dfc9ac] shadow-2xl flex flex-col overflow-y-auto text-[#3b2618]">
@@ -252,6 +317,7 @@
               <button onclick="setLanguageFilter('EN')" id="lang-EN" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">English</button>
               <button onclick="setLanguageFilter('ZH')" id="lang-ZH" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60">中文</button>
             </div>
+            <button type="button" onclick="loadBooksFromDrive()" class="sm:hidden px-3 py-1.5 rounded-xl bg-[#efe2d0] text-[#4a2e16] text-xs font-extrabold">🔄 Sync</button>
           </div>
         </div>
       </section>
@@ -563,20 +629,20 @@
       stopSeasonAmbient();
       if (!layer || currentMainView !== "globe" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const spawn = () => {
-        if (layer.childElementCount > 18) return;
+        if (layer.childElementCount > 16) return;
         const el = document.createElement("span"); el.textContent = theme.glyphs[Math.floor(Math.random() * theme.glyphs.length)];
-        el.style.cssText = `position:absolute;top:-24px;left:${Math.random()*100}%;font-size:${14+Math.random()*12}px;opacity:${0.45+Math.random()*0.4};transition:transform 7s linear,opacity 7s linear;`;
+        el.style.cssText = `position:absolute;top:-24px;left:${Math.random()*100}%;font-size:${14+Math.random()*11}px;opacity:${0.38+Math.random()*0.32};transition:transform 8s linear,opacity 8s linear;`;
         layer.appendChild(el);
-        requestAnimationFrame(() => { el.style.transform = `translate(${(Math.random()-0.5)*140}px,${window.innerHeight+60}px) rotate(${Math.random()*240}deg)`; el.style.opacity = "0"; });
-        setTimeout(() => el.remove(), 7200);
+        requestAnimationFrame(() => { el.style.transform = `translate(${(Math.random()-0.5)*120}px,${window.innerHeight+60}px) rotate(${Math.random()*220}deg)`; el.style.opacity = "0"; });
+        setTimeout(() => el.remove(), 8200);
       };
-      for (let i = 0; i < 6; i++) setTimeout(spawn, i * 350);
-      seasonTimer = setInterval(spawn, 1100);
+      for (let i = 0; i < 5; i++) setTimeout(spawn, i * 400);
+      seasonTimer = setInterval(spawn, 1300);
     }
     function setSeason(mode) { currentSeasonMode = mode; document.querySelectorAll("#season-switcher button").forEach(btn => { btn.className = btn.dataset.season === mode ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white" : "px-2.5 py-1 rounded-full hover:bg-amber-100/70"; }); applySeasonAmbient(mode); }
     function switchMainView(view) {
       closeStoryDrawer(); currentMainView = view;
-      const activeCls = "px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition", idleCls = "px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition";
+      const activeCls = "px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap", idleCls = "px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap";
       document.getElementById("globe-view").classList.toggle("hidden", view !== "globe");
       document.getElementById("shelf-view").classList.toggle("hidden", view !== "shelf");
       document.getElementById("games-view").classList.toggle("hidden", view !== "games");
@@ -647,16 +713,23 @@
     }
     function initStoryGlobe(books) {
       const container = document.getElementById("globe-container"); if (!container || typeof Globe !== "function") return;
+      const isMobile = window.innerWidth < 640;
       const pins = books.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }));
       if (!globeInstance) {
-        globeInstance = Globe()(container).globeImageUrl("./globe-texture.jpeg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#fde68a").atmosphereAltitude(0.16);
+        globeInstance = Globe()(container).globeImageUrl("./globe-texture.jpeg").backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#fde68a").atmosphereAltitude(0.14);
         globeInstance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        globeInstance.controls().autoRotateSpeed = 0.45; globeInstance.controls().enableZoom = true; globeInstance.controls().minDistance = 210; globeInstance.controls().maxDistance = 420;
-        globeInstance.pointOfView({ lat: 32, lng: -35, altitude: 2.35 });
+        globeInstance.controls().autoRotateSpeed = 0.35; globeInstance.controls().enableZoom = true; globeInstance.controls().minDistance = 215; globeInstance.controls().maxDistance = 450;
+        globeInstance.pointOfView({ lat: 34, lng: -45, altitude: isMobile ? 2.85 : 2.35 });
       }
       const arcs = pins.slice(0, -1).map((pin, i) => ({ startLat: pin.lat, startLng: pin.lng, endLat: pins[i + 1].lat, endLng: pins[i + 1].lng }));
-      globeInstance.arcsData(arcs).arcColor(() => ["#d97706", "#0284c7"]).arcDashLength(0.45).arcDashGap(0.25).arcDashAnimateTime(2600).arcStroke(1.0);
-      globeInstance.htmlElementsData(pins).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.06).htmlElement(d => {
+      globeInstance
+        .arcsData(arcs)
+        .arcColor(() => ["rgba(217, 119, 6, 0.30)", "rgba(2, 132, 199, 0.28)"])
+        .arcDashLength(0.18)
+        .arcDashGap(0.45)
+        .arcDashAnimateTime(10500)
+        .arcStroke(0.42);
+      globeInstance.htmlElementsData(pins).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.055).htmlElement(d => {
         const btn = document.createElement("button"); btn.className = "globe-pin"; btn.textContent = `${d.icon} ${d.place}`; btn.title = d.book.title || "Open story";
         btn.onmouseenter = () => { if (globeInstance) globeInstance.controls().autoRotate = false; setWorldBackdrop(d.book.coverUrl, "rgba(246, 239, 228, 0.78)"); };
         btn.onmouseleave = () => { if (globeInstance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) globeInstance.controls().autoRotate = true; setWorldBackdrop(null); };
