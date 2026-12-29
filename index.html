@@ -27,18 +27,40 @@
       color: var(--ink-espresso);
       overflow-x: hidden;
     }
-    h1, h2, h3, .editorial-title {
-      font-family: 'Lora', Georgia, serif;
-      letter-spacing: -0.01em;
+
+    /* Unified Globe typography across Globe, Shelf, Games & Game Stage */
+    h1, h2, h3, .editorial-title,
+    #shelf-view :is(h1, h2, h3, button),
+    #games-view :is(h1, h2, h3, button),
+    #game-stage :is(h1, h2, h3, button) {
+      font-family: 'Fredoka', 'Baloo 2', sans-serif;
+      letter-spacing: 0.01em;
     }
+
     .glass-panel {
-      background: rgba(253, 250, 243, 0.86);
+      background: rgba(253, 250, 243, 0.84);
       backdrop-filter: blur(12px);
       border: 1px solid var(--gold-trim);
       box-shadow:
         0 10px 26px rgba(58, 42, 29, 0.12),
         inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
+
+    /* Frosted Glass Top Header */
+    .frosted-header {
+      background: rgba(253, 250, 243, 0.72);
+      backdrop-filter: blur(16px) saturate(1.25);
+      -webkit-backdrop-filter: blur(16px) saturate(1.25);
+      border-bottom: 1px solid rgba(217, 167, 96, 0.28);
+      box-shadow: 0 8px 28px rgba(58, 42, 29, 0.08);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+    body.night-mode .frosted-header {
+      background: rgba(11, 19, 43, 0.72);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 8px 28px rgba(2, 6, 23, 0.35);
+    }
+
     #world-bg {
       position: fixed;
       inset: 0;
@@ -66,9 +88,7 @@
       transition: opacity 0.7s ease;
       pointer-events: none;
     }
-    body.night-mode #starfield-canvas {
-      opacity: 1;
-    }
+    body.night-mode #starfield-canvas { opacity: 1; }
     #globe-vignette {
       position: absolute;
       inset: 0;
@@ -78,29 +98,31 @@
       transition: background 0.6s ease;
     }
 
-    /* Brand Title: Pink-Purple Fredoka Bubble */
+    /* Brand Title: Larger Pink-Purple Fredoka Bubble */
     #brand-title-btn {
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
-      background: linear-gradient(135deg, #c056a8 0%, #9333ea 55%, #7c3aed 100%);
+      background: linear-gradient(135deg, #d946ef 0%, #9333ea 55%, #ec4899 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 2px 0 rgba(255, 250, 240, 0.92)) drop-shadow(0 6px 14px rgba(124, 58, 237, 0.18));
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 250, 240, 0.94)) drop-shadow(0 6px 16px rgba(147, 51, 234, 0.22));
     }
     body.night-mode #brand-title-btn {
-      background: linear-gradient(135deg, #f9a8d4 0%, #c4b5fd 60%, #e9d5ff 100%);
+      background: linear-gradient(135deg, #f9a8d4 0%, #c4b5fd 60%, #f5d0fe 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 2px 12px rgba(15, 23, 42, 0.85));
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(15, 23, 42, 0.88));
     }
 
     /* Unified Minimal Nav */
     .nav-link-btn {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Fredoka', 'Baloo 2', sans-serif;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 16px;
       color: #4a2e16;
       background: transparent;
       border: none;
@@ -108,14 +130,12 @@
       position: relative;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
+      transition: color 0.22s ease, opacity 0.22s ease;
     }
     .nav-link-btn::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       height: 2px;
       border-radius: 999px;
       background: #b45309;
@@ -129,14 +149,14 @@
     /* Enlarged DynaPuff Globe Nav */
     #btn-view-globe {
       font-family: 'DynaPuff', 'Fredoka', sans-serif;
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: 0.01em;
       padding: 4px 6px;
     }
 
     body.night-mode .nav-link-btn {
-      color: rgba(241, 245, 249, 0.92);
+      color: rgba(241, 245, 249, 0.94);
       text-shadow: 0 1px 8px rgba(15, 23, 42, 0.65);
     }
     body.night-mode .nav-link-btn::after { background: #fcd34d; }
@@ -152,16 +172,14 @@
       color: #cbd5e1;
     }
 
-    /* Fixed top barrier so scrolling Shelf/Games never overlaps the header */
-    .page-top-barrier {
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      height: 84px;
-      margin-top: -128px;
-      margin-bottom: 12px;
-      background: linear-gradient(180deg, #efe5d5 68%, rgba(239, 229, 213, 0) 100%);
-      pointer-events: none;
+    /* Translucent backdrop for Shelf & Games so immersion stays intact while preventing overlap */
+    #shelf-view, #games-view {
+      background: linear-gradient(180deg, rgba(243, 232, 216, 0.72) 0%, rgba(228, 212, 190, 0.78) 100%);
+      backdrop-filter: blur(6px);
+    }
+    body.night-mode #shelf-view,
+    body.night-mode #games-view {
+      background: radial-gradient(circle at 50% 25%, rgba(23, 37, 84, 0.68), rgba(11, 19, 43, 0.84));
     }
 
     /* Right Slide-Over Drawer + Night Mode Light Text */
@@ -171,10 +189,7 @@
       border-left: 1px solid #dfc9ac;
       color: #3b2618;
     }
-    #story-drawer .drawer-header {
-      background: #fbf6ee;
-      border-bottom: 1px solid #ead9c3;
-    }
+    #story-drawer .drawer-header { background: #fbf6ee; border-bottom: 1px solid #ead9c3; }
     #story-drawer .drawer-close-btn { background: #efe2d0; color: #4a2e16; }
     #story-drawer .drawer-close-btn:hover { background: #e2cfb5; }
     #story-drawer .drawer-cover-frame { border: 2px solid #e2cfb5; background: #ffffff; }
@@ -189,26 +204,14 @@
       color: #f1f5f9;
       box-shadow: -18px 0 44px rgba(2, 6, 23, 0.72);
     }
-    body.night-mode #story-drawer .drawer-header {
-      background: rgba(15, 23, 42, 0.96);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-    }
-    body.night-mode #story-drawer #drawer-place {
-      border-color: rgba(252, 211, 77, 0.55);
-      background: rgba(252, 211, 77, 0.14);
-      color: #fde68a;
-    }
+    body.night-mode #story-drawer .drawer-header { background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid rgba(148, 163, 184, 0.22); }
+    body.night-mode #story-drawer #drawer-place { border-color: rgba(252, 211, 77, 0.55); background: rgba(252, 211, 77, 0.14); color: #fde68a; }
     body.night-mode #story-drawer #drawer-title { color: #f8fafc; }
     body.night-mode #story-drawer #drawer-meta { color: #93c5fd; }
-    body.night-mode #story-drawer p,
-    body.night-mode #story-drawer .drawer-desc-text { color: #cbd5e1; }
+    body.night-mode #story-drawer p, body.night-mode #story-drawer .drawer-desc-text { color: #cbd5e1; }
     body.night-mode #story-drawer .drawer-close-btn { background: rgba(51, 65, 85, 0.9); color: #f8fafc; }
     body.night-mode #story-drawer .drawer-cover-frame { border-color: rgba(148, 163, 184, 0.35); background: #0f172a; }
-    body.night-mode #story-drawer #drawer-open-btn {
-      background: #334155;
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-    }
+    body.night-mode #story-drawer #drawer-open-btn { background: #334155; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.35); }
 
     .bookshelf-cabinet {
       background:
@@ -265,10 +268,10 @@
 
     /* Enlarged Baloo 2 Globe Pins + Focus Dimming */
     .globe-pin {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 9999px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 15px; border-radius: 9999px;
       background: rgba(253, 250, 243, 0.96); border: 2px solid rgba(217, 119, 6, 0.80);
       box-shadow: 0 8px 20px rgba(58, 42, 29, 0.26);
-      font-family: 'Baloo 2', 'Nunito', sans-serif; font-size: 15px; font-weight: 700; color: #3b2618;
+      font-family: 'Baloo 2', 'Fredoka', sans-serif; font-size: 16px; font-weight: 700; color: #3b2618;
       white-space: nowrap; cursor: pointer;
       transition: transform 0.24s ease, opacity 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
       pointer-events: auto;
@@ -283,27 +286,18 @@
     }
 
     @media (max-width: 639px) {
-      #shelf-header {
-        top: calc(env(safe-area-inset-top, 0px) + 10px);
-        left: 12px;
-        right: 12px;
-      }
-      #brand-title-btn { font-size: 23px; }
-      #btn-view-globe { font-size: 16px; }
-      .nav-link-btn { font-size: 14px; }
+      #brand-title-btn { font-size: 26px; }
+      #btn-view-globe { font-size: 17.5px; }
+      .nav-link-btn { font-size: 14.5px; }
       #daynight-switcher {
-        top: calc(env(safe-area-inset-top, 0px) + 90px);
+        top: calc(env(safe-area-inset-top, 0px) + 104px);
         left: 12px;
         padding: 3px 6px;
       }
       .globe-pin {
-        font-size: 12.5px;
-        padding: 5px 11px;
+        font-size: 13px;
+        padding: 5px 12px;
         gap: 4px;
-      }
-      .page-top-barrier {
-        height: 112px;
-        margin-top: -128px;
       }
       #globe-hint {
         left: 12px;
@@ -341,27 +335,27 @@
   <canvas id="starfield-canvas"></canvas>
   <div id="loupe-box"></div>
 
-  <!-- Floating Editorial Top HUD -->
-  <header id="shelf-header" class="fixed top-3 left-3 right-3 sm:top-5 sm:left-7 sm:right-7 z-40 pointer-events-none">
+  <!-- Frosted Glass Top HUD (two-row on mobile so title stays large & prominent) -->
+  <header id="shelf-header" class="frosted-header fixed top-0 left-0 right-0 z-40 px-3 py-3 sm:px-7 sm:py-4">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
       <button
         id="brand-title-btn"
         type="button"
         onclick="switchMainView('globe')"
-        class="pointer-events-auto flex items-center gap-2 sm:gap-2.5 text-2xl sm:text-4xl font-bold hover:opacity-90 transition shrink-0 bg-transparent border-0 p-0 text-left"
+        class="flex items-center gap-2 sm:gap-3 text-2xl sm:text-5xl font-bold hover:opacity-92 transition shrink-0 bg-transparent border-0 p-0 text-left"
       >
-        <span class="text-amber-500 text-xl sm:text-3xl leading-none">✦</span>
+        <span class="text-amber-500 text-xl sm:text-4xl leading-none">✦</span>
         <span class="whitespace-nowrap">Olivia's Story World</span>
       </button>
 
-      <nav class="pointer-events-auto flex items-center gap-4 sm:gap-6 shrink-0">
+      <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
         <button id="btn-view-globe" onclick="switchMainView('globe')" class="nav-link-btn is-active" aria-label="Globe">Globe</button>
         <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="nav-link-btn" aria-label="Shelf">Shelf</button>
         <button id="btn-view-games" onclick="switchMainView('games')" class="nav-link-btn flex items-center gap-1.5" aria-label="Games">
           <span>Games</span>
           <span id="header-crown-count" class="px-1.5 py-0.5 rounded-full bg-amber-300/90 text-amber-950 font-sans font-extrabold text-[10px] leading-none">0</span>
         </button>
-        <button type="button" onclick="loadBooksFromDrive()" title="Sync Google Drive" class="nav-link-btn hidden sm:inline-flex items-center text-sm opacity-75 hover:opacity-100">↻ Sync</button>
+        <button type="button" onclick="loadBooksFromDrive()" title="Sync Google Drive" class="nav-link-btn hidden sm:inline-flex items-center text-sm opacity-80 hover:opacity-100">↻ Sync</button>
       </nav>
     </div>
   </header>
@@ -370,7 +364,7 @@
   <section id="globe-view" class="relative w-screen h-screen overflow-hidden">
     <div id="globe-vignette"></div>
 
-    <div id="daynight-switcher" class="absolute top-20 left-4 sm:left-7 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
+    <div id="daynight-switcher" class="absolute top-24 sm:top-28 left-4 sm:left-7 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
       <button data-tod="auto" onclick="setGlobeTimeOfDay('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
       <button data-tod="day" onclick="setGlobeTimeOfDay('day')" class="tod-idle px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Day">☀️</button>
       <button data-tod="night" onclick="setGlobeTimeOfDay('night')" class="tod-idle px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Night">🌙</button>
@@ -394,7 +388,7 @@
         <div>
           <h2 id="drawer-title" class="text-2xl font-bold leading-snug"></h2>
           <p id="drawer-meta" class="text-xs font-bold mt-1 opacity-80"></p>
-          <p class="text-sm mt-3 leading-relaxed opacity-90">Open Olivia's illustrated book with audiobook support or jump into the matching adventure game.</p>
+          <p class="drawer-desc-text text-sm mt-3 leading-relaxed">Open Olivia's illustrated book with audiobook support or jump into the matching adventure game.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <button id="drawer-open-btn" type="button" class="px-4 py-3 rounded-2xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-sm font-extrabold transition shadow-md">📖 Open Book →</button>
@@ -405,8 +399,7 @@
   </section>
 
   <!-- Shelf + Author Bio View -->
-  <main id="shelf-view" class="hidden fixed inset-0 overflow-y-auto pt-32 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-[#efe5d5]">
-    <div class="page-top-barrier"></div>
+  <main id="shelf-view" class="hidden fixed inset-0 overflow-y-auto pt-36 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-6">
       <section class="glass-panel rounded-3xl p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-5 rounded-2xl overflow-hidden border-2 border-pink-300/80 bg-white shadow-sm">
@@ -442,8 +435,7 @@
   </main>
 
   <!-- Games Hub -->
-  <main id="games-view" class="hidden fixed inset-0 overflow-y-auto pt-32 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-[#efe5d5]">
-    <div class="page-top-barrier"></div>
+  <main id="games-view" class="hidden fixed inset-0 overflow-y-auto pt-36 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-6">
       <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -464,7 +456,7 @@
 
   <!-- Game Stage -->
   <section id="game-stage" class="hidden fixed inset-0 z-50 bg-[#f6efe4] w-screen h-screen flex flex-col overflow-hidden">
-    <div class="px-3 sm:px-6 py-2.5 glass-panel border-b border-[#e3d2bc] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+    <div class="px-3 sm:px-6 py-2.5 frosted-header flex flex-wrap items-center justify-between gap-2.5 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="closeStoryGame()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs sm:text-sm font-extrabold transition shrink-0 shadow-xs">← Back</button>
         <div class="min-w-0">
@@ -483,7 +475,7 @@
 
   <!-- Reader -->
   <section id="reader-view" class="hidden fixed inset-0 z-50 bg-[#f6efe4] w-screen h-screen flex flex-col overflow-hidden">
-    <div class="px-3 sm:px-6 py-2.5 glass-panel border-b border-[#e3d2bc] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+    <div class="px-3 sm:px-6 py-2.5 frosted-header flex flex-wrap items-center justify-between gap-2.5 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="closeReader()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs sm:text-sm font-extrabold transition shrink-0 shadow-xs">← Back</button>
         <div class="min-w-0">
@@ -529,7 +521,7 @@
     function buildSimplePuzzleSvg(bgHex, cardHex, labels) {
       const boxes = labels.map((item, i) => `
         <rect x="34" y="${44 + i * 112}" width="332" height="84" rx="20" fill="${cardHex}" stroke="${item.stroke}" stroke-width="3"/>
-        <text x="200" y="${98 + i * 112}" font-family="Lora,serif" font-size="28" font-weight="700" fill="${item.color}" text-anchor="middle">${item.text}</text>
+        <text x="200" y="${98 + i * 112}" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="${item.color}" text-anchor="middle">${item.text}</text>
       `).join("");
       return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bgHex}"/>${boxes}</svg>`);
     }
