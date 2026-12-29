@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=DynaPuff:wght@500;600;700&family=Fredoka:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -32,7 +32,7 @@
       letter-spacing: -0.01em;
     }
     .glass-panel {
-      background: rgba(253, 250, 243, 0.84);
+      background: rgba(253, 250, 243, 0.86);
       backdrop-filter: blur(12px);
       border: 1px solid var(--gold-trim);
       box-shadow:
@@ -78,7 +78,25 @@
       transition: background 0.6s ease;
     }
 
-    /* Unified Minimal Nav (no heavy outer box) */
+    /* Brand Title: Pink-Purple Fredoka Bubble */
+    #brand-title-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c056a8 0%, #9333ea 55%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 250, 240, 0.92)) drop-shadow(0 6px 14px rgba(124, 58, 237, 0.18));
+    }
+    body.night-mode #brand-title-btn {
+      background: linear-gradient(135deg, #f9a8d4 0%, #c4b5fd 60%, #e9d5ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(15, 23, 42, 0.85));
+    }
+
+    /* Unified Minimal Nav */
     .nav-link-btn {
       font-family: 'Lora', Georgia, serif;
       font-weight: 600;
@@ -90,7 +108,7 @@
       position: relative;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.22s ease, opacity 0.22s ease;
+      transition: color 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
     }
     .nav-link-btn::after {
       content: "";
@@ -105,40 +123,48 @@
       transform-origin: center;
       transition: transform 0.22s ease;
     }
-    .nav-link-btn:hover {
-      opacity: 0.78;
-    }
-    .nav-link-btn.is-active::after {
-      transform: scaleX(1);
+    .nav-link-btn:hover { opacity: 0.82; }
+    .nav-link-btn.is-active::after { transform: scaleX(1); }
+
+    /* Enlarged DynaPuff Globe Nav */
+    #btn-view-globe {
+      font-family: 'DynaPuff', 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 4px 6px;
     }
 
-    /* Night mode top bar & nav */
-    body.night-mode #brand-title-btn {
-      color: #f8fafc;
-      text-shadow: 0 2px 14px rgba(15, 23, 42, 0.75);
-    }
     body.night-mode .nav-link-btn {
-      color: rgba(241, 245, 249, 0.90);
+      color: rgba(241, 245, 249, 0.92);
       text-shadow: 0 1px 8px rgba(15, 23, 42, 0.65);
     }
-    body.night-mode .nav-link-btn::after {
-      background: #fcd34d;
-    }
+    body.night-mode .nav-link-btn::after { background: #fcd34d; }
     body.night-mode #daynight-switcher {
       background: rgba(15, 23, 42, 0.72);
       border-color: rgba(148, 163, 184, 0.35);
       color: #e2e8f0;
     }
-    body.night-mode #daynight-switcher button.tod-idle:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
+    body.night-mode #daynight-switcher button.tod-idle:hover { background: rgba(255, 255, 255, 0.12); }
     body.night-mode #globe-hint {
       background: rgba(15, 23, 42, 0.70);
       border-color: rgba(148, 163, 184, 0.30);
       color: #cbd5e1;
     }
 
-    /* Right Slide-Over Drawer */
+    /* Fixed top barrier so scrolling Shelf/Games never overlaps the header */
+    .page-top-barrier {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      height: 84px;
+      margin-top: -128px;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #efe5d5 68%, rgba(239, 229, 213, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* Right Slide-Over Drawer + Night Mode Light Text */
     #story-drawer {
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, background-color 0.4s ease, color 0.4s ease;
       background: #fbf6ee;
@@ -149,43 +175,13 @@
       background: #fbf6ee;
       border-bottom: 1px solid #ead9c3;
     }
-    #story-drawer .drawer-close-btn {
-      background: #efe2d0;
-      color: #4a2e16;
-    }
-    #story-drawer .drawer-close-btn:hover {
-      background: #e2cfb5;
-    }
-    #story-drawer .drawer-cover-frame {
-      border: 2px solid #e2cfb5;
-      background: #ffffff;
-    }
-    #story-drawer .drawer-title-text { color: #4a2e16; }
-    #story-drawer .drawer-meta-text { color: #7c5836; }
-    #story-drawer .drawer-desc-text { color: #5c3c20; }
-    #story-drawer .drawer-open-btn {
-      background: #4a2e16;
-      color: #ffffff;
-    }
-    #story-drawer .drawer-open-btn:hover {
-      background: #633f20;
-    }
-    #story-drawer.drawer-closed {
-      transform: translateX(106%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    #story-drawer.drawer-open {
-      transform: translateX(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .stamp-badge {
-      border: 2px dashed rgba(180, 83, 9, 0.55);
-      transform: rotate(-2.5deg);
-    }
+    #story-drawer .drawer-close-btn { background: #efe2d0; color: #4a2e16; }
+    #story-drawer .drawer-close-btn:hover { background: #e2cfb5; }
+    #story-drawer .drawer-cover-frame { border: 2px solid #e2cfb5; background: #ffffff; }
+    #story-drawer.drawer-closed { transform: translateX(106%); opacity: 0; pointer-events: none; }
+    #story-drawer.drawer-open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+    .stamp-badge { border: 2px dashed rgba(180, 83, 9, 0.55); transform: rotate(-2.5deg); }
 
-    /* Night mode drawer */
     body.night-mode #story-drawer {
       background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(16px);
@@ -197,32 +193,21 @@
       background: rgba(15, 23, 42, 0.96);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     }
-    body.night-mode #story-drawer .stamp-badge {
+    body.night-mode #story-drawer #drawer-place {
       border-color: rgba(252, 211, 77, 0.55);
-      background: rgba(252, 211, 77, 0.12);
+      background: rgba(252, 211, 77, 0.14);
       color: #fde68a;
     }
-    body.night-mode #story-drawer .drawer-close-btn {
-      background: rgba(51, 65, 85, 0.85);
-      color: #f1f5f9;
-    }
-    body.night-mode #story-drawer .drawer-close-btn:hover {
-      background: rgba(71, 85, 105, 0.95);
-    }
-    body.night-mode #story-drawer .drawer-cover-frame {
-      border-color: rgba(148, 163, 184, 0.35);
-      background: #0f172a;
-    }
-    body.night-mode #story-drawer .drawer-title-text { color: #f8fafc; }
-    body.night-mode #story-drawer .drawer-meta-text { color: #93c5fd; }
+    body.night-mode #story-drawer #drawer-title { color: #f8fafc; }
+    body.night-mode #story-drawer #drawer-meta { color: #93c5fd; }
+    body.night-mode #story-drawer p,
     body.night-mode #story-drawer .drawer-desc-text { color: #cbd5e1; }
-    body.night-mode #story-drawer .drawer-open-btn {
+    body.night-mode #story-drawer .drawer-close-btn { background: rgba(51, 65, 85, 0.9); color: #f8fafc; }
+    body.night-mode #story-drawer .drawer-cover-frame { border-color: rgba(148, 163, 184, 0.35); background: #0f172a; }
+    body.night-mode #story-drawer #drawer-open-btn {
       background: #334155;
       color: #f8fafc;
       border: 1px solid rgba(148, 163, 184, 0.35);
-    }
-    body.night-mode #story-drawer .drawer-open-btn:hover {
-      background: #475569;
     }
 
     .bookshelf-cabinet {
@@ -245,11 +230,7 @@
       box-shadow: 0 10px 18px rgba(34, 17, 5, 0.45), inset 0 2px 1px rgba(255, 250, 240, 0.65);
       border-radius: 4px;
     }
-    .book-card {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: bottom center;
-      cursor: pointer;
-    }
+    .book-card { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: bottom center; cursor: pointer; }
     .book-card:hover { transform: translateY(-9px) scale(1.025); z-index: 20; }
     .book-cover-box {
       aspect-ratio: 1 / 1;
@@ -282,48 +263,47 @@
     .anim-next { animation: turnNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-prev { animation: turnPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Unified Pin Typography + Focus Dimming */
+    /* Enlarged Baloo 2 Globe Pins + Focus Dimming */
     .globe-pin {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 9999px;
-      background: rgba(253, 250, 243, 0.94); border: 1.5px solid rgba(217, 119, 6, 0.72);
-      box-shadow: 0 6px 16px rgba(58, 42, 29, 0.22);
-      font-family: 'Lora', Georgia, serif; font-size: 12px; font-weight: 600; color: #3b2618;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 9999px;
+      background: rgba(253, 250, 243, 0.96); border: 2px solid rgba(217, 119, 6, 0.80);
+      box-shadow: 0 8px 20px rgba(58, 42, 29, 0.26);
+      font-family: 'Baloo 2', 'Nunito', sans-serif; font-size: 15px; font-weight: 700; color: #3b2618;
       white-space: nowrap; cursor: pointer;
       transition: transform 0.24s ease, opacity 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
       pointer-events: auto;
     }
-    #globe-container.has-pin-focus .globe-pin {
-      opacity: 0.34;
-    }
+    #globe-container.has-pin-focus .globe-pin { opacity: 0.32; }
     #globe-container.has-pin-focus .globe-pin.is-focused {
       opacity: 1;
-      transform: scale(1.16);
+      transform: scale(1.15);
       background: #fff7e3;
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.36);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.40);
       z-index: 30;
     }
 
-    /* Mobile: two-row editorial header so title can stay large and prominent */
     @media (max-width: 639px) {
       #shelf-header {
         top: calc(env(safe-area-inset-top, 0px) + 10px);
         left: 12px;
         right: 12px;
       }
-      #brand-title-btn {
-        font-size: 22px;
-      }
-      .nav-link-btn {
-        font-size: 13.5px;
-      }
+      #brand-title-btn { font-size: 23px; }
+      #btn-view-globe { font-size: 16px; }
+      .nav-link-btn { font-size: 14px; }
       #daynight-switcher {
-        top: calc(env(safe-area-inset-top, 0px) + 86px);
+        top: calc(env(safe-area-inset-top, 0px) + 90px);
         left: 12px;
         padding: 3px 6px;
       }
       .globe-pin {
-        font-size: 10.5px;
-        padding: 3px 8px;
+        font-size: 12.5px;
+        padding: 5px 11px;
+        gap: 4px;
+      }
+      .page-top-barrier {
+        height: 112px;
+        margin-top: -128px;
       }
       #globe-hint {
         left: 12px;
@@ -333,7 +313,6 @@
       }
     }
 
-    /* Story World Game Styles */
     .puzzle-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; max-width: 420px;
       aspect-ratio: 1 / 1; background: linear-gradient(145deg, #5d3a1d, #3d2410); padding: 7px; border-radius: 20px;
@@ -362,14 +341,14 @@
   <canvas id="starfield-canvas"></canvas>
   <div id="loupe-box"></div>
 
-  <!-- Floating Editorial Top HUD (No outer pill boxes, two-row on mobile) -->
+  <!-- Floating Editorial Top HUD -->
   <header id="shelf-header" class="fixed top-3 left-3 right-3 sm:top-5 sm:left-7 sm:right-7 z-40 pointer-events-none">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
       <button
         id="brand-title-btn"
         type="button"
         onclick="switchMainView('globe')"
-        class="pointer-events-auto editorial-title flex items-center gap-2 sm:gap-2.5 text-2xl sm:text-4xl font-bold text-[#3b2618] hover:opacity-85 transition shrink-0 bg-transparent border-0 p-0 text-left"
+        class="pointer-events-auto flex items-center gap-2 sm:gap-2.5 text-2xl sm:text-4xl font-bold hover:opacity-90 transition shrink-0 bg-transparent border-0 p-0 text-left"
       >
         <span class="text-amber-500 text-xl sm:text-3xl leading-none">✦</span>
         <span class="whitespace-nowrap">Olivia's Story World</span>
@@ -387,7 +366,7 @@
     </div>
   </header>
 
-  <!-- Full-Screen Globe + Day/Night + Right Slide-Over Drawer -->
+  <!-- Globe View -->
   <section id="globe-view" class="relative w-screen h-screen overflow-hidden">
     <div id="globe-vignette"></div>
 
@@ -413,12 +392,12 @@
           <img id="drawer-cover" src="" alt="" class="w-full h-full object-cover" />
         </div>
         <div>
-          <h2 id="drawer-title" class="drawer-title-text text-2xl font-bold leading-snug"></h2>
-          <p id="drawer-meta" class="drawer-meta-text text-xs font-bold mt-1"></p>
-          <p class="drawer-desc-text text-sm mt-3 leading-relaxed">Open Olivia's illustrated book with audiobook support or jump into the matching adventure game.</p>
+          <h2 id="drawer-title" class="text-2xl font-bold leading-snug"></h2>
+          <p id="drawer-meta" class="text-xs font-bold mt-1 opacity-80"></p>
+          <p class="text-sm mt-3 leading-relaxed opacity-90">Open Olivia's illustrated book with audiobook support or jump into the matching adventure game.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          <button id="drawer-open-btn" type="button" class="drawer-open-btn px-4 py-3 rounded-2xl text-sm font-extrabold transition shadow-md">📖 Open Book →</button>
+          <button id="drawer-open-btn" type="button" class="px-4 py-3 rounded-2xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-sm font-extrabold transition shadow-md">📖 Open Book →</button>
           <button id="drawer-game-btn" type="button" class="px-4 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-extrabold transition shadow-md">🎮 Play Game</button>
         </div>
       </div>
@@ -426,7 +405,8 @@
   </section>
 
   <!-- Shelf + Author Bio View -->
-  <main id="shelf-view" class="hidden fixed inset-0 overflow-y-auto pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+  <main id="shelf-view" class="hidden fixed inset-0 overflow-y-auto pt-32 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-[#efe5d5]">
+    <div class="page-top-barrier"></div>
     <div class="max-w-7xl mx-auto space-y-6">
       <section class="glass-panel rounded-3xl p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-5 rounded-2xl overflow-hidden border-2 border-pink-300/80 bg-white shadow-sm">
@@ -462,7 +442,8 @@
   </main>
 
   <!-- Games Hub -->
-  <main id="games-view" class="hidden fixed inset-0 overflow-y-auto pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+  <main id="games-view" class="hidden fixed inset-0 overflow-y-auto pt-32 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-[#efe5d5]">
+    <div class="page-top-barrier"></div>
     <div class="max-w-7xl mx-auto space-y-6">
       <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -814,13 +795,9 @@
       }
 
       if (overlay) {
-        if (currentMainView !== "globe") {
-          overlay.style.background = "rgba(246, 239, 228, 0.92)";
-        } else if (resolveTimeOfDay() === "night") {
-          overlay.style.background = "radial-gradient(circle at 50% 44%, #172554 0%, #0b132b 62%, #050814 100%)";
-        } else {
-          overlay.style.background = "radial-gradient(circle at 50% 48%, rgba(253, 246, 234, 0.45), rgba(214, 198, 177, 0.82))";
-        }
+        if (currentMainView !== "globe") overlay.style.background = "rgba(246, 239, 228, 0.92)";
+        else if (resolveTimeOfDay() === "night") overlay.style.background = "radial-gradient(circle at 50% 44%, #172554 0%, #0b132b 62%, #050814 100%)";
+        else overlay.style.background = "radial-gradient(circle at 50% 48%, rgba(253, 246, 234, 0.45), rgba(214, 198, 177, 0.82))";
       }
 
       if (vignette) {
