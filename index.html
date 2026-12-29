@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
       --paper-cream: #fdfaf3;
       --ink-espresso: #3b2618;
-      --gold-trim: rgba(217, 167, 96, 0.48);
+      --gold-trim: rgba(217, 167, 96, 0.42);
     }
     body {
       font-family: 'Nunito', sans-serif;
@@ -27,17 +27,17 @@
       color: var(--ink-espresso);
       overflow-x: hidden;
     }
-    h1, h2, h3, .brand-font {
-      font-family: 'Fredoka', sans-serif;
-      letter-spacing: 0.01em;
+    h1, h2, h3, .editorial-title {
+      font-family: 'Lora', Georgia, serif;
+      letter-spacing: -0.01em;
     }
     .glass-panel {
-      background: rgba(253, 250, 243, 0.90);
-      backdrop-filter: blur(14px);
+      background: rgba(253, 250, 243, 0.84);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--gold-trim);
       box-shadow:
-        0 12px 28px rgba(58, 42, 29, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+        0 10px 26px rgba(58, 42, 29, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     #world-bg {
       position: fixed;
@@ -54,10 +54,20 @@
       position: fixed;
       inset: 0;
       z-index: -10;
-      background: radial-gradient(circle at 50% 48%, rgba(253, 246, 234, 0.42), rgba(196, 182, 162, 0.78));
-      backdrop-filter: blur(8px);
+      background: radial-gradient(circle at 50% 48%, rgba(253, 246, 234, 0.45), rgba(214, 198, 177, 0.82));
       transition: background 0.65s ease;
       pointer-events: none;
+    }
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -9;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    body.night-mode #starfield-canvas {
+      opacity: 1;
     }
     #globe-vignette {
       position: absolute;
@@ -143,15 +153,33 @@
     @keyframes turnPrev { 0% { opacity: 0.35; transform: translateX(-22px) scale(0.985); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
     .anim-next { animation: turnNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-prev { animation: turnPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Unified Pin Typography + Focus Dimming */
     .globe-pin {
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px;
-      background: rgba(253, 250, 243, 0.94); border: 1.5px solid rgba(217, 119, 6, 0.78);
-      box-shadow: 0 6px 16px rgba(58, 42, 29, 0.24);
-      font-family: 'Fredoka', sans-serif; font-size: 11.5px; font-weight: 600; color: #4a2e16;
-      white-space: nowrap; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 9999px;
+      background: rgba(253, 250, 243, 0.94); border: 1.5px solid rgba(217, 119, 6, 0.72);
+      box-shadow: 0 6px 16px rgba(58, 42, 29, 0.22);
+      font-family: 'Lora', Georgia, serif; font-size: 12px; font-weight: 600; color: #3b2618;
+      white-space: nowrap; cursor: pointer;
+      transition: transform 0.24s ease, opacity 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
       pointer-events: auto;
     }
-    .globe-pin:hover { transform: scale(1.1); background: #fff4d8; }
+    #globe-container.has-pin-focus .globe-pin {
+      opacity: 0.34;
+    }
+    #globe-container.has-pin-focus .globe-pin.is-focused {
+      opacity: 1;
+      transform: scale(1.16);
+      background: #fff7e3;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.36);
+      z-index: 30;
+    }
+
+    /* Night mode subtle readability for top title */
+    body.night-mode #brand-title-btn {
+      color: #f8fafc;
+      text-shadow: 0 2px 12px rgba(15, 23, 42, 0.65);
+    }
 
     /* Mobile single-line HUD & safe spacing */
     @media (max-width: 639px) {
@@ -160,13 +188,9 @@
         left: 8px;
         right: 8px;
       }
-      #shelf-header .brand-badge {
-        padding: 6px 9px;
-        gap: 5px;
-      }
-      #shelf-header .brand-font {
-        font-size: 11.5px;
-        white-space: nowrap;
+      #brand-title-btn {
+        font-size: 15.5px;
+        gap: 6px;
       }
       #shelf-header .nav-pill {
         padding: 3px;
@@ -177,23 +201,14 @@
         font-size: 11px;
         white-space: nowrap;
       }
-      #globe-controls {
+      #daynight-switcher {
         top: calc(env(safe-area-inset-top, 0px) + 54px);
         left: 8px;
-        right: 8px;
-      }
-      #season-switcher, #daynight-switcher {
         padding: 3px 6px;
-        gap: 2px;
-      }
-      #season-switcher button, #daynight-switcher button {
-        padding: 3px 7px;
-        font-size: 11px;
-        white-space: nowrap;
       }
       .globe-pin {
-        font-size: 10px;
-        padding: 3px 7px;
+        font-size: 10.5px;
+        padding: 3px 8px;
       }
       #globe-hint {
         left: 10px;
@@ -222,23 +237,27 @@
     @keyframes crownBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.08); } }
     .crown-bounce { animation: crownBounce 1.4s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      #world-bg, #world-overlay, .book-card, .globe-pin, .crown-bounce, #story-drawer { transition: none !important; animation: none !important; }
+      #world-bg, #world-overlay, #starfield-canvas, .book-card, .globe-pin, .crown-bounce, #story-drawer { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body class="min-h-screen w-screen overflow-hidden relative">
   <div id="world-bg"></div>
   <div id="world-overlay"></div>
+  <canvas id="starfield-canvas"></canvas>
   <div id="loupe-box"></div>
 
-  <!-- Floating Minimal Top HUD -->
-  <header id="shelf-header" class="fixed top-3 left-2.5 right-2.5 sm:top-4 sm:left-6 sm:right-6 z-40 pointer-events-none">
+  <!-- Floating Editorial Top HUD -->
+  <header id="shelf-header" class="fixed top-3 left-3 right-3 sm:top-5 sm:left-7 sm:right-7 z-40 pointer-events-none">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <button type="button" onclick="switchMainView('globe')" class="brand-badge pointer-events-auto glass-panel rounded-full px-2.5 sm:px-3.5 py-2 flex items-center gap-1.5 sm:gap-2 text-left hover:bg-[#fff9f0] transition shrink-0">
-        <span class="text-base sm:text-xl leading-none">🌍</span>
-        <span class="brand-font text-[11.5px] sm:text-lg font-bold text-[#4a2e16] leading-none whitespace-nowrap">
-          Olivia's Story World
-        </span>
+      <button
+        id="brand-title-btn"
+        type="button"
+        onclick="switchMainView('globe')"
+        class="pointer-events-auto editorial-title flex items-center gap-2 sm:gap-2.5 text-lg sm:text-3xl font-bold text-[#3b2618] hover:opacity-85 transition shrink-0 bg-transparent border-0 p-0"
+      >
+        <span class="text-amber-600 text-base sm:text-2xl leading-none">✦</span>
+        <span class="whitespace-nowrap">Olivia's Story World</span>
       </button>
 
       <div class="nav-pill pointer-events-auto glass-panel rounded-full p-1 flex items-center gap-0.5 sm:gap-1 shrink-0">
@@ -246,7 +265,7 @@
           🌍<span class="hidden sm:inline ml-1">Globe</span>
         </button>
         <button id="btn-view-shelf" onclick="switchMainView('shelf')" class="px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap" aria-label="Shelf & Author">
-          📚<span class="hidden sm:inline ml-1">Shelf &amp; Author</span>
+          📚<span class="hidden sm:inline ml-1">Shelf</span>
         </button>
         <button id="btn-view-games" onclick="switchMainView('games')" class="px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap" aria-label="Games">
           🎮 <span id="header-crown-count" class="px-1.5 py-0.5 rounded-full bg-amber-300/90 text-amber-950 text-[10px]">0</span>
@@ -256,25 +275,14 @@
     </div>
   </header>
 
-  <!-- Full-Screen Globe with Soft Routes + Day/Night + Right Slide-Over Drawer -->
+  <!-- Full-Screen Globe + Day/Night + Right Slide-Over Drawer -->
   <section id="globe-view" class="relative w-screen h-screen overflow-hidden">
     <div id="globe-vignette"></div>
-    <div id="season-particles" class="pointer-events-none absolute inset-0 z-10 overflow-hidden"></div>
 
-    <div id="globe-controls" class="absolute top-20 left-4 sm:left-6 z-20 flex flex-wrap items-center gap-2">
-      <div id="season-switcher" class="flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
-        <button data-season="auto" onclick="setSeason('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
-        <button data-season="spring" onclick="setSeason('spring')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Spring">🌸</button>
-        <button data-season="summer" onclick="setSeason('summer')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Summer">☀️</button>
-        <button data-season="autumn" onclick="setSeason('autumn')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Autumn">🍂</button>
-        <button data-season="winter" onclick="setSeason('winter')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Winter">❄️</button>
-      </div>
-
-      <div id="daynight-switcher" class="flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
-        <button data-tod="auto" onclick="setGlobeTimeOfDay('auto')" class="px-2 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
-        <button data-tod="day" onclick="setGlobeTimeOfDay('day')" class="px-2 py-1 rounded-full hover:bg-amber-100/70" title="Day">☀️</button>
-        <button data-tod="night" onclick="setGlobeTimeOfDay('night')" class="px-2 py-1 rounded-full hover:bg-amber-100/70" title="Night">🌙</button>
-      </div>
+    <div id="daynight-switcher" class="absolute top-20 left-4 sm:left-7 z-20 flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full text-xs font-extrabold text-[#4a2e16]">
+      <button data-tod="auto" onclick="setGlobeTimeOfDay('auto')" class="px-2.5 py-1 rounded-full bg-[#6e4726] text-white">Auto</button>
+      <button data-tod="day" onclick="setGlobeTimeOfDay('day')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Day">☀️</button>
+      <button data-tod="night" onclick="setGlobeTimeOfDay('night')" class="px-2.5 py-1 rounded-full hover:bg-amber-100/70" title="Night">🌙</button>
     </div>
 
     <div id="globe-container" class="w-full h-full"></div>
@@ -428,7 +436,7 @@
     function buildSimplePuzzleSvg(bgHex, cardHex, labels) {
       const boxes = labels.map((item, i) => `
         <rect x="34" y="${44 + i * 112}" width="332" height="84" rx="20" fill="${cardHex}" stroke="${item.stroke}" stroke-width="3"/>
-        <text x="200" y="${98 + i * 112}" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="${item.color}" text-anchor="middle">${item.text}</text>
+        <text x="200" y="${98 + i * 112}" font-family="Lora,serif" font-size="28" font-weight="700" fill="${item.color}" text-anchor="middle">${item.text}</text>
       `).join("");
       return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bgHex}"/>${boxes}</svg>`);
     }
@@ -515,7 +523,7 @@
               <canvas id="vc-canvas" width="900" height="520" class="w-full h-auto block touch-none"></canvas>
               <div id="vc-overlay" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs flex flex-col items-center justify-center text-white p-6 text-center gap-3">
                 <div id="vc-end-icon" class="text-6xl">👑</div>
-                <h3 id="vc-end-title" class="brand-font text-3xl font-bold"></h3>
+                <h3 id="vc-end-title" class="editorial-title text-3xl font-bold"></h3>
                 <p id="vc-end-sub" class="text-sm font-semibold text-white/90"></p>
                 <button id="vc-retry-btn" type="button" class="mt-1 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-sm font-extrabold">Play Again</button>
               </div>
@@ -605,15 +613,9 @@
       { id: "canada", title: "Canada Snow", subtitle: "Northern Winter Adventure", icon: "❄️", match: /snow|christmas|canada|north|ice/i, bgUrl: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#1e3a8a"/></svg>`), puzzleUrl: buildSimplePuzzleSvg("#1e3a8a", "#1d4ed8", [{ text: "Snowman", stroke: "#bae6fd", color: "#f0f9ff" }, { text: "Warm Scarf", stroke: "#fda4af", color: "#ffe4e6" }, { text: "Reindeer", stroke: "#fde68a", color: "#fef9c3" }]), items: [{ id: "snowman", name: "Snowman", x: 24, y: 72 }, { id: "scarf", name: "Warm Scarf", x: 60, y: 46 }, { id: "reindeer", name: "Reindeer", x: 82, y: 68 }] }
     ];
 
-    const SEASON_THEMES = {
-      spring: { overlay: "rgba(232, 246, 238, 0.56)", glyphs: ["🌸", "🍃", "🌱"] },
-      summer: { overlay: "rgba(255, 248, 226, 0.45)", glyphs: ["☀️", "✨", "🫧"] },
-      autumn: { overlay: "rgba(249, 233, 214, 0.60)", glyphs: ["🍂", "🍁", "🌾"] },
-      winter: { overlay: "rgba(220, 232, 246, 0.68)", glyphs: ["❄️", "❅", "✧"] }
-    };
-
     const CROWN_STORAGE_KEY = "olivia_story_world_crowns_v1";
-    let allBooks = [], currentLang = "ALL", currentSeries = "ALL", currentMainView = "globe", currentSeasonMode = "auto", timeOfDayMode = "auto", seasonTimer = null, globeInstance = null;
+    let allBooks = [], currentLang = "ALL", currentSeries = "ALL", currentMainView = "globe", timeOfDayMode = "auto", globeInstance = null, pinButtons = [], focusedPinEl = null;
+    let starRafId = null, stars = [];
     let activeBook = null, currentPageIndex = 0, turnDirection = "next", zoomMult = 1, baseFitWidth = 0, baseFitHeight = 0, fitCapturedForPage = false, loupeEnabled = false;
     let activeGame = null, activeGameCleanup = null, gameStage = "puzzle", puzzleOrder = [], selectedTilePos = null, peekPuzzle = false, foundItemIds = new Set(), searchFeedback = "";
     let swipeStartX = 0, isPanning = false, panStartX = 0, panStartY = 0, scrollStartLeft = 0, scrollStartTop = 0, didDrag = false;
@@ -631,7 +633,6 @@
       } catch (e) {}
     }
 
-    function detectSeasonByHour() { const h = new Date().getHours(); return h >= 5 && h < 11 ? "spring" : h >= 11 && h < 16 ? "summer" : h >= 16 && h < 20 ? "autumn" : "winter"; }
     function resolveTimeOfDay() {
       if (timeOfDayMode !== "auto") return timeOfDayMode;
       const h = new Date().getHours();
@@ -642,87 +643,120 @@
       timeOfDayMode = mode;
       document.querySelectorAll("#daynight-switcher button").forEach(btn => {
         btn.className = btn.dataset.tod === mode
-          ? "px-2 py-1 rounded-full bg-[#6e4726] text-white"
-          : "px-2 py-1 rounded-full hover:bg-amber-100/70";
+          ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white"
+          : "px-2.5 py-1 rounded-full hover:bg-amber-100/70";
       });
       applyGlobeTimeOfDay();
     }
 
+    function initStarfield() {
+      const canvas = document.getElementById("starfield-canvas");
+      if (!canvas) return;
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(130, Math.floor((canvas.width * canvas.height) / 11000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.7 + Math.random() * 1.6,
+          baseAlpha: 0.25 + Math.random() * 0.65,
+          speed: 0.008 + Math.random() * 0.018,
+          phase: Math.random() * Math.PI * 2
+        }));
+      };
+      resize();
+      window.addEventListener("resize", resize);
+
+      const ctx = canvas.getContext("2d");
+      let t = 0;
+      const draw = () => {
+        t += 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          const alpha = s.baseAlpha * (0.55 + 0.45 * Math.sin(t * s.speed + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 235, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+        starRafId = requestAnimationFrame(draw);
+      };
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        starRafId = requestAnimationFrame(draw);
+      }
+    }
+
     function applyGlobeTimeOfDay() {
-      const tod = resolveTimeOfDay();
-      const isNight = tod === "night";
+      const isNight = resolveTimeOfDay() === "night" && currentMainView === "globe";
+      document.body.classList.toggle("night-mode", isNight);
+
       const overlay = document.getElementById("world-overlay");
       const vignette = document.getElementById("globe-vignette");
 
       if (globeInstance) {
         globeInstance
-          .globeImageUrl(isNight ? NIGHT_GLOBE_URL : DAY_GLOBE_URL)
-          .atmosphereColor(isNight ? "#93c5fd" : "#fde68a")
-          .atmosphereAltitude(isNight ? 0.18 : 0.14);
+          .globeImageUrl(resolveTimeOfDay() === "night" ? NIGHT_GLOBE_URL : DAY_GLOBE_URL)
+          .atmosphereColor(resolveTimeOfDay() === "night" ? "#93c5fd" : "#fde68a")
+          .atmosphereAltitude(resolveTimeOfDay() === "night" ? 0.18 : 0.14);
       }
-      if (vignette) {
-        vignette.style.background = isNight
-          ? "radial-gradient(circle at 50% 52%, transparent 44%, rgba(15, 23, 42, 0.36) 100%)"
-          : "radial-gradient(circle at 50% 52%, transparent 46%, rgba(59, 38, 24, 0.16) 100%)";
-      }
-      if (overlay && currentMainView === "globe") {
-        if (isNight) {
-          overlay.style.background = "radial-gradient(circle at 50% 48%, rgba(23, 37, 84, 0.42), rgba(168, 162, 158, 0.76))";
+
+      if (overlay) {
+        if (currentMainView !== "globe") {
+          overlay.style.background = "rgba(246, 239, 228, 0.92)";
+        } else if (resolveTimeOfDay() === "night") {
+          overlay.style.background = "radial-gradient(circle at 50% 44%, #172554 0%, #0b132b 62%, #050814 100%)";
         } else {
-          const activeSeason = currentSeasonMode === "auto" ? detectSeasonByHour() : currentSeasonMode;
-          overlay.style.background = (SEASON_THEMES[activeSeason] || SEASON_THEMES.spring).overlay;
+          overlay.style.background = "radial-gradient(circle at 50% 48%, rgba(253, 246, 234, 0.45), rgba(214, 198, 177, 0.82))";
         }
+      }
+
+      if (vignette) {
+        vignette.style.background = resolveTimeOfDay() === "night"
+          ? "radial-gradient(circle at 50% 52%, transparent 45%, rgba(4, 8, 22, 0.55) 100%)"
+          : "radial-gradient(circle at 50% 52%, transparent 46%, rgba(59, 38, 24, 0.16) 100%)";
       }
     }
 
-    function stopSeasonAmbient() { clearInterval(seasonTimer); seasonTimer = null; const l = document.getElementById("season-particles"); if (l) l.innerHTML = ""; }
-    function applySeasonAmbient(mode = currentSeasonMode) {
-      const active = mode === "auto" ? detectSeasonByHour() : mode, theme = SEASON_THEMES[active] || SEASON_THEMES.spring;
-      const isNight = resolveTimeOfDay() === "night";
-      const overlay = document.getElementById("world-overlay"), layer = document.getElementById("season-particles");
-      if (overlay && currentMainView === "globe") {
-        overlay.style.background = isNight
-          ? "radial-gradient(circle at 50% 48%, rgba(23, 37, 84, 0.42), rgba(168, 162, 158, 0.76))"
-          : theme.overlay;
+    function focusPin(btn) {
+      const container = document.getElementById("globe-container");
+      if (!container) return;
+      pinButtons.forEach(el => el.classList.remove("is-focused"));
+      if (btn) {
+        btn.classList.add("is-focused");
+        container.classList.add("has-pin-focus");
+      } else if (!focusedPinEl) {
+        container.classList.remove("has-pin-focus");
       }
-      stopSeasonAmbient();
-      if (!layer || currentMainView !== "globe" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const glyphs = isNight ? ["✨", "✧", ...theme.glyphs.slice(1)] : theme.glyphs;
-      const spawn = () => {
-        if (layer.childElementCount > 16) return;
-        const el = document.createElement("span"); el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-        el.style.cssText = `position:absolute;top:-24px;left:${Math.random()*100}%;font-size:${14+Math.random()*11}px;opacity:${0.38+Math.random()*0.32};transition:transform 8s linear,opacity 8s linear;`;
-        layer.appendChild(el);
-        requestAnimationFrame(() => { el.style.transform = `translate(${(Math.random()-0.5)*120}px,${window.innerHeight+60}px) rotate(${Math.random()*220}deg)`; el.style.opacity = "0"; });
-        setTimeout(() => el.remove(), 8200);
-      };
-      for (let i = 0; i < 5; i++) setTimeout(spawn, i * 400);
-      seasonTimer = setInterval(spawn, 1300);
     }
-    function setSeason(mode) { currentSeasonMode = mode; document.querySelectorAll("#season-switcher button").forEach(btn => { btn.className = btn.dataset.season === mode ? "px-2.5 py-1 rounded-full bg-[#6e4726] text-white" : "px-2.5 py-1 rounded-full hover:bg-amber-100/70"; }); applySeasonAmbient(mode); }
+
     function switchMainView(view) {
       closeStoryDrawer(); currentMainView = view;
-      const activeCls = "px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap", idleCls = "px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap";
+      const activeCls = "px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#6e4726] text-white shadow-xs transition whitespace-nowrap";
+      const idleCls = "px-2 sm:px-3 py-1.5 rounded-full text-xs font-extrabold text-[#6e4726] hover:bg-white/70 transition whitespace-nowrap";
       document.getElementById("globe-view").classList.toggle("hidden", view !== "globe");
       document.getElementById("shelf-view").classList.toggle("hidden", view !== "shelf");
       document.getElementById("games-view").classList.toggle("hidden", view !== "games");
       document.getElementById("btn-view-globe").className = view === "globe" ? activeCls : idleCls;
       document.getElementById("btn-view-shelf").className = view === "shelf" ? activeCls : idleCls;
       document.getElementById("btn-view-games").className = view === "games" ? activeCls : idleCls;
-      if (view === "globe") { setWorldBackdrop(null); applyGlobeTimeOfDay(); applySeasonAmbient(currentSeasonMode); setTimeout(() => resizeGlobe(), 60); }
-      else { stopSeasonAmbient(); if (view === "games") renderGamesHub(); }
+      applyGlobeTimeOfDay();
+      if (view === "globe") setTimeout(() => resizeGlobe(), 60);
+      else if (view === "games") renderGamesHub();
     }
+
     function renderGamesHub() {
       updateCrownCounters(); const crowns = getEarnedCrowns();
       document.getElementById("games-grid").innerHTML = GAME_CONFIGS.map(g => {
         const won = crowns.has(g.id), modeLabel = g.id === "yellowstone" ? "Coin Catch" : "4×4 Puzzle";
-        return `<div class="glass-panel rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col"><div class="h-44 relative bg-cover bg-center flex items-center justify-center" style="background-image:url('${g.bgUrl}')"><div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div><div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold ${won?"bg-amber-400 text-amber-950":"bg-white/90 text-[#5c3c20]"}">${won?"👑 Crown Earned":modeLabel}</div><div class="relative z-10 mt-auto w-full p-4 flex items-center gap-2 text-white"><span class="text-2xl">${g.icon}</span><div><div class="brand-font text-lg font-bold leading-tight">${escapeHtml(g.title)}</div><div class="text-xs text-white/90 font-semibold">${escapeHtml(g.subtitle)}</div></div></div></div><div class="p-4 flex items-center justify-between gap-3"><div class="text-xs font-bold text-[#6d4c30]">${g.id==="yellowstone"?"Catch 50 pts · Dodge Queen":"3 hidden items"}</div><button onclick="openStoryGame('${g.id}')" class="px-4 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition">${won?"Play Again":"Start Game →"}</button></div></div>`;
+        return `<div class="glass-panel rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col"><div class="h-44 relative bg-cover bg-center flex items-center justify-center" style="background-image:url('${g.bgUrl}')"><div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div><div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold ${won?"bg-amber-400 text-amber-950":"bg-white/90 text-[#5c3c20]"}">${won?"👑 Crown Earned":modeLabel}</div><div class="relative z-10 mt-auto w-full p-4 flex items-center gap-2 text-white"><span class="text-2xl">${g.icon}</span><div><div class="editorial-title text-lg font-bold leading-tight">${escapeHtml(g.title)}</div><div class="text-xs text-white/90 font-semibold">${escapeHtml(g.subtitle)}</div></div></div></div><div class="p-4 flex items-center justify-between gap-3"><div class="text-xs font-bold text-[#6d4c30]">${g.id==="yellowstone"?"Catch 50 pts · Dodge Queen":"3 hidden items"}</div><button onclick="openStoryGame('${g.id}')" class="px-4 py-2 rounded-xl bg-[#4a2e16] hover:bg-[#633f20] text-white text-xs font-extrabold transition">${won?"Play Again":"Start Game →"}</button></div></div>`;
       }).join("");
     }
+
     function openStoryGame(gameId) {
       cleanupActiveGame(); closeStoryDrawer(); activeGame = GAME_CONFIGS.find(g => g.id === gameId); if (!activeGame) return;
       gameStage = "puzzle"; puzzleOrder = shuffleSolvable(Array.from({ length: 16 }, (_, i) => i)); selectedTilePos = null; peekPuzzle = false; foundItemIds = new Set(); searchFeedback = "";
-      stopSeasonAmbient(); setWorldBackdrop(null);
+      document.body.classList.remove("night-mode");
       ["shelf-header","globe-view","shelf-view","games-view","reader-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById("game-stage").classList.remove("hidden"); renderGameStage();
     }
@@ -752,7 +786,7 @@
         body.innerHTML = `<div class="w-full max-w-5xl flex flex-col items-center gap-3"><div class="w-full flex flex-wrap items-center justify-between gap-2 glass-panel px-4 py-2.5 rounded-2xl"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-[#7c5836] uppercase tracking-wide mr-1">Clues:</span>${clueChips}</div><span id="search-feedback-text" class="text-xs font-bold text-[#7c5836]">${escapeHtml(searchFeedback||"Tap the picture to search")}</span></div><div onclick="onMissedSceneClick()" class="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border-4 border-[#8c6440] shadow-2xl bg-cover bg-center cursor-crosshair" style="background-image:url('${activeGame.bgUrl}')">${hiddenButtons}</div></div>`;
       } else {
         document.getElementById("g-step-label").textContent = "You found every hidden treasure!";
-        body.innerHTML = `<div class="my-auto glass-panel rounded-3xl p-8 max-w-md w-full text-center border-2 border-amber-300 shadow-2xl space-y-4"><div class="text-7xl crown-bounce">👑</div><h3 class="brand-font text-3xl font-bold text-[#4a2e16]">Crown Earned!</h3><p class="text-sm text-[#6d4c30] font-semibold">Amazing job! You earned the crown for <strong>${escapeHtml(activeGame.title)}</strong>.</p><div class="flex justify-center gap-2 pt-2"><button onclick="openStoryGame('${activeGame.id}')" class="px-4 py-2 rounded-xl bg-[#efe2d0] text-[#4a2e16] text-xs font-extrabold">Play Again</button><button onclick="closeStoryGame()" class="px-5 py-2 rounded-xl bg-[#4a2e16] text-white text-xs font-extrabold">Back to Story World</button></div></div>`;
+        body.innerHTML = `<div class="my-auto glass-panel rounded-3xl p-8 max-w-md w-full text-center border-2 border-amber-300 shadow-2xl space-y-4"><div class="text-7xl crown-bounce">👑</div><h3 class="editorial-title text-3xl font-bold text-[#4a2e16]">Crown Earned!</h3><p class="text-sm text-[#6d4c30] font-semibold">Amazing job! You earned the crown for <strong>${escapeHtml(activeGame.title)}</strong>.</p><div class="flex justify-center gap-2 pt-2"><button onclick="openStoryGame('${activeGame.id}')" class="px-4 py-2 rounded-xl bg-[#efe2d0] text-[#4a2e16] text-xs font-extrabold">Play Again</button><button onclick="closeStoryGame()" class="px-5 py-2 rounded-xl bg-[#4a2e16] text-white text-xs font-extrabold">Back to Story World</button></div></div>`;
       }
     }
     function onPuzzleTileClick(pos) { if (peekPuzzle) return; if (selectedTilePos === null) { selectedTilePos = pos; renderGameStage(); return; } if (selectedTilePos === pos) { selectedTilePos = null; renderGameStage(); return; } [puzzleOrder[selectedTilePos], puzzleOrder[pos]] = [puzzleOrder[pos], puzzleOrder[selectedTilePos]]; selectedTilePos = null; if (puzzleOrder.every((v, i) => v === i)) { playChime("good"); gameStage = "search"; searchFeedback = "Puzzle solved! Now find all 3 items."; } renderGameStage(); }
@@ -761,28 +795,25 @@
     function skipToSearchStage() { gameStage = "search"; searchFeedback = "Clues revealed! Tap the picture to search."; renderGameStage(); }
     function onFindHiddenItem(event, id) { if (event) event.stopPropagation(); if (foundItemIds.has(id)) return; foundItemIds.add(id); const item = activeGame.items.find(i => i.id === id); if (foundItemIds.size >= activeGame.items.length) { playChime("win"); saveEarnedCrown(activeGame.id); gameStage = "crown"; searchFeedback = ""; } else { playChime("good"); searchFeedback = `Found ${item ? item.name : "item"}!`; } renderGameStage(); }
     function onMissedSceneClick() { searchFeedback = "Not there — keep looking!"; const el = document.getElementById("search-feedback-text"); if (el) el.textContent = searchFeedback; }
-    function setWorldBackdrop(imgUrl, tintRgba = "rgba(246, 239, 228, 0.85)") {
-      const bg = document.getElementById("world-bg"), overlay = document.getElementById("world-overlay"); if (!bg || !overlay) return;
-      if (!imgUrl) { bg.style.opacity = "0"; if (currentMainView === "globe") applyGlobeTimeOfDay(); else overlay.style.background = "rgba(246, 239, 228, 0.92)"; return; }
-      bg.style.backgroundImage = `url("${imgUrl}")`; bg.style.opacity = "1"; overlay.style.background = tintRgba;
-    }
+
     function resolveBookLocation(book, index) {
       const matched = BOOK_LOCATIONS.find(loc => loc.match.test(book.title || ""));
       const base = matched || { lat: -10 + ((index * 23) % 60), lng: -120 + ((index * 57) % 240), icon: "📖", place: book.series || "Adventure Spot" };
       return { ...base, lat: base.lat + (matched ? 0 : ((index % 3) - 1) * 0.6), lng: base.lng + (matched ? 0 : (Math.floor(index / 3) % 2 === 0 ? 1 : -1) * 0.8) };
     }
+
     function initStoryGlobe(books) {
       const container = document.getElementById("globe-container"); if (!container || typeof Globe !== "function") return;
       const isMobile = window.innerWidth < 640;
-      const isNight = resolveTimeOfDay() === "night";
       const pins = books.map((book, idx) => ({ ...resolveBookLocation(book, idx), book, index: idx }));
+      pinButtons = [];
       if (!globeInstance) {
         globeInstance = Globe()(container)
-          .globeImageUrl(isNight ? NIGHT_GLOBE_URL : DAY_GLOBE_URL)
+          .globeImageUrl(resolveTimeOfDay() === "night" ? NIGHT_GLOBE_URL : DAY_GLOBE_URL)
           .backgroundColor("rgba(0,0,0,0)")
           .showAtmosphere(true)
-          .atmosphereColor(isNight ? "#93c5fd" : "#fde68a")
-          .atmosphereAltitude(isNight ? 0.18 : 0.14);
+          .atmosphereColor(resolveTimeOfDay() === "night" ? "#93c5fd" : "#fde68a")
+          .atmosphereAltitude(resolveTimeOfDay() === "night" ? 0.18 : 0.14);
         globeInstance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         globeInstance.controls().autoRotateSpeed = 0.35; globeInstance.controls().enableZoom = true; globeInstance.controls().minDistance = 215; globeInstance.controls().maxDistance = 450;
         globeInstance.pointOfView({ lat: 34, lng: -45, altitude: isMobile ? 2.85 : 2.35 });
@@ -790,23 +821,29 @@
       const arcs = pins.slice(0, -1).map((pin, i) => ({ startLat: pin.lat, startLng: pin.lng, endLat: pins[i + 1].lat, endLng: pins[i + 1].lng }));
       globeInstance
         .arcsData(arcs)
-        .arcColor(() => ["rgba(217, 119, 6, 0.30)", "rgba(2, 132, 199, 0.28)"])
+        .arcColor(() => ["rgba(217, 119, 6, 0.28)", "rgba(125, 211, 252, 0.28)"])
         .arcDashLength(0.18)
         .arcDashGap(0.45)
         .arcDashAnimateTime(10500)
         .arcStroke(0.42);
       globeInstance.htmlElementsData(pins).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.055).htmlElement(d => {
-        const btn = document.createElement("button"); btn.className = "globe-pin"; btn.textContent = `${d.icon} ${d.place}`; btn.title = d.book.title || "Open story";
-        btn.onmouseenter = () => { if (globeInstance) globeInstance.controls().autoRotate = false; setWorldBackdrop(d.book.coverUrl, "rgba(246, 239, 228, 0.78)"); };
-        btn.onmouseleave = () => { if (globeInstance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) globeInstance.controls().autoRotate = true; setWorldBackdrop(null); };
-        btn.onclick = (e) => { e.stopPropagation(); openStoryDrawer(d); };
+        const btn = document.createElement("button");
+        btn.className = "globe-pin";
+        btn.textContent = `${d.icon} ${d.place}`;
+        btn.title = d.book.title || "Open story";
+        pinButtons.push(btn);
+        btn.onmouseenter = () => { if (globeInstance) globeInstance.controls().autoRotate = false; focusPin(btn); };
+        btn.onmouseleave = () => { if (globeInstance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) globeInstance.controls().autoRotate = true; focusPin(focusedPinEl); };
+        btn.onclick = (e) => { e.stopPropagation(); focusedPinEl = btn; focusPin(btn); openStoryDrawer(d); };
         return btn;
       });
       applyGlobeTimeOfDay();
       resizeGlobe();
     }
+
     function resizeGlobe() { const c = document.getElementById("globe-container"); if (globeInstance && c && c.clientWidth > 0 && c.clientHeight > 0) globeInstance.width(c.clientWidth).height(c.clientHeight); }
     window.addEventListener("resize", () => { if (currentMainView === "globe") resizeGlobe(); if (activeBook) { zoomMult = 1; fitCapturedForPage = false; captureFitSizeAndApplyZoom(); } });
+
     function openStoryDrawer(pin) {
       const book = pin.book || {}, game = resolveGameForBook(book), pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
       const coverImg = book.coverUrl || (pageCount > 0 && book.pages[0]?.imageUrl) || DAY_GLOBE_URL;
@@ -818,7 +855,14 @@
       document.getElementById("drawer-game-btn").onclick = () => { closeStoryDrawer(); openStoryGame(game.id); };
       const d = document.getElementById("story-drawer"); d.classList.remove("drawer-closed"); d.classList.add("drawer-open");
     }
-    function closeStoryDrawer() { const d = document.getElementById("story-drawer"); if (d) { d.classList.remove("drawer-open"); d.classList.add("drawer-closed"); } }
+
+    function closeStoryDrawer() {
+      const d = document.getElementById("story-drawer");
+      if (d) { d.classList.remove("drawer-open"); d.classList.add("drawer-closed"); }
+      focusedPinEl = null;
+      focusPin(null);
+    }
+
     function loadBooksFromDrive() {
       const banner = document.getElementById("status-banner"); if (banner) banner.textContent = "Syncing bookshelf from Google Drive...";
       const cbName = "onDriveBooksLoaded_" + Date.now() + "_" + Math.floor(Math.random() * 10000), script = document.createElement("script");
@@ -829,6 +873,7 @@
       script.onerror = function () { if (!finished) { finished = true; cleanup(); if (banner) banner.textContent = "Sync error."; } };
       const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?"; script.src = `${APPS_SCRIPT_URL}${sep}callback=${encodeURIComponent(cbName)}&_t=${Date.now()}`; document.body.appendChild(script);
     }
+
     function setLanguageFilter(lang) { currentLang = lang; ["ALL","EN","ZH"].forEach(l => { document.getElementById("lang-"+l).className = l===lang ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#6e4726] text-white shadow-xs" : "px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#6e4726] hover:bg-white/60"; }); renderBookshelf(); }
     function renderSeriesTabs() { const set = new Set(["ALL"]); allBooks.forEach(b => { if (b.series) set.add(b.series); }); document.getElementById("series-tabs").innerHTML = Array.from(set).map(s => `<button data-series="${escapeHtml(s)}" onclick="setSeriesFilter(this.dataset.series)" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap border transition ${s===currentSeries?"bg-[#4a2e16] text-white border-[#4a2e16]":"bg-white text-[#5c3c20] border-[#e0ccb2]"}">${escapeHtml(s==="ALL"?"All Shelves":s)}</button>`).join(""); }
     function setSeriesFilter(s) { currentSeries = s; renderSeriesTabs(); renderBookshelf(); }
@@ -837,12 +882,14 @@
       document.getElementById("books-grid").innerHTML = filtered.map(book => {
         const realIdx = allBooks.indexOf(book), pageCount = Array.isArray(book.pages) ? book.pages.length : 0;
         const coverContent = book.coverUrl ? `<img src="${book.coverUrl}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full bg-sky-800 flex items-center justify-center text-white text-sm font-bold p-3 text-center">${escapeHtml(book.title)}</div>`;
-        return `<div class="book-card flex flex-col items-center" onclick="openBookReader(${realIdx})" onmouseenter="setWorldBackdrop('${book.coverUrl||""}')" onmouseleave="setWorldBackdrop(null)"><div class="book-cover-box w-full">${coverContent}</div><div class="mt-3 text-center px-1"><div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${escapeHtml(book.title)}</div><div class="text-[11px] font-semibold text-amber-200/90 mt-0.5">${escapeHtml(book.language||"EN")} · ${pageCount>0?pageCount+" pages":"Book"}</div></div></div>`;
+        return `<div class="book-card flex flex-col items-center" onclick="openBookReader(${realIdx})"><div class="book-cover-box w-full">${coverContent}</div><div class="mt-3 text-center px-1"><div class="text-xs sm:text-sm font-extrabold text-amber-50 drop-shadow leading-tight line-clamp-2">${escapeHtml(book.title)}</div><div class="text-[11px] font-semibold text-amber-200/90 mt-0.5">${escapeHtml(book.language||"EN")} · ${pageCount>0?pageCount+" pages":"Book"}</div></div></div>`;
       }).join("");
     }
+
     function openBookReader(index) {
       activeBook = allBooks[index]; if (!activeBook) return; closeStoryDrawer();
-      currentPageIndex = 0; turnDirection = "next"; zoomMult = 1; baseFitWidth = 0; baseFitHeight = 0; fitCapturedForPage = false; loupeEnabled = false; hideLoupe(); stopSeasonAmbient(); setWorldBackdrop(null);
+      currentPageIndex = 0; turnDirection = "next"; zoomMult = 1; baseFitWidth = 0; baseFitHeight = 0; fitCapturedForPage = false; loupeEnabled = false; hideLoupe();
+      document.body.classList.remove("night-mode");
       document.getElementById("m-title").textContent = activeBook.title || "Untitled Story"; document.getElementById("m-meta").textContent = `${activeBook.series||"Stories"} · ${activeBook.language||"EN"}`;
       const audioWrap = document.getElementById("m-audio-wrap"), audioEl = document.getElementById("m-audio");
       if (activeBook.audioUrl) { audioEl.src = activeBook.audioUrl; audioWrap.classList.remove("hidden"); } else { audioEl.pause(); audioEl.removeAttribute("src"); audioWrap.classList.add("hidden"); }
@@ -875,7 +922,12 @@
     document.addEventListener("mouseup", () => { isPanning = false; });
     readerBody.addEventListener("touchstart", (e) => { swipeStartX = e.changedTouches[0].screenX; }, {passive:true});
     readerBody.addEventListener("touchend", (e) => { if (zoomMult>1) return; const diff = swipeStartX - e.changedTouches[0].screenX; if (Math.abs(diff)>45) turnPage(diff>0?1:-1); }, {passive:true});
-    updateCrownCounters(); applyGlobeTimeOfDay(); applySeasonAmbient("auto"); loadBooksFromDrive();
+
+    initStarfield();
+    updateCrownCounters();
+    applyGlobeTimeOfDay();
+    setInterval(() => { if (timeOfDayMode === "auto") applyGlobeTimeOfDay(); }, 60000);
+    loadBooksFromDrive();
   </script>
 </body>
 </html>
